@@ -236,19 +236,16 @@ A task is complete only when:
 
 ## CI/CD Pipeline
 
-Stand: 2026-11-15. The pipeline is limited to tests, releases, and tags.
+Stand: 2026-11-15. The pipeline covers tests, releases, tags, and eligible Dependabot updates.
 
 Kept workflows:
 
 - `.github/workflows/ios.yml`, job `build-and-test`: release identity check (`scripts/validate-release-identity.sh`), XCTest simulator suite (`WebGuardTests`), and a device build on `main`. The identity check stays because it guards release validity.
 - `.github/workflows/ios.yml`, job `release`: after a green `build-and-test` on `main`, creates the `vX.Y.Z` tag and GitHub release if the commit has none yet.
-
-Removed workflows:
-
-- `.github/workflows/dependabot-auto-merge.yml`: auto-merged Dependabot PRs after their checks passed. Dependabot PRs are now reviewed and merged manually.
+- `.github/workflows/dependabot-auto-merge.yml`: queues Dependabot patch and minor updates for auto-merge after their pull request checks pass. Major updates are not auto-merged.
 
 Unchanged: `.github/dependabot.yml` is version-update configuration, not a workflow.
 
-Dependencies: `release` depends on `build-and-test` (`needs:`). The removed auto-merge workflow waited on the PR's check runs and has no replacement.
+Dependencies: `release` depends on `build-and-test` (`needs:`).
 
 Rule: run all pipeline steps locally before every PR. Run the identity check, device build, and simulator tests. Check the release job syntactically only and never create real releases or tags from a local run.
