@@ -11,6 +11,11 @@ struct OperationsOverviewView: View {
                     OverviewIntro(overview: appState.overview)
                     OverviewDataStateCard()
 
+                    if let onCall = appState.overview.onCall,
+                       !onCall.onCallNow.isEmpty || !onCall.myNextShifts.isEmpty {
+                        OnCallCard(summary: onCall)
+                    }
+
                     if appState.monitoringLoadState == .loading,
                        appState.overview.summary.total == 0 {
                         OverviewLoadingState()
@@ -696,6 +701,62 @@ private struct MaintenanceContextCard: View {
     private func monitor(for item: OverviewMaintenance) -> KnownMonitor {
         monitors.first { $0.id == item.monitoringID }
             ?? KnownMonitor(id: item.monitoringID, name: item.monitoringName, target: item.monitoringTarget, status: "maintenance", lastSeenAt: item.startsAt ?? Date())
+    }
+}
+
+private struct OnCallCard: View {
+    let summary: OnCallSummary
+
+    var body: some View {
+        DashboardSection(title: "Bereitschaft", subtitle: "Aktuell und als Nächstes") {
+            ForEach(summary.onCallNow) { assignment in
+                HStack(spacing: 12) {
+                    Image(systemName: "person.fill")
+                        .foregroundStyle(Brand.accent)
+                        .frame(width: 20)
+                    VStack(alignment: .leading, spacing: 3) {
+                        Text(assignment.userName)
+                            .font(.system(size: 15, weight: .medium, design: .rounded))
+                            .foregroundStyle(Brand.text)
+                        Text("\(assignment.scheduleName) · \(assignment.teamName)")
+                            .font(.system(size: 12, design: .rounded))
+                            .foregroundStyle(Brand.mutedText)
+                    }
+                    Spacer(minLength: 8)
+                    Text("Jetzt")
+                        .font(.system(size: 12, weight: .medium, design: .rounded))
+                        .foregroundStyle(Brand.success)
+                }
+                .accessibilityElement(children: .combine)
+                .accessibilityIdentifier("\(WebGuardAccessibilityID.overviewOnCall).\(assignment.scheduleID)")
+            }
+
+            if !summary.myNextShifts.isEmpty {
+                Text("Meine nächsten Schichten")
+                    .font(.system(size: 14, weight: .medium, design: .rounded))
+                    .foregroundStyle(Brand.text)
+
+                ForEach(summary.myNextShifts) { shift in
+                    HStack(spacing: 12) {
+                        Image(systemName: "calendar")
+                            .foregroundStyle(Brand.accent)
+                            .frame(width: 20)
+                        VStack(alignment: .leading, spacing: 3) {
+                            Text("\(shift.scheduleName) · \(shift.teamName)")
+                                .font(.system(size: 12, design: .rounded))
+                                .foregroundStyle(Brand.mutedText)
+                            Text("\(shift.startsAt.formatted(date: .abbreviated, time: .shortened))–\(shift.endsAt.formatted(date: .omitted, time: .shortened))")
+                                .font(.system(size: 12, design: .rounded))
+                                .foregroundStyle(Brand.mutedText)
+                        }
+                        Spacer(minLength: 8)
+                    }
+                    .accessibilityElement(children: .combine)
+                    .accessibilityIdentifier("\(WebGuardAccessibilityID.overviewOnCall).\(shift.id)")
+                }
+            }
+        }
+        .accessibilityIdentifier(WebGuardAccessibilityID.overviewOnCall)
     }
 }
 

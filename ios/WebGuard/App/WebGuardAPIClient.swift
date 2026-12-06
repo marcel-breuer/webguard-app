@@ -24,6 +24,7 @@ protocol WebGuardAPIClientProtocol {
     func logout() async throws
     func listMonitorings() async throws -> [KnownMonitor]
     func operationsOverview(servicePage: Int) async throws -> MobileOverviewPayload
+    func onCallSummary(userID: String) async throws -> OnCallSummary
     func registerAPNsDevice(
         token apnsToken: String,
         deviceContext: DeviceContext
@@ -32,6 +33,9 @@ protocol WebGuardAPIClientProtocol {
     func revokeMobilePushDevice(deviceID: String) async throws
     func monitoringStatus(monitorID: String) async throws -> MonitoringStatusPayload
     func monitoringDetail(monitorID: String, days: Int, incidentOffset: Int) async throws -> MobileMonitoringDetailResponse
+    func openIncidents() async throws -> [MobileOpenIncident]
+    func incidentWorkspace(id: String) async throws -> MobileIncidentWorkspace
+    func acknowledgeIncident(id: String, idempotencyKey: String) async throws
     func createMonitoring(_ payload: MonitoringMutationPayload) async throws -> MonitoringManagementResponse
     func updateMonitoring(id: String, payload: MonitoringMutationPayload) async throws -> MonitoringManagementResponse
     func deleteMonitoring(id: String) async throws
@@ -129,6 +133,59 @@ final class WebGuardAPIClient: WebGuardAPIClientProtocol {
         return response.data
     }
 
+    func onCallSummary(userID: String) async throws -> OnCallSummary {
+        let teams: MobileTeamsResponse = try await request("/teams", method: "GET")
+        var onCallNow: [OnCallAssignment] = []
+        var myNextShifts: [OnCallShift] = []
+        let now = Date()
+
+        for team in teams.data.teams {
+            let schedules: MobileOnCallSchedulesResponse = try await request(
+                "/teams/\(team.id)/on-call-schedules",
+                method: "GET"
+            )
+
+            for schedule in schedules.data {
+                async let current: MobileCurrentOnCallResponse = request(
+                    "/teams/\(team.id)/on-call-schedules/\(schedule.id)/current",
+                    method: "GET"
+                )
+                async let shifts: MobileOnCallShiftsResponse = request(
+                    "/teams/\(team.id)/on-call-schedules/\(schedule.id)/shifts?count=50",
+                    method: "GET"
+                )
+
+                let currentResponse = try await current
+                let shiftsResponse = try await shifts
+                if let user = currentResponse.data.user {
+                    onCallNow.append(OnCallAssignment(
+                        teamID: team.id,
+                        teamName: team.name,
+                        scheduleID: schedule.id,
+                        scheduleName: schedule.name,
+                        userName: user.name
+                    ))
+                }
+
+                myNextShifts += shiftsResponse.data
+                    .filter { $0.userID == userID && $0.startsAt > now }
+                    .map { shift in OnCallShift(
+                        teamID: team.id,
+                        teamName: team.name,
+                        scheduleID: schedule.id,
+                        scheduleName: schedule.name,
+                        startsAt: shift.startsAt,
+                        endsAt: shift.endsAt
+                    ) }
+            }
+        }
+
+        return OnCallSummary(
+            onCallNow: onCallNow,
+            myNextShifts: Array(myNextShifts.sorted { $0.startsAt < $1.startsAt }.prefix(5))
+        )
+    }
+
     func registerAPNsDevice(
         token apnsToken: String,
         deviceContext: DeviceContext
@@ -171,6 +228,26 @@ final class WebGuardAPIClient: WebGuardAPIClientProtocol {
         return try await request(
             "/mobile/monitorings/\(monitorID)?days=\(normalizedDays)&incident_limit=20&incident_offset=\(normalizedOffset)",
             method: "GET"
+        )
+    }
+
+    func openIncidents() async throws -> [MobileOpenIncident] {
+        let response: MobileOpenIncidentResponse = try await request("/mobile/incidents/open", method: "GET")
+        return response.data.map(\.incident)
+    }
+
+    func incidentWorkspace(id: String) async throws -> MobileIncidentWorkspace {
+        let response: MobileIncidentWorkspaceResponse = try await request("/mobile/incidents/\(id)", method: "GET")
+        return response.data
+    }
+
+    func acknowledgeIncident(id: String, idempotencyKey: String) async throws {
+        let _: MobileIncidentAcknowledgementResponse = try await performRequest(
+            "/mobile/incidents/\(id)/acknowledge",
+            apiPrefix: "/api",
+            method: "POST",
+            bodyData: nil,
+            headers: ["Idempotency-Key": idempotencyKey]
         )
     }
 

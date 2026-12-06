@@ -2,6 +2,37 @@ import XCTest
 @testable import WebGuard
 
 final class ModelsTests: XCTestCase {
+    func testIncidentPushResolvesOnlyTheMatchingOpenIncident() {
+        let occurredAt = Date(timeIntervalSince1970: 1_786_000_000)
+        let event = PushEvent(
+            id: "notification-1",
+            eventType: "incident",
+            severity: "critical",
+            monitoringID: "monitor-1",
+            monitoringName: "API",
+            monitoringTarget: "https://example.test",
+            occurredAt: occurredAt,
+            notificationID: "notification-1",
+            receivedAt: occurredAt
+        )
+        let openIncident = MobileOpenIncident(
+            id: "incident-1",
+            monitoringID: "monitor-1",
+            status: "open",
+            downAt: occurredAt
+        )
+
+        XCTAssertEqual(IncidentPushResolver.incidentID(for: event, openIncidents: [openIncident]), "incident-1")
+        XCTAssertNil(IncidentPushResolver.incidentID(for: event, openIncidents: []))
+        XCTAssertNil(IncidentPushResolver.incidentID(for: event, openIncidents: [
+            MobileOpenIncident(id: "new-outage", monitoringID: "monitor-1", status: "open", downAt: occurredAt.addingTimeInterval(1))
+        ]))
+
+        var recovery = event
+        recovery.eventType = "recovery"
+        XCTAssertNil(IncidentPushResolver.incidentID(for: recovery, openIncidents: [openIncident]))
+    }
+
     func testHTTPAndKeywordMutationEncodesEverySupportedCheckInterval() throws {
         for type in ["http", "keyword"] {
             for interval in WebsiteCheckIntervals.options {

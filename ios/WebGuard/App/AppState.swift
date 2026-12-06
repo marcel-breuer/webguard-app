@@ -13,6 +13,7 @@ final class AppState: ObservableObject {
     @Published private(set) var isNotificationBoardRefreshing = false
     @Published var notificationPreferences: [String: MonitoringNotificationPreference] = [:]
     @Published private(set) var monitoringDetails: [String: CachedMonitoringDetail] = [:]
+    @Published private(set) var incidentWorkspaces: [String: MobileIncidentWorkspace] = [:]
     @Published private(set) var monitoringGroups: [MobileMonitoringGroup] = []
     @Published private(set) var teams: [TeamSummary] = []
     @Published private(set) var oneOffMaintenance: [MobileMaintenanceWindow] = []
@@ -400,6 +401,36 @@ final class AppState: ObservableObject {
         monitoringDetails[monitoringID]
     }
 
+    func incidentWorkspace(for incidentID: String) -> MobileIncidentWorkspace? {
+        incidentWorkspaces[incidentID]
+    }
+
+    func refreshIncidentWorkspace(_ incidentID: String) async {
+        guard let client = apiClient else { return }
+        do {
+            incidentWorkspaces[incidentID] = try await client.incidentWorkspace(id: incidentID)
+            updateLastAPICallAt()
+        } catch WebGuardAPIError.unauthorized {
+            await signOut()
+            show(WebGuardAPIError.unauthorized)
+        } catch {
+            show(error)
+        }
+    }
+
+    func acknowledgeIncident(_ incidentID: String) async {
+        guard let client = apiClient else { return }
+        do {
+            try await client.acknowledgeIncident(id: incidentID, idempotencyKey: UUID().uuidString)
+            await refreshIncidentWorkspace(incidentID)
+        } catch WebGuardAPIError.unauthorized {
+            await signOut()
+            show(WebGuardAPIError.unauthorized)
+        } catch {
+            show(error)
+        }
+    }
+
     func refreshMonitoringDetail(_ monitoringID: String, incidentOffset: Int = 0) async -> MobileMonitoringDetailResponse? {
         guard let client = apiClient else {
             return monitoringDetails[monitoringID]?.payload
@@ -553,7 +584,9 @@ final class AppState: ObservableObject {
 
         monitoringLoadState = monitors.isEmpty ? .loading : .refreshing
         do {
-            let nextOverview = try await client.operationsOverview(servicePage: 1)
+            async let onCallRequest = try? await client.onCallSummary(userID: session?.user.id ?? "")
+            var nextOverview = try await client.operationsOverview(servicePage: 1)
+            nextOverview.onCall = await onCallRequest
             overview = nextOverview
             cache.saveOverview(nextOverview)
             let nextMonitors = nextOverview.services.map { service in
@@ -965,7 +998,9 @@ final class AppState: ObservableObject {
             saveNotificationBoardCache()
         }
         monitors = cache.loadMonitors()
-        overview = .fallback(monitors: monitors, events: events)
+        var fallback = MobileOverviewPayload.fallback(monitors: monitors, events: events)
+        fallback.onCall = overview.onCall
+        overview = fallback
         monitoringLoadState = monitors.isEmpty ? .empty : .loaded
         saveWidgetSnapshot()
         Task { await refreshNotificationBoard() }

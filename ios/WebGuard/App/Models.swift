@@ -110,6 +110,7 @@ struct PushEvent: Codable, Identifiable, Equatable {
     var monitoringTarget: String
     var occurredAt: Date
     var notificationID: String
+    var incidentID: String? = nil
     var receivedAt: Date
 
     enum CodingKeys: String, CodingKey {
@@ -121,6 +122,7 @@ struct PushEvent: Codable, Identifiable, Equatable {
         case monitoringTarget = "monitoring_target"
         case occurredAt = "occurred_at"
         case notificationID = "notification_id"
+        case incidentID = "incident_id"
         case receivedAt = "received_at"
     }
 }
@@ -497,12 +499,14 @@ struct MobileMonitoringResponseTimeAggregate: Codable, Equatable {
 }
 
 struct MobileMonitoringIncident: Codable, Identifiable, Equatable {
+    var incidentID: String? = nil
     var downAt: Date
     var upAt: Date?
 
     var id: Date { downAt }
 
     enum CodingKeys: String, CodingKey {
+        case incidentID = "id"
         case downAt = "down_at"
         case upAt = "up_at"
     }
@@ -742,6 +746,7 @@ struct MobileOverviewPayload: Codable, Equatable {
     var failedDeliveryCount: Int
     var recommendedAction: String
     var capabilities: OverviewCapabilities
+    var onCall: OnCallSummary? = nil
 
     enum CodingKeys: String, CodingKey {
         case overallState = "overall_state"
@@ -754,6 +759,7 @@ struct MobileOverviewPayload: Codable, Equatable {
         case failedDeliveryCount = "failed_delivery_count"
         case recommendedAction = "recommended_action"
         case capabilities
+        case onCall = "on_call"
     }
 
     static func fallback(monitors: [KnownMonitor], events: [PushEvent]) -> MobileOverviewPayload {
@@ -829,6 +835,111 @@ struct MobileOverviewPayload: Codable, Equatable {
             recommendedAction: downCount > 0 ? "incidents" : unknownCount > 0 ? "unknown" : "monitorings",
             capabilities: OverviewCapabilities(canCreateMonitoring: false, canManageMaintenance: false)
         )
+    }
+}
+
+struct OnCallSummary: Codable, Equatable {
+    var onCallNow: [OnCallAssignment]
+    var myNextShifts: [OnCallShift]
+
+    enum CodingKeys: String, CodingKey {
+        case onCallNow = "on_call_now"
+        case myNextShifts = "my_next_shifts"
+    }
+}
+
+struct OnCallAssignment: Codable, Identifiable, Equatable {
+    var teamID: String
+    var teamName: String
+    var scheduleID: String
+    var scheduleName: String
+    var userName: String
+
+    var id: String { scheduleID }
+}
+
+struct OnCallShift: Codable, Identifiable, Equatable {
+    var teamID: String
+    var teamName: String
+    var scheduleID: String
+    var scheduleName: String
+    var startsAt: Date
+    var endsAt: Date
+
+    var id: String { "\(scheduleID)-\(startsAt.timeIntervalSince1970)" }
+}
+
+struct MobileOpenIncidentResponse: Decodable {
+    var data: [MobileOpenIncidentEnvelope]
+}
+
+struct MobileOpenIncidentEnvelope: Decodable {
+    var incident: MobileOpenIncident
+}
+
+struct MobileOpenIncident: Decodable, Identifiable, Equatable {
+    var id: String
+    var monitoringID: String
+    var status: String
+    var downAt: Date
+
+    enum CodingKeys: String, CodingKey {
+        case id, status
+        case monitoringID = "monitoring_id"
+        case downAt = "down_at"
+    }
+}
+
+struct MobileIncidentAcknowledgementResponse: Decodable {
+    var data: AcknowledgementResult
+}
+
+struct AcknowledgementResult: Decodable {
+    var acknowledgedAt: Date?
+
+    enum CodingKeys: String, CodingKey {
+        case acknowledgedAt = "acknowledged_at"
+    }
+}
+
+struct MobileOnCallSchedulesResponse: Decodable {
+    var data: [MobileOnCallSchedule]
+}
+
+struct MobileTeamsResponse: Decodable {
+    var data: Data
+
+    struct Data: Decodable {
+        var teams: [TeamSummary]
+    }
+}
+
+struct MobileOnCallSchedule: Decodable, Identifiable {
+    var id: String
+    var name: String
+}
+
+struct MobileCurrentOnCallResponse: Decodable {
+    var data: MobileCurrentOnCall
+}
+
+struct MobileCurrentOnCall: Decodable {
+    var user: MobileIncidentAssignedUser?
+}
+
+struct MobileOnCallShiftsResponse: Decodable {
+    var data: [MobileOnCallShiftRecord]
+}
+
+struct MobileOnCallShiftRecord: Decodable {
+    var userID: String
+    var startsAt: Date
+    var endsAt: Date
+
+    enum CodingKeys: String, CodingKey {
+        case userID = "user_id"
+        case startsAt = "starts_at"
+        case endsAt = "ends_at"
     }
 }
 
@@ -1168,6 +1279,8 @@ struct MobileIncidentWorkspaceListResponse: Decodable { var data: [MobileInciden
 struct MobileIncidentWorkspaceResponse: Decodable { var data: MobileIncidentWorkspace }
 struct MobileIncidentWorkspace: Codable, Identifiable, Equatable {
     var id: String
+    var acknowledgement: MobileIncidentAcknowledgement?
+    var escalation: MobileIncidentEscalation?
     var monitoring: MobileNotificationBoardMonitoring
     var lifecycle: MobileIncidentLifecycle
     var metadata: MobileIncidentMetadata?
@@ -1179,13 +1292,40 @@ struct MobileIncidentWorkspace: Codable, Identifiable, Equatable {
     var updatedAt: Date?
 
     enum CodingKeys: String, CodingKey {
-        case id, monitoring, lifecycle, metadata, readiness, updates
+        case id, acknowledgement, escalation, monitoring, lifecycle, metadata, readiness, updates
         case followUps = "follow_ups"
         case timeline
         case customTimelineEvents = "custom_timeline_events"
         case updatedAt = "updated_at"
     }
 }
+struct MobileIncidentAcknowledgement: Codable, Equatable {
+    var acknowledgedAt: Date?
+    var acknowledgedBy: String?
+    var canAcknowledge: Bool
+
+    enum CodingKeys: String, CodingKey {
+        case acknowledgedAt = "acknowledged_at"
+        case acknowledgedBy = "acknowledged_by"
+        case canAcknowledge = "can_acknowledge"
+    }
+}
+
+struct MobileIncidentEscalation: Codable, Equatable {
+    var step: Int?
+    var stepCount: Int?
+    var iteration: Int?
+    var nextAt: Date?
+    var stoppedAt: Date?
+
+    enum CodingKeys: String, CodingKey {
+        case step, iteration
+        case stepCount = "step_count"
+        case nextAt = "next_at"
+        case stoppedAt = "stopped_at"
+    }
+}
+
 struct MobileIncidentLifecycle: Codable, Equatable { var state: String; var openedAt: Date?; var resolvedAt: Date?; enum CodingKeys: String, CodingKey { case state; case openedAt = "opened_at"; case resolvedAt = "resolved_at" } }
 struct MobileIncidentMetadata: Codable, Equatable {
     var incidentType: String?

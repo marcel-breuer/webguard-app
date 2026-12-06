@@ -8,6 +8,18 @@ extension Notification.Name {
     static let didOpenPushEvent = Notification.Name("WebGuard.didOpenPushEvent")
 }
 
+enum IncidentPushResolver {
+    static func incidentID(for event: PushEvent, openIncidents: [MobileOpenIncident]) -> String? {
+        guard event.eventType == "incident" else { return nil }
+        if let incidentID = event.incidentID { return incidentID }
+
+        let matches = openIncidents.filter {
+            $0.monitoringID == event.monitoringID && $0.downAt == event.occurredAt
+        }
+        return matches.count == 1 ? matches.first?.id : nil
+    }
+}
+
 enum APNsServiceError: LocalizedError {
     case permissionDenied
     case missingToken
@@ -93,6 +105,19 @@ final class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCent
         _ application: UIApplication,
         didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]? = nil
     ) -> Bool {
+        let acknowledge = UNNotificationAction(
+            identifier: "ACKNOWLEDGE_INCIDENT",
+            title: "Bestätigen",
+            options: []
+        )
+        UNUserNotificationCenter.current().setNotificationCategories([
+            UNNotificationCategory(
+                identifier: "INCIDENT_ALERT",
+                actions: [acknowledge],
+                intentIdentifiers: [],
+                options: []
+            )
+        ])
         UNUserNotificationCenter.current().delegate = self
         return true
     }
@@ -121,7 +146,32 @@ final class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCent
         _ center: UNUserNotificationCenter,
         didReceive response: UNNotificationResponse
     ) async {
+        if response.actionIdentifier == "ACKNOWLEDGE_INCIDENT" {
+            await acknowledgeIncident(response.notification.request.content.userInfo)
+            return
+        }
+
         postPushEventIfPresent(response.notification.request.content.userInfo, opened: true)
+    }
+
+    private func acknowledgeIncident(_ userInfo: [AnyHashable: Any]) async {
+        guard let event = PushEvent(userInfo: userInfo),
+              event.eventType == "incident",
+              let session = try? KeychainStore.shared.loadSession() else { return }
+
+        let client = WebGuardAPIClient(serverURL: session.serverURL, token: session.accessToken)
+        do {
+            let incidentID: String?
+            if let payloadIncidentID = event.incidentID {
+                incidentID = payloadIncidentID
+            } else {
+                incidentID = IncidentPushResolver.incidentID(for: event, openIncidents: try await client.openIncidents())
+            }
+            guard let incidentID else { return }
+            try await client.acknowledgeIncident(id: incidentID, idempotencyKey: event.notificationID)
+        } catch {
+            return
+        }
     }
 
     private func postPushEventIfPresent(_ userInfo: [AnyHashable: Any], opened: Bool) {
@@ -157,6 +207,7 @@ private extension PushEvent {
             monitoringTarget: userInfo["monitoring_target"] as? String ?? "",
             occurredAt: occurredAt,
             notificationID: notificationID,
+            incidentID: userInfo["incident_id"] as? String,
             receivedAt: Date()
         )
     }
