@@ -38,6 +38,8 @@ The unit suite includes `testLocalCacheLoadPerformanceAtMonitoringCapacity`, whi
 
 The current project has no authenticated UI-test fixture or APNs simulator harness. Before release, manually verify the authenticated shell on iPhone portrait and iPad portrait/landscape, including Dynamic Type, VoiceOver traversal, reduced motion, offline refresh, maintenance, and push deep-link flows.
 
+Incident push notifications expose a background “Bestätigen” action. Escalation alerts keep the standard APNs interruption level; this app has no Critical Alerts entitlement, and this change does not request one.
+
 ## Glass interface checks
 
 The interface keeps the existing light Brand palette for content and native presentations. Shared cards, form rows, fields, navigation bars, and sheets use SwiftUI materials with quiet borders. Native menus, alerts, pickers, focus, selection, and destructive actions retain system behavior.

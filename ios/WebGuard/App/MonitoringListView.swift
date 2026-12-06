@@ -1002,7 +1002,12 @@ private struct ResponseTimeChart: View {
 }
 
 private struct ServerIncidentRow: View {
+    @EnvironmentObject private var appState: AppState
     let incident: MobileMonitoringIncident
+
+    private var workspace: MobileIncidentWorkspace? {
+        incident.incidentID.flatMap { appState.incidentWorkspace(for: $0) }
+    }
 
     var body: some View {
         HStack(alignment: .top, spacing: 12) {
@@ -1020,9 +1025,41 @@ private struct ServerIncidentRow: View {
                         .font(.system(size: 14, design: .rounded))
                         .foregroundStyle(Brand.mutedText)
                 }
+                if incident.upAt == nil, let acknowledgement = workspace?.acknowledgement {
+                    if let acknowledgedAt = acknowledgement.acknowledgedAt {
+                        Text(acknowledgement.acknowledgedBy.map { "Bestätigt von \($0)" } ?? "Bestätigt · \(acknowledgedAt.formatted(date: .omitted, time: .shortened))")
+                            .font(.system(size: 13, weight: .medium, design: .rounded))
+                            .foregroundStyle(Brand.success)
+                            .accessibilityIdentifier(incident.incidentID.map(WebGuardAccessibilityID.incidentAcknowledgement) ?? "webguard.monitorings.incident.acknowledgement")
+                    } else if acknowledgement.canAcknowledge, let incidentID = incident.incidentID {
+                        Button("Vorfall bestätigen") {
+                            Task { await appState.acknowledgeIncident(incidentID) }
+                        }
+                        .font(.system(size: 13, weight: .medium, design: .rounded))
+                        .foregroundStyle(Brand.accent)
+                        .accessibilityIdentifier(WebGuardAccessibilityID.incidentAcknowledgement(incidentID))
+                    }
+                    if let escalation = workspace?.escalation,
+                       let step = escalation.step,
+                       let stepCount = escalation.stepCount,
+                       stepCount > 0 {
+                        Text("Eskalation · Stufe \(step) von \(stepCount)")
+                            .font(.system(size: 13, design: .rounded))
+                            .foregroundStyle(Brand.mutedText)
+                        if let nextAt = escalation.nextAt {
+                            Text("Nächste Eskalation \(nextAt.formatted(date: .abbreviated, time: .shortened))")
+                                .font(.system(size: 13, design: .rounded))
+                                .foregroundStyle(Brand.mutedText)
+                        }
+                    }
+                }
             }
         }
         .padding(.vertical, 8)
+        .task(id: incident.incidentID) {
+            guard incident.upAt == nil, let incidentID = incident.incidentID else { return }
+            await appState.refreshIncidentWorkspace(incidentID)
+        }
     }
 }
 

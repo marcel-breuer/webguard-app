@@ -208,6 +208,57 @@ final class WebGuardTests: XCTestCase {
         XCTAssertTrue(String(data: requests[1].httpBody ?? Data(), encoding: .utf8)?.contains("\"severity\":\"high\"") == true)
     }
 
+    func testClientLoadsOnCallAndAcknowledgesPushIncidentWithIdempotencyHeader() async throws {
+        URLProtocolStub.reset()
+        URLProtocolStub.install { request in
+            let body: String
+            switch request.url?.path {
+            case "/api/teams":
+                body = #"{"data":{"teams":[{"id":"team-1","name":"Operations"}]}}"#
+            case "/api/teams/team-1/on-call-schedules":
+                body = #"{"data":[{"id":"schedule-1","name":"Primary rotation"}]}"#
+            case "/api/teams/team-1/on-call-schedules/schedule-1/current":
+                body = #"{"data":{"user":{"id":"user-2","name":"Current responder"}}}"#
+            case "/api/teams/team-1/on-call-schedules/schedule-1/shifts":
+                body = #"{"data":[{"user_id":"user-1","starts_at":"2030-01-01T09:00:00Z","ends_at":"2030-01-02T09:00:00Z"}]}"#
+            case "/api/mobile/incidents/open":
+                body = #"{"data":[{"incident":{"id":"incident-1","monitoring_id":"monitor-1","status":"open","down_at":"2026-12-06T09:00:00Z"},"diagnosis":null}]}"#
+            case "/api/mobile/incidents/incident-1":
+                body = #"{"data":{"id":"incident-1","acknowledgement":{"acknowledged_at":null,"acknowledged_by":null,"can_acknowledge":true},"escalation":{"step":1,"step_count":2,"iteration":0,"next_at":"2026-12-06T09:05:00Z","stopped_at":null},"monitoring":{"id":"monitor-1","name":"API","target":"https://example.test"},"lifecycle":{"state":"open","opened_at":"2026-12-06T09:00:00Z","resolved_at":null},"readiness":{"can_publish_update":true,"requires_public_update":false,"update_count":0},"updates":[]}}"#
+            case "/api/mobile/incidents/incident-1/acknowledge":
+                body = #"{"data":{"acknowledged_at":"2026-12-06T09:01:00Z"}}"#
+            default:
+                body = #"{}"#
+            }
+            let response = HTTPURLResponse(url: request.url!, statusCode: 200, httpVersion: nil, headerFields: ["Content-Type": "application/json"])!
+            return (response, Data(body.utf8))
+        }
+        defer { URLProtocolStub.reset() }
+
+        let configuration = URLSessionConfiguration.ephemeral
+        configuration.protocolClasses = [URLProtocolStub.self]
+        let client = WebGuardAPIClient(
+            serverURL: URL(string: "https://webguard.example.test")!,
+            token: "mobile-token",
+            urlSession: URLSession(configuration: configuration)
+        )
+
+        let onCall = try await client.onCallSummary(userID: "user-1")
+        XCTAssertEqual(onCall.onCallNow.first?.userName, "Current responder")
+        XCTAssertEqual(onCall.myNextShifts.first?.scheduleName, "Primary rotation")
+        let openIncidents = try await client.openIncidents()
+        XCTAssertEqual(openIncidents.first?.id, "incident-1")
+        let workspace = try await client.incidentWorkspace(id: "incident-1")
+        XCTAssertEqual(workspace.escalation?.stepCount, 2)
+        try await client.acknowledgeIncident(id: "incident-1", idempotencyKey: "notification-1")
+
+        let requests = URLProtocolStub.recordedRequests()
+        let acknowledgeRequest = try XCTUnwrap(requests.first { $0.url?.path == "/api/mobile/incidents/incident-1/acknowledge" })
+        XCTAssertEqual(acknowledgeRequest.httpMethod, "POST")
+        XCTAssertEqual(acknowledgeRequest.value(forHTTPHeaderField: "Idempotency-Key"), "notification-1")
+        XCTAssertTrue(requests.contains { $0.url?.path == "/api/teams/team-1/on-call-schedules/schedule-1/shifts" && $0.url?.query == "count=50" })
+    }
+
     func testClientTreatsIncidentWorkspacePermissionErrorsAsUnauthorized() async throws {
         URLProtocolStub.reset()
         URLProtocolStub.install { request in
@@ -1173,6 +1224,7 @@ private final class MockAPIClient: WebGuardAPIClientProtocol {
     var loginResult: Result<MobileLoginData, Error> = .failure(TestError.unexpectedCall)
     var monitoringsResult: Result<[KnownMonitor], Error> = .failure(TestError.unexpectedCall)
     var overviewResult: Result<MobileOverviewPayload, Error> = .success(.fallback(monitors: [], events: []))
+    var onCallSummaryResult: Result<OnCallSummary, Error> = .success(OnCallSummary(onCallNow: [], myNextShifts: []))
     var detailResult: Result<MobileMonitoringDetailResponse, Error> = .failure(TestError.unexpectedCall)
     var notificationBoardResult: Result<MobileNotificationBoardResponse, Error> = .failure(TestError.unexpectedCall)
     var markNotificationReadResult: Result<Void, Error> = .success(())
@@ -1205,6 +1257,10 @@ private final class MockAPIClient: WebGuardAPIClientProtocol {
         return try overviewResult.get()
     }
 
+    func onCallSummary(userID: String) async throws -> OnCallSummary {
+        try onCallSummaryResult.get()
+    }
+
     func registerAPNsDevice(
         token apnsToken: String,
         deviceContext: DeviceContext
@@ -1226,6 +1282,10 @@ private final class MockAPIClient: WebGuardAPIClientProtocol {
     func monitoringDetail(monitorID: String, days: Int, incidentOffset: Int) async throws -> MobileMonitoringDetailResponse {
         try detailResult.get()
     }
+
+    func openIncidents() async throws -> [MobileOpenIncident] { throw TestError.unexpectedCall }
+    func incidentWorkspace(id: String) async throws -> MobileIncidentWorkspace { throw TestError.unexpectedCall }
+    func acknowledgeIncident(id: String, idempotencyKey: String) async throws { throw TestError.unexpectedCall }
 
     func createMonitoring(_ payload: MonitoringMutationPayload) async throws -> MonitoringManagementResponse {
         throw TestError.unexpectedCall

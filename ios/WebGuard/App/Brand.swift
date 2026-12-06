@@ -27,6 +27,7 @@ enum WebGuardAccessibilityID {
     static let overviewDeliveryFailures = "webguard.overview.delivery-failures"
     static let overviewAttention = "webguard.overview.attention"
     static let overviewServiceLandscape = "webguard.overview.service-landscape"
+    static let overviewOnCall = "webguard.overview.on-call"
     static let overviewNextAction = "webguard.overview.next-action"
     static let monitoringList = "webguard.monitorings"
     static let monitoringSearch = "webguard.monitorings.search"
@@ -64,6 +65,10 @@ enum WebGuardAccessibilityID {
 
     static func notificationPreference(_ id: String) -> String {
         "webguard.settings.notification-preference.\(id)"
+    }
+
+    static func incidentAcknowledgement(_ id: String) -> String {
+        "webguard.monitorings.incident.acknowledgement.\(id)"
     }
 
     static func monitoringUptimeCalendarDay(_ date: String) -> String {
