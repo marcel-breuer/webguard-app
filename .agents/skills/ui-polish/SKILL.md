@@ -1,5 +1,5 @@
 ---
-name: unslop
+name: ui-polish
 description: Audit and improve UI craft while preserving the product's existing design direction. Use for new views, redesigns, or focused UI reviews, including native SwiftUI; adapt web-specific examples to the project's framework and conventions.
 license: CC-BY-4.0
 metadata:
@@ -12,7 +12,7 @@ metadata:
 
 unslop was created by Damir Sokolovsky ([@heydamir](https://x.com/heydamir)), who started the Unslopping series on X. It is licensed under CC BY 4.0, so keep this credit in any copy or adaptation.
 
-This repository carries the upstream skill from [heydamir/unslop](https://github.com/heydamir/unslop/tree/a6f121eee5f29c2f74976b75456feae8b66afb3a/skills/unslop), revision `a6f121eee5f29c2f74976b75456feae8b66afb3a`, under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). In WebGuard, adapt web-specific examples and tooling to native SwiftUI; preserve the conventions in the repository's `AGENTS.md`.
+This repository carries the upstream skill from [heydamir/unslop](https://github.com/heydamir/unslop/tree/a6f121eee5f29c2f74976b75456feae8b66afb3a/skills/unslop), revision `a6f121eee5f29c2f74976b75456feae8b66afb3a`, under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). In WebGuard, adapt web-specific examples and tooling to native SwiftUI; preserve the conventions in the repository's `AGENTS.md`. Changes from upstream: the skill is renamed from `unslop` to `ui-polish` (folder, `name` in `SKILL.md`, and `agents/openai.yaml`) so it does not collide with the `unslop` prose skill.
 
 Vibecoded UI fails in the same predictable ways. Every surface glows, every label has an emoji, spacing is whatever the model typed that day, and the copy shouts. Unslopping fixes the craft and keeps the product. The features, content and order of sections stay. What changes is that every size, color, word and image becomes deliberate.
 
