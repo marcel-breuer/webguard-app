@@ -196,6 +196,7 @@ If a command cannot be executed, state why and describe the risk.
 
 ## Git and Change Scope
 
+- For every substantial product, API, or user-facing capability change, a tracking issue MUST be opened in `marcel-breuer/webguard-landingpage` before implementation so its pages and feature copy can be updated. Routine fixes, refactors, and dependency-only changes do not qualify.
 - Keep changes limited to the task.
 - Do not perform unrelated refactoring or formatting of untouched files.
 - Do not overwrite local changes.
