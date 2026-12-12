@@ -60,7 +60,7 @@ jobs:
             test
 
       - name: Build app for iOS device
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         run: |
           set -eo pipefail
           xcodebuild \
@@ -74,7 +74,7 @@ jobs:
   release:
     name: Create GitHub release
     needs: build-and-test
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     concurrency:

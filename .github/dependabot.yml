@@ -1,12 +1,16 @@
 version: 2
 
+multi-ecosystem-groups:
+  all-dependencies:
+    schedule:
+      interval: daily
+      time: "00:00"
+
 updates:
   - package-ecosystem: "github-actions"
     directory: /
-    schedule:
-      interval: monthly
-      time: "00:00"
-      timezone: Europe/Berlin
+    patterns: ["*"]
+    multi-ecosystem-group: all-dependencies
     open-pull-requests-limit: 1
     assignees:
       - marcel-breuer
