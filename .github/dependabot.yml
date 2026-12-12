@@ -5,13 +5,13 @@ multi-ecosystem-groups:
     schedule:
       interval: daily
       time: "00:00"
+    open-pull-requests-limit: 1
 
 updates:
   - package-ecosystem: "github-actions"
     directory: /
     patterns: ["*"]
     multi-ecosystem-group: all-dependencies
-    open-pull-requests-limit: 1
     assignees:
       - marcel-breuer
     groups:
