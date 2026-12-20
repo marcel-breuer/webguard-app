@@ -1,18 +1,15 @@
 # AGENTS.md
 
-These instructions apply to every human or AI coding agent working in this repository, regardless of the tool, model, IDE, extension, CLI, automation platform, or execution environment.
+These instructions apply to every human or AI coding agent working in this repository, regardless of tool.
 
-This file is the canonical source of project-wide instructions. Adapter files for specific tools MUST stay thin and MUST reference this file, any nearer local `AGENTS.md`, and `.agent/skills/` without duplicating or contradicting the complete rule set.
+This file is the canonical source of project-wide instructions. Adapter files (e.g. `CLAUDE.md`) MUST stay thin pointers to this file.
 
 ## Scope and Applicability
 
-- These rules apply to all repository changes by humans and coding agents.
 - Local `AGENTS.md` files MAY add directory-specific rules. The nearest applicable `AGENTS.md` takes precedence for local implementation details.
 - Local rules MUST NOT weaken security, privacy, compliance, or reviewability requirements from this file.
-- Agent-specific adapters MUST NOT create different standards for different tools.
 - Shared skills in `.agent/skills/` supplement this file and never override it.
 - For new or redesigned SwiftUI views, and focused UI reviews, agents MUST invoke `$ui-polish` from `.agents/skills/ui-polish/SKILL.md`. Run its audit before proposing UI edits; apply its guidance in SwiftUI using the existing `Brand` tokens, components, and architecture below. Make only evidence-backed changes and preserve existing product behavior and conventions.
-- Tools without a repository-specific adapter, including OpenCode, Windsurf, Cline, Roo Code, Aider, and comparable agents, are governed directly by this file and `.agent/skills/`.
 
 ## Instruction Priority
 
@@ -42,7 +39,6 @@ Agents MUST NOT invent business requirements.
 - Non-secret build values live in `ios/WebGuard/Config/Debug.xcconfig` and `ios/WebGuard/Config/Release.xcconfig`.
 - APNs entitlement and privacy manifest files are included in `ios/WebGuard`.
 - There is no Docker, dependency manager, lockfile, database, or infrastructure-as-code configuration in this checkout. The Xcode project has a `WebGuardTests` XCTest target, and `.github/workflows/ios.yml` runs its simulator suite.
-- If project Docker or container configuration is added later, agents MUST prefer the project-defined container workflow for installs, commands, tests, and validation when technically possible.
 
 ## Source of Truth
 
@@ -62,18 +58,11 @@ Agents MUST NOT replace existing conventions with personal preferences without a
 - Read only files relevant to the current task.
 - Do not scan the full repository when targeted inspection is sufficient.
 - Prefer precise searches over broad file reads.
-- Avoid repeatedly reading unchanged files.
-- Do not restate the complete task before starting.
-- Do not repeat rules already defined in this file.
 - Do not include long implementation plans unless task complexity requires them.
 - Keep plans concise and focused on execution-critical steps.
-- Do not narrate routine tool usage.
 - Report only findings that affect implementation, validation, risk, or review.
 - Prefer diffs and targeted edits over rewriting complete files.
 - Avoid creating abstractions, documentation, comments, tests, or files that are not required.
-- Do not produce large code excerpts in final output when file references are sufficient.
-- Do not duplicate the same information across summaries, findings, and completion reports.
-- Use concise tables or short lists where they reduce repetition.
 - Token efficiency MUST NOT justify skipping required analysis, validation, correctness, or security work.
 
 Final output SHOULD normally include only what changed, files changed, validations executed, and unresolved issues, assumptions, or risks.
@@ -81,7 +70,7 @@ Final output SHOULD normally include only what changed, files changed, validatio
 ## Swift and iOS Standards
 
 - Follow Swift API Design Guidelines and existing project style: `UpperCamelCase` for types, `lowerCamelCase` for properties and methods, clear domain names for DTOs, views, services, and helpers.
-- Keep SwiftUI views as `struct View` types and shared visual helpers in small modifiers or components consistent with `Brand.swift`.
+- Keep shared visual helpers in small modifiers or components consistent with `Brand.swift`.
 - Keep app-wide mutable UI state on the main actor where it drives SwiftUI updates.
 - Use `async`/`await` for asynchronous API, APNs, and state workflows.
 - Use `Codable` models and repository-established ISO 8601 JSON date strategies for API and local persistence.
@@ -124,7 +113,7 @@ Final output SHOULD normally include only what changed, files changed, validatio
 
 ## Testing Rules
 
-- The existing `WebGuardTests` target uses XCTest. Follow the simulator test command in `ios/VALIDATION.md`.
+- The `WebGuardTests` target uses XCTest. Follow the simulator test command in `ios/VALIDATION.md`.
 - Add tests for new or changed business logic when feasible. If adding a test target, keep it scoped to the changed behavior and document the new validation command.
 - Bug fixes SHOULD include regression tests where practical.
 - Tests MUST verify observable behavior rather than implementation details.
@@ -133,7 +122,7 @@ Final output SHOULD normally include only what changed, files changed, validatio
 
 ## Validation Commands
 
-Prefer project-defined commands. This checkout has no Docker or container configuration; use Xcode tooling directly when validation is required. If container configuration is added later, prefer the project-defined container workflow when technically possible.
+Use Xcode tooling directly; if container configuration is added later, prefer the project-defined container workflow.
 
 | Change type | Required validation |
 | --- | --- |
@@ -156,7 +145,6 @@ If a command cannot be executed, state why and describe the risk.
 ## Security, Privacy, and Compliance
 
 - Secrets, credentials, tokens, APNs private keys, provisioning profiles, and production personal data MUST NOT be committed.
-- Use Keychain for mobile sessions and access tokens.
 - Use UserDefaults only for non-secret local cache data consistent with the privacy manifest.
 - Validate user input and remote responses at trust boundaries.
 - Do not bypass authentication, authorization, APNs permission flow, Keychain storage, or entitlement requirements.
@@ -179,12 +167,10 @@ If a command cannot be executed, state why and describe the risk.
 
 ## Frontend Rules
 
-- This app is a native SwiftUI frontend, not a web frontend.
 - Reuse `Brand` colors, card styling, content-width helpers, and existing layout patterns.
 - Provide loading, empty, and error states consistent with nearby screens.
 - Keep iPhone portrait and iPad portrait/landscape behavior usable.
 - Preserve accessibility basics: readable labels, Dynamic Type-friendly layouts where practical, and tappable controls with clear labels.
-- Avoid embedding network, persistence, or APNs logic directly in view bodies.
 
 ## Documentation Rules
 
@@ -237,16 +223,10 @@ A task is complete only when:
 
 ## CI/CD Pipeline
 
-Stand: 2026-11-15. The pipeline covers tests, releases, tags, and eligible Dependabot updates.
-
 Kept workflows:
 
 - `.github/workflows/ios.yml`, job `build-and-test`: release identity check (`scripts/validate-release-identity.sh`), XCTest simulator suite (`WebGuardTests`), and a device build on `main`. The identity check stays because it guards release validity.
 - `.github/workflows/ios.yml`, job `release`: after a green `build-and-test` on `main`, creates the `vX.Y.Z` tag and GitHub release if the commit has none yet.
 - `.github/workflows/dependabot-auto-merge.yml`: queues Dependabot patch and minor updates for auto-merge after their pull request checks pass. Major updates are not auto-merged.
-
-Unchanged: `.github/dependabot.yml` is version-update configuration, not a workflow.
-
-Dependencies: `release` depends on `build-and-test` (`needs:`).
 
 Rule: run all pipeline steps locally before every PR. Run the identity check, device build, and simulator tests. Check the release job syntactically only and never create real releases or tags from a local run.
