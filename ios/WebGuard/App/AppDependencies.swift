@@ -5,6 +5,7 @@ enum WebGuardBudgets {
     static let apiRequestTimeout: TimeInterval = 15
     static let monitoringFreshnessWindow: TimeInterval = 5 * 60
     static let notificationBoardFreshnessWindow: TimeInterval = 5 * 60
+    static let notificationPreferenceConcurrency = 6
 }
 
 enum WebGuardPerformance {

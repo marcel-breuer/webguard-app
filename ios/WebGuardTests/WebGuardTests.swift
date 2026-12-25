@@ -1067,6 +1067,101 @@ final class AppStateTests: XCTestCase {
         XCTAssertNil(state.alert)
     }
 
+    func testNotificationPreferencesLoadConcurrentlyUpToTheLimit() async {
+        let limit = WebGuardBudgets.notificationPreferenceConcurrency
+        let api = MockAPIClient()
+        let gate = AsyncTestGate()
+        let counter = TestRequestCounter()
+        let saturated = expectation(description: "limit requests in flight")
+        api.preferenceHandler = { id in
+            await counter.increment()
+            if await counter.value() == limit { saturated.fulfill() }
+            await gate.wait()
+            return Self.preference(id)
+        }
+        let cache = InMemoryCacheStore(monitors: Self.monitors(limit * 3))
+        let state = AppState(
+            keychain: InMemorySessionStore(session: Fixtures.session()),
+            cache: cache,
+            apnsService: .shared,
+            clientFactory: { _ in api }
+        )
+
+        let load = Task { await state.loadNotificationPreferences() }
+        await fulfillment(of: [saturated], timeout: 2)
+        try? await Task.sleep(nanoseconds: 50_000_000)
+        let inFlight = await counter.value()
+        XCTAssertEqual(inFlight, limit)
+        await gate.open()
+        await load.value
+
+        XCTAssertEqual(state.notificationPreferences.count, limit * 3)
+        XCTAssertEqual(cache.loadNotificationPreferences().count, limit * 3)
+    }
+
+    func testNotificationPreferenceFailureStopsLoadingAndShowsError() async {
+        let api = MockAPIClient()
+        let counter = TestRequestCounter()
+        api.preferenceHandler = { _ in
+            await counter.increment()
+            throw TestError.requestFailed
+        }
+        let state = AppState(
+            keychain: InMemorySessionStore(session: Fixtures.session()),
+            cache: InMemoryCacheStore(monitors: Self.monitors(30)),
+            apnsService: .shared,
+            clientFactory: { _ in api }
+        )
+
+        await state.loadNotificationPreferences()
+
+        let requests = await counter.value()
+        XCTAssertLessThanOrEqual(requests, WebGuardBudgets.notificationPreferenceConcurrency)
+        XCTAssertNotNil(state.errorMessage)
+        XCTAssertTrue(state.notificationPreferences.isEmpty)
+    }
+
+    func testNotificationPreferencesArrivingAfterSignOutAreDiscarded() async {
+        let api = MockAPIClient()
+        let gate = AsyncTestGate()
+        let started = expectation(description: "preference request started")
+        api.preferenceHandler = { id in
+            started.fulfill()
+            await gate.wait()
+            return Self.preference(id)
+        }
+        let cache = InMemoryCacheStore(monitors: Self.monitors(1))
+        let state = AppState(
+            keychain: InMemorySessionStore(session: Fixtures.session()),
+            cache: cache,
+            apnsService: .shared,
+            clientFactory: { _ in api }
+        )
+
+        let load = Task { await state.loadNotificationPreferences() }
+        await fulfillment(of: [started], timeout: 2)
+        await state.signOut()
+        await gate.open()
+        await load.value
+
+        XCTAssertTrue(state.notificationPreferences.isEmpty)
+        XCTAssertTrue(cache.loadNotificationPreferences().isEmpty)
+        XCTAssertNil(state.errorMessage)
+    }
+
+    private static func monitors(_ count: Int) -> [KnownMonitor] {
+        (0..<count).map { index in
+            var monitor = Fixtures.monitor(status: "up")
+            monitor.id = "monitor-\(index)"
+            return monitor
+        }
+    }
+
+    private nonisolated static func preference(_ id: String) -> MonitoringNotificationPreference {
+        let json = #"{"monitoring_id":"\#(id)","effective":{"notification_on_failure":true,"notification_channels":["push"],"ssl_expiry_warning_days":14},"source":"user","permitted_channels":["push"],"can_update":true,"updated_at":null}"#
+        return try! WebGuardJSONCoding.makeDecoder().decode(MonitoringNotificationPreference.self, from: Data(json.utf8))
+    }
+
     func testDetailRefreshKeepsCachedPayloadWhenOffline() async throws {
         let cachedDetail = try Fixtures.monitoringDetail()
         let monitor = Fixtures.monitor(status: "up")
@@ -1229,6 +1324,7 @@ private final class MockAPIClient: WebGuardAPIClientProtocol {
     var notificationBoardResult: Result<MobileNotificationBoardResponse, Error> = .failure(TestError.unexpectedCall)
     var markNotificationReadResult: Result<Void, Error> = .success(())
     var markAllNotificationReadResult: Result<Int, Error> = .success(0)
+    var preferenceHandler: ((String) async throws -> MonitoringNotificationPreference)?
     var logoutCount = 0
     let monitoringRequestCounter = TestRequestCounter()
     var monitoringListGate: AsyncTestGate?
@@ -1327,7 +1423,8 @@ private final class MockAPIClient: WebGuardAPIClientProtocol {
     func deleteIncidentTimelineEvent(statusPageID: String, incidentID: String, eventID: String) async throws {}
 
     func monitoringNotificationPreference(monitorID: String) async throws -> MonitoringNotificationPreference {
-        throw TestError.unexpectedCall
+        guard let preferenceHandler else { throw TestError.unexpectedCall }
+        return try await preferenceHandler(monitorID)
     }
 
     func updateMonitoringNotificationPreference(

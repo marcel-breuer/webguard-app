@@ -888,23 +888,39 @@ final class AppState: ObservableObject {
     }
 
     func loadNotificationPreferences() async {
-        guard let client = apiClient else {
+        guard let client = apiClient, let userID = session?.user.id else {
             return
         }
 
-        for monitor in monitors {
-            do {
-                let preference = try await client.monitoringNotificationPreference(monitorID: monitor.id)
-                notificationPreferences[monitor.id] = preference
-                cache.saveNotificationPreferences(notificationPreferences)
-            } catch WebGuardAPIError.unauthorized {
-                await signOut()
-                show(WebGuardAPIError.unauthorized)
-                return
-            } catch {
-                show(error)
-                return
+        var pending = monitors.map(\.id).makeIterator()
+        do {
+            // One request per monitor; the first failure cancels the rest.
+            try await withThrowingTaskGroup(of: (String, MonitoringNotificationPreference).self) { group in
+                func loadNext() {
+                    guard let id = pending.next() else { return }
+                    group.addTask { @MainActor in
+                        (id, try await client.monitoringNotificationPreference(monitorID: id))
+                    }
+                }
+
+                for _ in 0..<WebGuardBudgets.notificationPreferenceConcurrency {
+                    loadNext()
+                }
+
+                while let (id, preference) = try await group.next() {
+                    // Signed out or switched account meanwhile: drop what is left.
+                    guard session?.user.id == userID else { return }
+                    notificationPreferences[id] = preference
+                    cache.saveNotificationPreferences(notificationPreferences)
+                    loadNext()
+                }
             }
+        } catch {
+            guard session?.user.id == userID else { return }
+            if case WebGuardAPIError.unauthorized = error {
+                await signOut()
+            }
+            show(error)
         }
     }
 

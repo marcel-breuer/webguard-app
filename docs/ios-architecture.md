@@ -76,4 +76,6 @@ There is no periodic `BGAppRefreshTask`. The app refreshes the list when it is e
 
 Monitor rows are rendered in a `LazyVStack`. The app emits Points of Interest intervals for `AppStateInitialization`, `MonitoringListFiltering`, and `MonitoringRefresh`. The XCTest target also measures decoding the cached list at its supported capacity of 100 monitors.
 
+Notification preferences are one request per monitoring, at most six at a time. The first failure cancels the remaining requests.
+
 For a device-specific profile, run the app with a 100-monitor test account and record cold launch, first list presentation, scroll rendering, and a pull-to-refresh in Instruments. Use the App Launch, SwiftUI, and Points of Interest instruments. Record device model, iOS version, cache state, network, and the observed intervals with each result; do not compare measurements from different device or network conditions as if they were the same workload. The repository sets request and freshness budgets, but does not set a launch- or frame-time SLA because no reference device target is defined.
