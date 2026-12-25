@@ -386,6 +386,44 @@ final class WebGuardTests: XCTestCase {
         XCTAssertEqual(updatePayload["check_interval_minutes"] as? Int, 5)
     }
 
+    func testClientLoadsEveryMonitoringPage() async throws {
+        URLProtocolStub.reset()
+        URLProtocolStub.install { request in
+            let page = request.url?.query?.hasSuffix("page=2") == true ? 2 : 1
+            let ids = page == 1 ? ["a", "b"] : ["b", "c"]
+            let data = ids.map { id in
+                #"{"id":"\#(id)","name":"\#(id)","target":"https://example.test","groups":[],"open_incident":false,"maintenance":{"has_recurring_window":false}}"#
+            }.joined(separator: ",")
+            let response = HTTPURLResponse(url: request.url!, statusCode: 200, httpVersion: nil, headerFields: ["Content-Type": "application/json"])!
+            return (response, Data(#"{"data":[\#(data)],"meta":{"current_page":\#(page),"last_page":2}}"#.utf8))
+        }
+        defer { URLProtocolStub.reset() }
+        let configuration = URLSessionConfiguration.ephemeral
+        configuration.protocolClasses = [URLProtocolStub.self]
+        let client = WebGuardAPIClient(serverURL: URL(string: "https://webguard.example.test")!, token: "mobile-token", urlSession: URLSession(configuration: configuration))
+
+        let monitors = try await client.listMonitorings()
+
+        XCTAssertEqual(monitors.map(\.id), ["a", "b", "c"])
+        XCTAssertEqual(URLProtocolStub.recordedRequests().compactMap { $0.url?.query }, ["per_page=100&page=1", "per_page=100&page=2"])
+    }
+
+    func testClientDecodesCoreTeamsResponse() async throws {
+        URLProtocolStub.reset()
+        URLProtocolStub.install { request in
+            let response = HTTPURLResponse(url: request.url!, statusCode: 200, httpVersion: nil, headerFields: ["Content-Type": "application/json"])!
+            return (response, Data(#"{"data":{"teams":[{"id":"team-1","name":"Operations","description":null,"member_count":2,"monitoring_count":1,"role":"admin"}]}}"#.utf8))
+        }
+        defer { URLProtocolStub.reset() }
+        let configuration = URLSessionConfiguration.ephemeral
+        configuration.protocolClasses = [URLProtocolStub.self]
+        let client = WebGuardAPIClient(serverURL: URL(string: "https://webguard.example.test")!, token: "mobile-token", urlSession: URLSession(configuration: configuration))
+
+        let teams = try await client.teams()
+
+        XCTAssertEqual(teams.map(\.name), ["Operations"])
+    }
+
     func testClientTreatsUnauthorizedAndUnexpectedMonitoringResponsesAsFailures() async throws {
         URLProtocolStub.reset()
         URLProtocolStub.install { request in
@@ -690,6 +728,68 @@ final class AppStateTests: XCTestCase {
         XCTAssertEqual(state.overview.recommendedAction, "notifications")
         XCTAssertEqual(state.monitors, [monitor])
         XCTAssertTrue(state.isMonitoringDataStale)
+    }
+
+    func testOverviewRefreshKeepsMonitorDetailsAndTheRestOfTheList() async {
+        var first = Fixtures.monitor(status: "up")
+        first.type = "keyword"
+        first.groups = [MonitoringGroupReference(id: "group-1", name: "Production")]
+        var second = first
+        second.id = "monitor-2"
+        var overview = Fixtures.overview(for: first, recommendedAction: "monitorings")
+        overview.summary.total = 2
+        let api = MockAPIClient()
+        api.overviewResult = .success(overview)
+        api.monitoringsResult = .success([first, second])
+        let state = AppState(
+            keychain: InMemorySessionStore(session: Fixtures.session()),
+            cache: InMemoryCacheStore(monitors: [first, second]),
+            apnsService: .shared,
+            clientFactory: { _ in api }
+        )
+
+        await state.refreshOverview()
+        XCTAssertEqual(state.monitors, [first, second])
+
+        // The full list cannot be loaded: keep what is there instead of the first page.
+        api.monitoringsResult = .failure(TestError.requestFailed)
+        await state.refreshOverview()
+        XCTAssertEqual(state.monitors.map(\.id), [first.id, second.id])
+
+        // The overview holds everything: it replaces the list and keeps the details.
+        overview.summary.total = 1
+        api.overviewResult = .success(overview)
+        await state.refreshOverview()
+        XCTAssertEqual(state.monitors.map(\.id), [first.id])
+        XCTAssertEqual(state.monitors.first?.type, "keyword")
+        XCTAssertEqual(state.monitors.first?.groups, first.groups)
+    }
+
+    func testPushEventDoesNotShrinkTheListToTheCachedLimit() async {
+        let all = (0..<150).map { index in
+            var monitor = Fixtures.monitor(status: "up")
+            monitor.id = "monitor-\(index)"
+            return monitor
+        }
+        let api = MockAPIClient()
+        api.monitoringsResult = .success(all)
+        let cache = InMemoryCacheStore()
+        let state = AppState(
+            keychain: InMemorySessionStore(session: Fixtures.session()),
+            cache: cache,
+            apnsService: .shared,
+            clientFactory: { _ in api }
+        )
+        await state.refreshMonitorings()
+
+        NotificationCenter.default.post(name: .didReceivePushEvent, object: PushEvent(
+            id: "event-1", eventType: "incident", severity: "critical", monitoringID: "monitor-120",
+            monitoringName: "API", monitoringTarget: "https://example.test", occurredAt: Date(),
+            notificationID: "event-1", receivedAt: Date()
+        ))
+        try? await Task.sleep(nanoseconds: 50_000_000)
+
+        XCTAssertEqual(state.monitors.count, 150)
     }
 
     func testMonitoringDataBecomesStaleAfterFiveMinuteBudget() {

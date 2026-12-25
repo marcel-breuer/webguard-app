@@ -604,14 +604,27 @@ final class AppState: ObservableObject {
             nextOverview.onCall = overview.onCall
             overview = nextOverview
             cache.saveOverview(nextOverview)
-            let nextMonitors = nextOverview.services.map { service in
-                KnownMonitor(
-                    id: service.id,
-                    name: service.name,
-                    target: service.target,
-                    status: service.status,
-                    lastSeenAt: service.lastCheckedAt ?? Date()
-                )
+            let known = Dictionary(monitors.map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
+            var nextMonitors = nextOverview.services.map { service in
+                // Keep what only the monitor list knows: type, groups, ownership, maintenance window.
+                var monitor = known[service.id]
+                    ?? KnownMonitor(id: service.id, name: service.name, target: service.target, lastSeenAt: Date())
+                monitor.name = service.name
+                monitor.target = service.target
+                monitor.status = service.status
+                monitor.type = service.type ?? monitor.type
+                monitor.lastSeenAt = service.lastCheckedAt ?? Date()
+                monitor.maintenanceActive = service.status == "maintenance"
+                return monitor
+            }
+            if nextOverview.summary.total > nextMonitors.count {
+                // The overview carries only its first page, which must not replace the whole list.
+                let userID = session?.user.id
+                let allMonitors = try? await client.listMonitorings()
+                guard session?.user.id == userID else {
+                    return
+                }
+                nextMonitors = allMonitors ?? monitors
             }
             if !nextMonitors.isEmpty {
                 cache.saveMonitors(nextMonitors)
@@ -1058,7 +1071,10 @@ final class AppState: ObservableObject {
             notificationBoardMeta.unreadCount += 1
             saveNotificationBoardCache()
         }
-        monitors = cache.loadMonitors()
+        // The cache keeps a bounded number of monitors; don't shrink the list in memory to that.
+        let cached = cache.loadMonitors()
+        let cachedIDs = Set(cached.map(\.id))
+        monitors = cached + monitors.filter { !cachedIDs.contains($0.id) }
         var fallback = MobileOverviewPayload.fallback(monitors: monitors, events: events)
         fallback.onCall = overview.onCall
         overview = fallback
