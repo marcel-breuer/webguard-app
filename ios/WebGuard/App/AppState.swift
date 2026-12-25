@@ -37,6 +37,11 @@ final class AppState: ObservableObject {
     private let serverURLProvider: () throws -> URL
     private var notificationObservers: [NSObjectProtocol] = []
     private var isMonitoringRefreshInFlight = false
+    // Overview refreshes may overlap: only one newer than what is shown may publish.
+    private var overviewRefreshCount = 0
+    private var shownOverviewRefresh = 0
+    /// Fills in on-call data after `refreshOverview` has already returned.
+    private(set) var onCallFill: Task<Void, Never>?
 
     convenience init() {
         self.init(
@@ -582,11 +587,21 @@ final class AppState: ObservableObject {
             return
         }
 
+        overviewRefreshCount += 1
+        let refresh = overviewRefreshCount
+        let userID = session?.user.id ?? ""
         monitoringLoadState = monitors.isEmpty ? .loading : .refreshing
+        // On-call takes one request per team and schedule, so the overview must not wait for it.
+        let onCallRequest = Task { try? await client.onCallSummary(userID: userID) }
         do {
-            async let onCallRequest = try? await client.onCallSummary(userID: session?.user.id ?? "")
             var nextOverview = try await client.operationsOverview(servicePage: 1)
-            nextOverview.onCall = await onCallRequest
+            guard refresh > shownOverviewRefresh, session?.user.id == userID else {
+                onCallRequest.cancel()
+                return
+            }
+            shownOverviewRefresh = refresh
+            onCallFill?.cancel()
+            nextOverview.onCall = overview.onCall
             overview = nextOverview
             cache.saveOverview(nextOverview)
             let nextMonitors = nextOverview.services.map { service in
@@ -608,10 +623,36 @@ final class AppState: ObservableObject {
             isOffline = false
             updateLastAPICallAt()
             monitoringLoadState = monitors.isEmpty ? .empty : .loaded
-        } catch WebGuardAPIError.unauthorized {
-            await signOut()
-            show(WebGuardAPIError.unauthorized)
+            onCallFill = Task {
+                let onCall = await withTaskCancellationHandler {
+                    await onCallRequest.value
+                } onCancel: {
+                    onCallRequest.cancel()
+                }
+                guard !Task.isCancelled, shownOverviewRefresh == refresh, session?.user.id == userID else {
+                    return
+                }
+
+                overview.onCall = onCall
+                // `overview` may be a local fallback by now, so only patch the cached server overview.
+                if var cached = cache.loadOverview() {
+                    cached.onCall = onCall
+                    cache.saveOverview(cached)
+                }
+            }
         } catch {
+            onCallRequest.cancel()
+            // A late failure must not overwrite newer data or sign out another session.
+            guard refresh > shownOverviewRefresh, session?.user.id == userID else {
+                return
+            }
+
+            if case WebGuardAPIError.unauthorized = error {
+                await signOut()
+                show(error)
+                return
+            }
+
             isOffline = true
             if overview.services.isEmpty {
                 overview = .fallback(monitors: monitors, events: events)
@@ -969,6 +1010,10 @@ final class AppState: ObservableObject {
 
             try? await client.logout()
         }
+
+        // Anything still in flight belongs to the session being cleared.
+        shownOverviewRefresh = overviewRefreshCount
+        onCallFill?.cancel()
 
         try? keychain.clearSession()
         cache.clear()
