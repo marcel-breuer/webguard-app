@@ -60,6 +60,8 @@ Incident update, follow-up, and timeline creation requests include an `Idempoten
 | Overlapping monitoring refreshes | 1 request | A second list refresh returns while the active request updates shared state |
 | Cached monitors / push events / monitor details | 100 / 50 / 20 | Older entries are discarded when these caches are saved |
 
+An overview refresh publishes the overview as soon as it arrives. On-call data needs one request per team and schedule, so it is filled in afterwards; the previous value stays visible until then.
+
 The first sign-in performs the required monitoring-list request and optional overview request concurrently. If the overview request fails, the app builds a local fallback from monitorings and events. If monitorings cannot be loaded, sign-in fails without saving the session.
 
 There is no periodic `BGAppRefreshTask`. The app refreshes the list when it is empty or stale on screen entry and when the user pulls to refresh. APNs delivers monitoring events while the app is suspended when iOS permits remote-notification delivery. On a network failure, cached data stays visible with an offline or stale state and a retry action. A `401` or `403` clears the session and its account cache.

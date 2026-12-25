@@ -832,6 +832,117 @@ final class AppStateTests: XCTestCase {
         XCTAssertGreaterThan(state.lastMonitoringRefreshAt ?? .distantPast, staleRefresh)
     }
 
+    func testOverviewIsPublishedBeforeOnCallArrives() async {
+        let monitor = Fixtures.monitor(status: "up")
+        let overview = Fixtures.overview(for: monitor, recommendedAction: "monitorings")
+        let cache = InMemoryCacheStore()
+        let api = MockAPIClient()
+        api.overviewResult = .success(overview)
+        api.onCallSummaryResult = .success(Self.onCall("Current responder"))
+        let onCallGate = AsyncTestGate()
+        api.onCallGate = onCallGate
+        let state = AppState(
+            keychain: InMemorySessionStore(session: Fixtures.session()),
+            cache: cache,
+            apnsService: .shared,
+            clientFactory: { _ in api }
+        )
+
+        await state.refreshOverview()
+
+        XCTAssertEqual(state.overview, overview)
+        XCTAssertEqual(cache.loadOverview(), overview)
+        XCTAssertEqual(state.monitoringLoadState, .loaded)
+
+        await onCallGate.open()
+        await state.onCallFill?.value
+
+        XCTAssertEqual(state.overview.onCall, Self.onCall("Current responder"))
+        XCTAssertEqual(cache.loadOverview()?.onCall, Self.onCall("Current responder"))
+    }
+
+    func testRefreshKeepsPreviousOnCallUntilNewAnswerAndClearsItOnFailure() async {
+        var cached = Fixtures.overview(for: Fixtures.monitor(status: "up"), recommendedAction: "monitorings")
+        cached.onCall = Self.onCall("Previous responder")
+        let api = MockAPIClient()
+        api.overviewResult = .success(Fixtures.overview(for: Fixtures.monitor(status: "down"), recommendedAction: "incidents"))
+        api.onCallSummaryResult = .failure(TestError.requestFailed)
+        let onCallGate = AsyncTestGate()
+        api.onCallGate = onCallGate
+        let state = AppState(
+            keychain: InMemorySessionStore(session: Fixtures.session()),
+            cache: InMemoryCacheStore(overview: cached),
+            apnsService: .shared,
+            clientFactory: { _ in api }
+        )
+
+        await state.refreshOverview()
+        XCTAssertEqual(state.overview.onCall, Self.onCall("Previous responder"))
+
+        await onCallGate.open()
+        await state.onCallFill?.value
+        XCTAssertNil(state.overview.onCall)
+    }
+
+    func testLateOnCallIsDiscardedAfterSignOut() async {
+        let cache = InMemoryCacheStore()
+        let api = MockAPIClient()
+        api.overviewResult = .success(Fixtures.overview(for: Fixtures.monitor(status: "up"), recommendedAction: "monitorings"))
+        api.onCallSummaryResult = .success(Self.onCall("Old account"))
+        let onCallGate = AsyncTestGate()
+        api.onCallGate = onCallGate
+        let state = AppState(
+            keychain: InMemorySessionStore(session: Fixtures.session()),
+            cache: cache,
+            apnsService: .shared,
+            clientFactory: { _ in api }
+        )
+
+        await state.refreshOverview()
+        let fill = state.onCallFill
+        await state.signOut()
+        await onCallGate.open()
+        await fill?.value
+
+        XCTAssertNil(state.overview.onCall)
+        XCTAssertNil(cache.loadOverview())
+    }
+
+    func testOlderOverlappingRefreshDoesNotOverwriteNewerOne() async {
+        let older = Fixtures.overview(for: Fixtures.monitor(status: "down"), recommendedAction: "incidents")
+        let newer = Fixtures.overview(for: Fixtures.monitor(status: "up"), recommendedAction: "monitorings")
+        let api = MockAPIClient()
+        api.overviewResult = .success(older)
+        let overviewGate = AsyncTestGate()
+        api.overviewGate = overviewGate
+        let olderStarted = expectation(description: "older overview request started")
+        api.onOverviewStarted = { olderStarted.fulfill() }
+        let state = AppState(
+            keychain: InMemorySessionStore(session: Fixtures.session()),
+            cache: InMemoryCacheStore(),
+            apnsService: .shared,
+            clientFactory: { _ in api }
+        )
+
+        let olderRefresh = Task { await state.refreshOverview() }
+        await fulfillment(of: [olderStarted], timeout: 2)
+        api.onOverviewStarted = nil
+        api.overviewGate = nil
+        api.overviewResult = .success(newer)
+        await state.refreshOverview()
+        await overviewGate.open()
+        await olderRefresh.value
+
+        XCTAssertEqual(state.overview.recommendedAction, newer.recommendedAction)
+    }
+
+    private static func onCall(_ name: String) -> OnCallSummary {
+        OnCallSummary(
+            onCallNow: [OnCallAssignment(teamID: "t", teamName: "Operations", scheduleID: "s", scheduleName: "Primary", userName: name)],
+            myNextShifts: []
+        )
+    }
+
     func testNotificationBoardRefreshCachesServerEntriesAndUnreadCount() async {
         let entry = MobileNotificationBoardEntry(
             id: "notification-1",
@@ -1234,6 +1345,8 @@ private final class MockAPIClient: WebGuardAPIClientProtocol {
     var monitoringListGate: AsyncTestGate?
     var onMonitoringListStarted: (() -> Void)?
     var onOverviewStarted: (() -> Void)?
+    var overviewGate: AsyncTestGate?
+    var onCallGate: AsyncTestGate?
 
     func login(email: String, password: String, deviceContext: DeviceContext) async throws -> MobileLoginData {
         try loginResult.get()
@@ -1253,12 +1366,17 @@ private final class MockAPIClient: WebGuardAPIClientProtocol {
     }
 
     func operationsOverview(servicePage: Int) async throws -> MobileOverviewPayload {
+        // Read before suspending so a test can change the result for a later request.
+        let result = overviewResult
+        let gate = overviewGate
         onOverviewStarted?()
-        return try overviewResult.get()
+        await gate?.wait()
+        return try result.get()
     }
 
     func onCallSummary(userID: String) async throws -> OnCallSummary {
-        try onCallSummaryResult.get()
+        await onCallGate?.wait()
+        return try onCallSummaryResult.get()
     }
 
     func registerAPNsDevice(
