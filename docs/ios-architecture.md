@@ -24,7 +24,7 @@ The app reads its base URL from `WEBGUARD_BASE_URL`. Mobile resources use `/api/
 | --- | --- |
 | `POST` | `/api/mobile/login` |
 | `POST` | `/api/mobile/logout` |
-| `GET` | `/api/monitorings` |
+| `GET` | `/api/monitorings?per_page=100&page={page}` |
 | `POST`, `PATCH`, `DELETE` | `/api/monitorings`, `/api/monitorings/{id}` |
 | `GET` | `/api/monitorings/{id}/status` |
 | `GET` | `/api/mobile/monitorings/{id}?days={1..90}&incident_limit=20&incident_offset={offset}` |

@@ -101,9 +101,19 @@ final class WebGuardAPIClient: WebGuardAPIClientProtocol {
     }
 
     func listMonitorings() async throws -> [KnownMonitor] {
-        let response: MonitoringListResponse = try await request("/monitorings", method: "GET")
+        var summaries: [MonitoringSummary] = []
+        var seenIDs: Set<String> = []
+        var page = 1
+        var lastPage = 1
+        repeat {
+            let response: MonitoringListResponse = try await request("/monitorings?per_page=100&page=\(page)", method: "GET")
+            // Offset pages can repeat an entry when the list changes between requests.
+            summaries += response.data.filter { seenIDs.insert($0.id).inserted }
+            lastPage = response.data.isEmpty ? page : response.meta?.lastPage ?? page
+            page += 1
+        } while page <= lastPage
 
-        return response.data.map { monitoring in
+        return summaries.map { monitoring in
             KnownMonitor(
                 id: monitoring.id,
                 name: monitoring.name,
@@ -282,8 +292,8 @@ final class WebGuardAPIClient: WebGuardAPIClientProtocol {
     }
 
     func teams() async throws -> [TeamSummary] {
-        let response: TeamListResponse = try await request("/teams", method: "GET")
-        return response.data
+        let response: MobileTeamsResponse = try await request("/teams", method: "GET")
+        return response.data.teams
     }
 
     func moveMonitoring(id: String, toTeamID: String?) async throws -> MonitoringManagementResponse {

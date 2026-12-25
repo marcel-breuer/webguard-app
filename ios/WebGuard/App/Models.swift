@@ -208,7 +208,6 @@ struct MonitoringGroupMutationPayload: Encodable {
     }
 }
 
-struct TeamListResponse: Decodable { var data: [TeamSummary] }
 struct TeamSummary: Decodable, Identifiable {
     var id: String
     var name: String
@@ -1088,6 +1087,15 @@ struct ServicePagination: Codable, Equatable {
 
 struct MonitoringListResponse: Decodable {
     var data: [MonitoringSummary]
+    var meta: Meta?
+
+    struct Meta: Decodable {
+        var lastPage: Int?
+
+        enum CodingKeys: String, CodingKey {
+            case lastPage = "last_page"
+        }
+    }
 }
 
 struct MonitoringSummary: Decodable, Identifiable {
