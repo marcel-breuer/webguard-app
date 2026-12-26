@@ -4,6 +4,7 @@ enum WebGuardAPIError: LocalizedError {
     case invalidResponse
     case requestFailed(Int)
     case unauthorized
+    case forbidden
 
     var errorDescription: String? {
         switch self {
@@ -15,6 +16,8 @@ enum WebGuardAPIError: LocalizedError {
             return "Der WebGuard-Dienst ist derzeit nicht erreichbar. Bitte versuche es spaeter erneut."
         case .unauthorized:
             return "Die Anmeldung ist abgelaufen. Bitte melde dich erneut an."
+        case .forbidden:
+            return "Diese Aktion ist für dein Konto nicht erlaubt."
         }
     }
 }
@@ -548,8 +551,12 @@ final class WebGuardAPIClient: WebGuardAPIClientProtocol {
         }
 
         guard (200..<300).contains(httpResponse.statusCode) else {
-            if httpResponse.statusCode == 401 || httpResponse.statusCode == 403 {
+            if httpResponse.statusCode == 401 {
                 throw WebGuardAPIError.unauthorized
+            }
+
+            if httpResponse.statusCode == 403 {
+                throw WebGuardAPIError.forbidden
             }
 
             throw WebGuardAPIError.requestFailed(httpResponse.statusCode)

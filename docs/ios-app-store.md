@@ -284,5 +284,5 @@ Nach Release:
 
 - Crash Reports beobachten
 - APNs Delivery im Backend loggen
-- Login-Fehler und 401/403 API-Fehler pruefen
+- Login-Fehler sowie 401 (Sitzung abgelaufen) und 403 (Aktion nicht erlaubt) getrennt pruefen
 - App Store Bewertungen und Review Feedback verfolgen

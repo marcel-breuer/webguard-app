@@ -48,7 +48,7 @@ The app reads its base URL from `WEBGUARD_BASE_URL`. Mobile resources use `/api/
 | `POST` | `/api/mobile/status-pages/{id}/incidents/{incidentId}/updates`, `/follow-ups`, and `/timeline` |
 | `PATCH`, `DELETE` | `/api/mobile/status-pages/{id}/incidents/{incidentId}/follow-ups/{followUpId}` and `/timeline/{eventId}` |
 
-Incident update, follow-up, and timeline creation requests include an `Idempotency-Key`. A `204` response is accepted only for calls that expect no response body. HTTP `401` and `403` are treated as an expired or unauthorized session; other HTTP failures use localized messages that do not expose response bodies.
+Incident update, follow-up, and timeline creation requests include an `Idempotency-Key`. A `204` response is accepted only for calls that expect no response body. HTTP `401` is treated as an expired or unauthorized session. HTTP `403` only rejects the action and keeps the session. Other HTTP failures use localized messages that do not expose response bodies.
 
 ## Refresh and offline behavior
 
@@ -64,7 +64,7 @@ An overview refresh publishes the overview as soon as it arrives. On-call data n
 
 The first sign-in performs the required monitoring-list request and optional overview request concurrently. If the overview request fails, the app builds a local fallback from monitorings and events. If monitorings cannot be loaded, sign-in fails without saving the session.
 
-There is no periodic `BGAppRefreshTask`. The app refreshes the list when it is empty or stale on screen entry and when the user pulls to refresh. APNs delivers monitoring events while the app is suspended when iOS permits remote-notification delivery. On a network failure, cached data stays visible with an offline or stale state and a retry action. A `401` or `403` clears the session and its account cache.
+There is no periodic `BGAppRefreshTask`. The app refreshes the list when it is empty or stale on screen entry and when the user pulls to refresh. APNs delivers monitoring events while the app is suspended when iOS permits remote-notification delivery. On a network failure, cached data stays visible with an offline or stale state and a retry action. A `401` clears the session and its account cache; a `403` does not.
 
 ## Persistence and privacy
 

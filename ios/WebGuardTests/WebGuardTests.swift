@@ -259,7 +259,7 @@ final class WebGuardTests: XCTestCase {
         XCTAssertTrue(requests.contains { $0.url?.path == "/api/teams/team-1/on-call-schedules/schedule-1/shifts" && $0.url?.query == "count=50" })
     }
 
-    func testClientTreatsIncidentWorkspacePermissionErrorsAsUnauthorized() async throws {
+    func testClientTreatsIncidentWorkspacePermissionErrorsAsForbidden() async throws {
         URLProtocolStub.reset()
         URLProtocolStub.install { request in
             let response = HTTPURLResponse(url: request.url!, statusCode: 403, httpVersion: nil, headerFields: nil)!
@@ -277,8 +277,8 @@ final class WebGuardTests: XCTestCase {
                 incidentID: "incident-1",
                 payload: MobileIncidentMetadataPayload(incidentType: nil, severity: nil, affectedService: nil, customerImpact: nil, contributingCategory: nil)
             )
-            XCTFail("Expected unauthorized response")
-        } catch WebGuardAPIError.unauthorized {
+            XCTFail("Expected forbidden response")
+        } catch WebGuardAPIError.forbidden {
             // Expected.
         } catch {
             XCTFail("Unexpected error: \(error)")
@@ -469,7 +469,7 @@ final class WebGuardTests: XCTestCase {
         do {
             try await client.deleteMonitoring(id: "monitor-1")
             XCTFail("Expected forbidden response")
-        } catch WebGuardAPIError.unauthorized {
+        } catch WebGuardAPIError.forbidden {
             // Expected.
         } catch {
             XCTFail("Unexpected error: \(error)")
@@ -1241,6 +1241,60 @@ final class AppStateTests: XCTestCase {
         XCTAssertEqual(state.errorMessage, WebGuardAPIError.unauthorized.localizedDescription)
     }
 
+    func testForbiddenRequestKeepsSessionAndCaches() async {
+        let sessionStore = InMemorySessionStore(session: Fixtures.session())
+        let cache = InMemoryCacheStore(monitors: [Fixtures.monitor(status: "up")])
+        let api = MockAPIClient()
+        api.monitoringsResult = .failure(WebGuardAPIError.forbidden)
+        let state = AppState(
+            keychain: sessionStore,
+            cache: cache,
+            apnsService: .shared,
+            clientFactory: { _ in api }
+        )
+
+        await state.refreshMonitorings()
+
+        XCTAssertNotNil(state.session)
+        XCTAssertNotNil(sessionStore.session)
+        XCTAssertEqual(cache.loadMonitors().count, 1)
+        XCTAssertEqual(api.logoutCount, 0)
+        XCTAssertEqual(state.errorMessage, "Diese Aktion ist für dein Konto nicht erlaubt.")
+    }
+
+    func testForbiddenPushRegistrationKeepsSessionAndAllowsSkippingSetup() async {
+        var session = Fixtures.session()
+        session.pushSetupCompleted = false
+        let sessionStore = InMemorySessionStore(session: session)
+        let api = MockAPIClient()
+        api.registerDeviceResult = .failure(WebGuardAPIError.forbidden)
+        let state = AppState(
+            keychain: sessionStore,
+            cache: InMemoryCacheStore(),
+            apnsService: FakePushService(),
+            deviceContextProvider: FakeDeviceContextProvider(),
+            apiClientFactory: WebGuardAPIClientFactory(
+                unauthenticatedClient: { _ in api },
+                authenticatedClient: { _ in api }
+            ),
+            serverURLProvider: { URL(string: "https://example.test")! }
+        )
+
+        await state.registerForPush()
+
+        XCTAssertEqual(state.session?.pushSetupCompleted, false)
+        XCTAssertEqual(api.logoutCount, 0)
+        XCTAssertEqual(
+            state.errorMessage,
+            "Push-Benachrichtigungen sind für dieses Konto nicht verfügbar. Du kannst WebGuard ohne Push nutzen."
+        )
+
+        state.completePushSetupLater()
+
+        XCTAssertEqual(state.session?.pushSetupCompleted, true)
+        XCTAssertEqual(sessionStore.session?.pushSetupCompleted, true)
+    }
+
     func testSignInUsesInjectedClientsAndPublishesExplicitStates() async {
         let monitor = Fixtures.monitor(status: "up")
         let sessionStore = InMemorySessionStore()
@@ -1534,6 +1588,7 @@ private final class MockAPIClient: WebGuardAPIClientProtocol {
     var detailResult: Result<MobileMonitoringDetailResponse, Error> = .failure(TestError.unexpectedCall)
     var notificationBoardResult: Result<MobileNotificationBoardResponse, Error> = .failure(TestError.unexpectedCall)
     var markNotificationReadResult: Result<Void, Error> = .success(())
+    var registerDeviceResult: Result<MobilePushDevice, Error> = .failure(TestError.unexpectedCall)
     var markAllNotificationReadResult: Result<Int, Error> = .success(0)
     var preferenceHandler: ((String) async throws -> MonitoringNotificationPreference)?
     var logoutCount = 0
@@ -1579,7 +1634,7 @@ private final class MockAPIClient: WebGuardAPIClientProtocol {
         token apnsToken: String,
         deviceContext: DeviceContext
     ) async throws -> MobilePushDevice {
-        throw TestError.unexpectedCall
+        try registerDeviceResult.get()
     }
 
     func updateMobilePushDevice(deviceID: String, enabled: Bool) async throws -> MobilePushDevice {
