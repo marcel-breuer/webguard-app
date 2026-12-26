@@ -284,6 +284,8 @@ final class AppState: ObservableObject {
             next.lastAPICallAt = Date()
             next.lastTokenRefreshAt = Date()
             persist(next)
+        } catch WebGuardAPIError.forbidden {
+            present(message: "Push-Benachrichtigungen sind für dieses Konto nicht verfügbar. Du kannst WebGuard ohne Push nutzen.")
         } catch {
             show(error)
         }

@@ -161,7 +161,7 @@ If a command cannot be executed, state why and describe the risk.
 - Preserve documented endpoint prefixes: `/api` for standard platform resources and `/api/mobile` for mobile session and workflow endpoints.
 - Send bearer tokens only through the `Authorization` header.
 - Preserve existing timeout and JSON encoding/decoding behavior unless a task requires changing it.
-- Handle `401` and `403` as unauthorized session states.
+- Handle `401` as an unauthorized session state that signs the user out. Handle `403` as a rejected action that keeps the session.
 - Keep APNs payload parsing defensive; ignore push payloads that lack required monitoring identifiers.
 - Manual live API or APNs smoke tests require non-production test accounts and must not expose secrets in logs or docs.
 
