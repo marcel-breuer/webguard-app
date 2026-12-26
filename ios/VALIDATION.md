@@ -40,10 +40,10 @@ The current project has no authenticated UI-test fixture or APNs simulator harne
 
 Incident push notifications expose a background “Bestätigen” action. Escalation alerts keep the standard APNs interruption level; this app has no Critical Alerts entitlement, and this change does not request one.
 
-## Glass interface checks
+## Surface checks
 
-The interface keeps the existing light Brand palette for content and native presentations. Shared cards, form rows, fields, navigation bars, and sheets use SwiftUI materials with quiet borders. Native menus, alerts, pickers, focus, selection, and destructive actions retain system behavior.
+The interface uses the light Brand palette. Shared panels and form fields use opaque white surfaces with neutral shadows and quiet borders. Navigation and tab bars retain system material, with opaque fallbacks when Reduce Transparency or Increase Contrast is enabled. Native menus, alerts, pickers, focus, selection, and destructive actions retain system behavior.
 
-On iPhone and iPad (portrait and landscape), inspect sign-in, push setup, every main destination, monitoring details and history, maintenance, collaboration, status-page incidents and their editors. Include empty, loading, offline, error, disabled, and selected states. Check charts and semantic status colors against the original palette.
+On iPhone and iPad (portrait and landscape), inspect sign-in, push setup, every main destination, monitoring details and history, maintenance, collaboration, status-page incidents and their editors. Include empty, loading, offline, error, disabled, and selected states. Check charts and semantic status colors against the released web palette.
 
-Repeat with Settings → Accessibility → Display & Text Size → Reduce Transparency and Increase Contrast, separately and together. Cards and navigation must become opaque; borders strengthen with increased contrast. Verify large accessibility text, VoiceOver, Full Keyboard Access, and Reduce Motion. The background is static and introduces no motion. Check sheets, alerts, and menus while scrolled and with the keyboard visible.
+Repeat with Settings → Accessibility → Display & Text Size → Reduce Transparency and Increase Contrast, separately and together. Panels stay opaque, navigation becomes opaque, and borders strengthen with increased contrast. Verify large accessibility text, VoiceOver, Full Keyboard Access, and Reduce Motion. The background is static and introduces no motion. Check sheets, alerts, and menus while scrolled and with the keyboard visible.

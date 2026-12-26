@@ -1538,6 +1538,7 @@ struct MobilePushDeviceResponse: Decodable {
 enum MonitorTone {
     case up
     case down
+    case degraded
     case maintenance
     case unknown
 }
@@ -1547,6 +1548,7 @@ extension MonitorTone {
         switch self {
         case .up: return "up"
         case .down: return "down"
+        case .degraded: return "degraded"
         case .maintenance: return "maintenance"
         case .unknown: return "unknown"
         }
@@ -1556,6 +1558,7 @@ extension MonitorTone {
         switch rawValue.lowercased() {
         case "up", "active", "healthy": self = .up
         case "down", "fail", "failed": self = .down
+        case "degraded": self = .degraded
         case "maintenance": self = .maintenance
         default: self = .unknown
         }

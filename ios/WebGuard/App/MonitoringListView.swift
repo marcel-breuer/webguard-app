@@ -79,9 +79,9 @@ struct MonitoringListView: View {
                     .pickerStyle(.segmented)
 
                     LazyVGrid(columns: [GridItem(.adaptive(minimum: 160), spacing: 10)], spacing: 10) {
-                        MetricTile(label: "Up", value: count(.up), color: Brand.success)
-                        MetricTile(label: "Maintenance", value: count(.maintenance), color: Brand.warning)
-                        MetricTile(label: "Down", value: count(.down), color: Brand.danger)
+                        MetricTile(label: "Up", value: count(.up), color: Brand.successText)
+                        MetricTile(label: "Maintenance", value: count(.maintenance), color: Brand.maintenanceText)
+                        MetricTile(label: "Down", value: count(.down), color: Brand.dangerText)
                         MetricTile(label: "Gesamt", value: appState.monitors.count, color: Brand.text)
                     }
 
@@ -207,14 +207,14 @@ struct MonitoringFreshnessBanner: View {
 
     private var color: Color {
         if appState.isOffline {
-            return Brand.danger
+            return Brand.dangerText
         }
 
         if appState.isMonitoringDataStale {
-            return Brand.warning
+            return Brand.degradedText
         }
 
-        return Brand.success
+        return Brand.successText
     }
 
     var body: some View {
@@ -263,9 +263,9 @@ private struct MaintenanceSummaryCard: View {
             HStack(spacing: 14) {
                 Image(systemName: "wrench.and.screwdriver.fill")
                     .font(.system(size: 20, weight: .bold))
-                    .foregroundStyle(Brand.warning)
+                    .foregroundStyle(Brand.maintenanceText)
                     .frame(width: 42, height: 42)
-                    .background(Brand.warningMuted)
+                    .background(Brand.maintenanceBackground)
                     .clipShape(Circle())
 
                 VStack(alignment: .leading, spacing: 4) {
@@ -323,7 +323,7 @@ private struct MaintenanceWindowRow: View {
         VStack(alignment: .leading, spacing: 12) {
             HStack(alignment: .top, spacing: 12) {
                 Image(systemName: state == .active ? "wrench.and.screwdriver.fill" : "calendar")
-                    .foregroundStyle(Brand.warning)
+                    .foregroundStyle(Brand.maintenanceText)
 
                 VStack(alignment: .leading, spacing: 4) {
                     Text(monitor.name)
@@ -339,10 +339,10 @@ private struct MaintenanceWindowRow: View {
 
                 Text(state.title)
                     .font(.system(size: 12, weight: .black, design: .rounded))
-                    .foregroundStyle(Brand.warning)
+                    .foregroundStyle(Brand.maintenanceText)
                     .padding(.horizontal, 10)
                     .padding(.vertical, 7)
-                    .background(Brand.warningMuted)
+                    .background(Brand.maintenanceBackground)
                     .clipShape(Capsule())
             }
 
@@ -445,7 +445,7 @@ struct MonitoringDetailView: View {
                             systemImage: "wrench.and.screwdriver"
                         )
                         .font(.system(size: 18, weight: .black, design: .rounded))
-                        .foregroundStyle(Brand.warning)
+                        .foregroundStyle(Brand.maintenanceText)
 
                         if let from = monitor.maintenanceFrom {
                             DetailField(
@@ -596,9 +596,9 @@ struct MonitoringDetailView: View {
         DetailSectionCard(title: "Verfügbarkeit (30 Tage)", section: detail.meta.sections["availability"]) {
             if detail.data.availability.hasData {
                 HStack(spacing: 10) {
-                    AvailabilityMetric(label: "Verfügbar", value: detail.data.availability.uptime.percentage, color: Brand.success)
-                    AvailabilityMetric(label: "Ausfall", value: detail.data.availability.downtime.percentage, color: Brand.danger)
-                    AvailabilityMetric(label: "Unbekannt", value: detail.data.availability.unknown.percentage, color: Brand.warning)
+                    AvailabilityMetric(label: "Verfügbar", value: detail.data.availability.uptime.percentage, color: Brand.successText)
+                    AvailabilityMetric(label: "Ausfall", value: detail.data.availability.downtime.percentage, color: Brand.dangerText)
+                    AvailabilityMetric(label: "Unbekannt", value: detail.data.availability.unknown.percentage, color: Brand.maintenanceText)
                 }
                 DetailField(label: "Vorfälle", value: "\(detail.data.availability.downtime.incidentsCount ?? detail.data.incidents.count)")
             } else {
@@ -641,7 +641,7 @@ struct MonitoringDetailView: View {
         DetailSectionCard(title: "Wartung", section: detail.meta.sections["maintenance"]) {
             if detail.data.maintenance.active {
                 Label("Dieses Monitoring befindet sich in einem aktiven Wartungsfenster.", systemImage: "wrench.and.screwdriver.fill")
-                    .foregroundStyle(Brand.warning)
+                    .foregroundStyle(Brand.maintenanceText)
             } else if detail.data.maintenance.hasRecurringWindow {
                 Label("Ein wiederkehrendes Wartungsfenster ist eingerichtet.", systemImage: "calendar.badge.clock")
                     .foregroundStyle(Brand.mutedText)
@@ -707,8 +707,8 @@ private struct PerformanceStatusCard: View {
                 Image(systemName: statusIcon)
                     .foregroundStyle(statusColor)
                     .frame(width: 38, height: 38)
-                    .background(statusColor.opacity(0.12))
-                    .clipShape(RoundedRectangle(cornerRadius: 10))
+                    .background(statusBackground)
+                    .clipShape(RoundedRectangle(cornerRadius: Brand.controlRadius, style: .continuous))
 
                 VStack(alignment: .leading, spacing: 3) {
                     Text(statusTitle)
@@ -760,9 +760,17 @@ private struct PerformanceStatusCard: View {
 
     private var statusColor: Color {
         switch performance.status?.lowercased() {
-        case "degraded": return Brand.danger
-        case "healthy", "recovered": return Brand.success
-        default: return Brand.mutedText
+        case "degraded": return Brand.degradedText
+        case "healthy", "recovered": return Brand.successText
+        default: return Brand.maintenanceText
+        }
+    }
+
+    private var statusBackground: Color {
+        switch performance.status?.lowercased() {
+        case "degraded": return Brand.degradedBackground
+        case "healthy", "recovered": return Brand.successBackground
+        default: return Brand.maintenanceBackground
         }
     }
 }
@@ -842,12 +850,12 @@ private struct ServerHealthMetric: View {
                 if isWarning == true {
                     Image(systemName: "exclamationmark.triangle.fill")
                         .font(.caption2)
-                        .foregroundStyle(Brand.danger)
+                        .foregroundStyle(Brand.degradedText)
                 }
             }
             Text(value.map { metricValue($0) } ?? "Keine Daten")
                 .font(.system(size: 18, weight: .black, design: .rounded))
-                .foregroundStyle(isWarning == true ? Brand.danger : value == nil ? Brand.mutedText : Brand.text)
+                .foregroundStyle(isWarning == true ? Brand.degradedText : value == nil ? Brand.maintenanceText : Brand.text)
             Text(threshold.map { "Schwelle \(metricValue($0))" } ?? "Schwelle nicht verfügbar")
                 .font(.system(size: 11, design: .rounded))
                 .foregroundStyle(Brand.mutedText)
@@ -876,7 +884,7 @@ private struct DetailFreshnessBanner: View {
 
     var body: some View {
         let title = isOffline ? "Offline – gespeicherte Diagnosedaten" : hasStaleSections ? "Teilweise veraltete Diagnosedaten" : "Diagnosedaten aktuell"
-        let color = isOffline ? Brand.danger : hasStaleSections ? Brand.warning : Brand.success
+        let color = isOffline ? Brand.dangerText : hasStaleSections ? Brand.degradedText : Brand.successText
 
         Label(title, systemImage: isOffline ? "wifi.slash" : hasStaleSections ? "clock.badge.exclamationmark" : "checkmark.circle.fill")
             .font(.system(size: 14, weight: .bold, design: .rounded))
@@ -917,7 +925,7 @@ private struct SectionStateBadge: View {
             .foregroundStyle(color(for: state))
             .padding(.horizontal, 8)
             .padding(.vertical, 5)
-            .background(color(for: state).opacity(0.12))
+            .background(backgroundColor(for: state))
             .clipShape(Capsule())
             .accessibilityLabel("Datenstatus: \(label(for: state))")
     }
@@ -933,9 +941,17 @@ private struct SectionStateBadge: View {
 
     private func color(for state: MobileMonitoringDetailSectionState) -> Color {
         switch state {
-        case .current: return Brand.success
-        case .stale: return Brand.warning
-        case .empty, .unavailable: return Brand.mutedText
+        case .current: return Brand.successText
+        case .stale: return Brand.degradedText
+        case .empty, .unavailable: return Brand.maintenanceText
+        }
+    }
+
+    private func backgroundColor(for state: MobileMonitoringDetailSectionState) -> Color {
+        switch state {
+        case .current: return Brand.successBackground
+        case .stale: return Brand.degradedBackground
+        case .empty, .unavailable: return Brand.maintenanceBackground
         }
     }
 }
@@ -1012,7 +1028,7 @@ private struct ServerIncidentRow: View {
     var body: some View {
         HStack(alignment: .top, spacing: 12) {
             Image(systemName: incident.upAt == nil ? "exclamationmark.triangle.fill" : "checkmark.circle.fill")
-                .foregroundStyle(incident.upAt == nil ? Brand.danger : Brand.success)
+                .foregroundStyle(incident.upAt == nil ? Brand.dangerText : Brand.successText)
             VStack(alignment: .leading, spacing: 3) {
                 Text(incident.upAt == nil ? "Aktiver Vorfall" : "Wiederhergestellt")
                     .font(.system(size: 16, weight: .bold, design: .rounded))
@@ -1029,7 +1045,7 @@ private struct ServerIncidentRow: View {
                     if let acknowledgedAt = acknowledgement.acknowledgedAt {
                         Text(acknowledgement.acknowledgedBy.map { "Bestätigt von \($0)" } ?? "Bestätigt · \(acknowledgedAt.formatted(date: .omitted, time: .shortened))")
                             .font(.system(size: 13, weight: .medium, design: .rounded))
-                            .foregroundStyle(Brand.success)
+                            .foregroundStyle(Brand.successText)
                             .accessibilityIdentifier(incident.incidentID.map(WebGuardAccessibilityID.incidentAcknowledgement) ?? "webguard.monitorings.incident.acknowledgement")
                     } else if acknowledgement.canAcknowledge, let incidentID = incident.incidentID {
                         Button("Vorfall bestätigen") {
@@ -1180,11 +1196,11 @@ private struct UptimeCalendarPreview: View {
                             }
                             .frame(maxWidth: .infinity, minHeight: 54)
                             .background(
-                                RoundedRectangle(cornerRadius: 10)
-                                    .fill(day.id == selectedDay?.id ? Brand.accentSoft : Brand.background)
+                                RoundedRectangle(cornerRadius: Brand.controlRadius, style: .continuous)
+                                    .fill(day.id == selectedDay?.id ? Brand.selectedSurface : Brand.mutedSurface)
                             )
                             .overlay(
-                                RoundedRectangle(cornerRadius: 10)
+                                RoundedRectangle(cornerRadius: Brand.controlRadius, style: .continuous)
                                     .stroke(day.id == selectedDay?.id ? Brand.accent : Brand.border, lineWidth: 1)
                             )
                         }
@@ -1247,10 +1263,10 @@ private struct UptimeCalendarPreview: View {
     }
 
     private func color(for uptime: Double?) -> Color {
-        guard let uptime else { return Brand.border }
-        if uptime >= 99.9 { return Brand.success }
-        if uptime >= 95 { return Brand.warning }
-        return Brand.danger
+        guard let uptime else { return Brand.noDataFill }
+        if uptime >= 99.9 { return Brand.successFill }
+        if uptime >= 95 { return Brand.degradedFill }
+        return Brand.dangerFill
     }
 }
 
@@ -1279,7 +1295,7 @@ private struct UptimeCalendarDayDetail: View {
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(12)
         .webGuardScreen()
-        .clipShape(RoundedRectangle(cornerRadius: 12))
+        .clipShape(RoundedRectangle(cornerRadius: Brand.insetRadius, style: .continuous))
         .accessibilityIdentifier(WebGuardAccessibilityID.monitoringUptimeCalendarDay("detail"))
     }
 }
@@ -1294,7 +1310,7 @@ private struct IncidentTimelineRow: View {
     var body: some View {
         HStack(alignment: .top, spacing: 12) {
             Image(systemName: isRecovery ? "checkmark.circle.fill" : "exclamationmark.triangle.fill")
-                .foregroundStyle(isRecovery ? Brand.success : Brand.danger)
+                .foregroundStyle(isRecovery ? Brand.successText : Brand.dangerText)
 
             VStack(alignment: .leading, spacing: 4) {
                 Text(isRecovery ? "Wiederhergestellt" : "Vorfall")
@@ -1345,7 +1361,7 @@ private struct MaintenanceWorkspaceView: View {
                         }
                     }
                 }
-                .listRowBackground(WebGuardGlassSurface(cornerRadius: 12))
+                .listRowBackground(WebGuardPanelSurface(cornerRadius: Brand.insetRadius))
             }
             .webGuardScreen()
             .navigationTitle("Wartung")
@@ -1382,7 +1398,7 @@ private struct MaintenanceSchedulerView: View {
                     DatePicker("Beginn", selection: $startsAt)
                     if mode == "one_off" { DatePicker("Ende", selection: $endsAt) } else { Picker("Wiederholung", selection: $recurrence) { Text("Wöchentlich").tag("weekly"); Text("Monatlich").tag("monthly") }; Text("Die nächste Ausführung wird nach dem Speichern serverseitig mit Zeitzone und DST berechnet.").font(.footnote).foregroundStyle(Brand.mutedText) }
                 }
-                .listRowBackground(WebGuardGlassSurface(cornerRadius: 12))
+                .listRowBackground(WebGuardPanelSurface(cornerRadius: Brand.insetRadius))
             }
             .webGuardScreen().navigationTitle("Wartung planen").toolbar { ToolbarItem(placement: .cancellationAction) { Button("Abbrechen") { dismiss() } }; ToolbarItem(placement: .confirmationAction) { Button("Planen") { Task { await save() } }.disabled(monitoringID.isEmpty) } } }.task { if monitoringID.isEmpty { monitoringID = appState.maintenanceCapabilities?.manageableMonitorings.first?.id ?? "" } }
     }
@@ -1442,7 +1458,7 @@ private struct CollaborationWorkspaceView: View {
                             .font(.footnote).foregroundStyle(Brand.mutedText)
                     }
                 }
-                .listRowBackground(WebGuardGlassSurface(cornerRadius: 12))
+                .listRowBackground(WebGuardPanelSurface(cornerRadius: Brand.insetRadius))
             }
             .webGuardScreen()
             .navigationTitle("Zusammenarbeit")
@@ -1489,7 +1505,7 @@ private struct MonitoringGroupEditorView: View {
                         }
                     }
                 }
-                .listRowBackground(WebGuardGlassSurface(cornerRadius: 12))
+                .listRowBackground(WebGuardPanelSurface(cornerRadius: Brand.insetRadius))
             }
             .webGuardScreen()
             .navigationTitle(group == nil ? "Gruppe erstellen" : "Gruppe bearbeiten")
@@ -1599,7 +1615,7 @@ private struct MonitoringEditorView: View {
                             .foregroundStyle(Brand.mutedText)
                     }
                 }
-                .listRowBackground(WebGuardGlassSurface(cornerRadius: 12))
+                .listRowBackground(WebGuardPanelSurface(cornerRadius: Brand.insetRadius))
             }
             .webGuardScreen()
             .navigationTitle(monitor == nil ? "Monitoring erstellen" : "Monitoring bearbeiten")
@@ -1648,7 +1664,7 @@ struct HeaderBar: View {
                 .font(.system(size: 20, weight: .bold))
                 .foregroundStyle(Brand.accent)
                 .frame(width: 34, height: 34)
-                .background(Brand.accent.opacity(0.12))
+                .background(Brand.accentSoft)
                 .clipShape(Circle())
                 .overlay(Circle().stroke(Brand.accent, lineWidth: 1))
 
@@ -1732,31 +1748,9 @@ struct MonitorRow: View {
         return "globe"
     }
 
-    private var toneColor: Color {
-        switch monitor.tone {
-        case .up:
-            return Brand.success
-        case .down:
-            return Brand.danger
-        case .maintenance:
-            return Brand.warning
-        case .unknown:
-            return Brand.mutedText
-        }
-    }
+    private var toneColor: Color { monitor.tone.textColor }
 
-    private var toneMutedColor: Color {
-        switch monitor.tone {
-        case .up:
-            return Brand.successMuted
-        case .down:
-            return Brand.dangerMuted
-        case .maintenance:
-            return Brand.warningMuted
-        case .unknown:
-            return Brand.border
-        }
-    }
+    private var toneMutedColor: Color { monitor.tone.backgroundColor }
 }
 
 struct StatusPill: View {
@@ -1766,15 +1760,15 @@ struct StatusPill: View {
     var body: some View {
         HStack(spacing: 6) {
             Circle()
-                .fill(color)
+                .fill(tone.fillColor)
                 .frame(width: 8, height: 8)
             Text(displayLabel)
                 .font(.system(size: 12, weight: .black, design: .rounded))
         }
-        .foregroundStyle(color)
+        .foregroundStyle(tone.textColor)
         .padding(.horizontal, 12)
         .padding(.vertical, 8)
-        .background(background)
+        .background(tone.backgroundColor)
         .clipShape(Capsule())
         .accessibilityElement(children: .combine)
         .accessibilityLabel(displayLabel)
@@ -1783,6 +1777,10 @@ struct StatusPill: View {
     private var displayLabel: String {
         if tone == .maintenance {
             return "MAINTENANCE"
+        }
+
+        if tone == .degraded {
+            return "DEGRADED"
         }
 
         let value = label.lowercased()
@@ -1802,29 +1800,4 @@ struct StatusPill: View {
         return "UNKNOWN"
     }
 
-    private var color: Color {
-        switch tone {
-        case .up:
-            return Brand.success
-        case .down:
-            return Brand.danger
-        case .maintenance:
-            return Brand.warning
-        case .unknown:
-            return Brand.mutedText
-        }
-    }
-
-    private var background: Color {
-        switch tone {
-        case .up:
-            return Brand.successMuted
-        case .down:
-            return Brand.dangerMuted
-        case .maintenance:
-            return Brand.warningMuted
-        case .unknown:
-            return Brand.border
-        }
-    }
 }

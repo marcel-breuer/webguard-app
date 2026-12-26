@@ -138,7 +138,7 @@ struct MonitoringNotificationPreferenceRow: View {
 
     var body: some View {
         HStack(spacing: 14) {
-            SettingsIcon(systemName: "bell", color: toneColor)
+            SettingsIcon(systemName: "bell", color: monitor.tone.backgroundColor, foregroundColor: monitor.tone.textColor)
 
             VStack(alignment: .leading, spacing: 4) {
                 Text(monitor.name)
@@ -170,19 +170,6 @@ struct MonitoringNotificationPreferenceRow: View {
             }
         }
         .padding(.vertical, 12)
-    }
-
-    private var toneColor: Color {
-        switch monitor.tone {
-        case .down:
-            return Brand.danger
-        case .maintenance:
-            return Brand.warning
-        case .up:
-            return Brand.success
-        case .unknown:
-            return Brand.accent
-        }
     }
 
     private var preferenceDescription: String {
@@ -223,11 +210,12 @@ struct StaticSettingsRow: View {
 struct SettingsIcon: View {
     var systemName: String
     var color: Color
+    var foregroundColor: Color = .white
 
     var body: some View {
         Image(systemName: systemName)
             .font(.system(size: 22, weight: .bold))
-            .foregroundStyle(.white)
+            .foregroundStyle(foregroundColor)
             .frame(width: 48, height: 48)
             .background(color)
             .clipShape(Circle())

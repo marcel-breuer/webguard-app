@@ -11,7 +11,7 @@ struct PushSetupView: View {
                         .font(.system(size: 32, weight: .bold))
                         .foregroundStyle(Brand.accent)
                         .frame(width: 56, height: 56)
-                        .background(Brand.accent.opacity(0.12))
+                        .background(Brand.accentSoft)
                         .clipShape(Circle())
                         .overlay(Circle().stroke(Brand.accent, lineWidth: 1))
 
@@ -29,7 +29,7 @@ struct PushSetupView: View {
                 VStack(alignment: .leading, spacing: 16) {
                     HStack(spacing: 12) {
                         Image(systemName: "checkmark.circle.fill")
-                            .foregroundStyle(Brand.success)
+                            .foregroundStyle(Brand.successText)
                         Text("APNs Registrierung")
                             .font(.system(size: 16, weight: .bold, design: .rounded))
                     }

@@ -157,10 +157,10 @@ private enum OverviewDataState: Equatable {
 
     var color: Color {
         switch self {
-        case .current: return Brand.success
+        case .current: return Brand.successText
         case .loading: return Brand.accent
-        case .stale: return Brand.warning
-        case .offline, .failed: return Brand.danger
+        case .stale: return Brand.degradedText
+        case .offline, .failed: return Brand.dangerText
         }
     }
 
@@ -225,14 +225,14 @@ private struct OverviewIntro: View {
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(20)
-        .webGuardGlass(cornerRadius: 24)
+        .webGuardPanel()
     }
 
     private var stateColor: Color {
         switch overview.overallState {
-        case .healthy: return Brand.success
-        case .degraded: return Brand.danger
-        case .attention: return Brand.warning
+        case .healthy: return Brand.successText
+        case .degraded: return Brand.dangerText
+        case .attention: return Brand.degradedText
         case .new: return Brand.accent
         }
     }
@@ -246,7 +246,7 @@ private struct OverviewEmptyState: View {
                 .foregroundStyle(Brand.accent)
                 .frame(width: 56, height: 56)
                 .background(Brand.accentSoft)
-                .clipShape(RoundedRectangle(cornerRadius: 16))
+                .clipShape(RoundedRectangle(cornerRadius: Brand.insetRadius, style: .continuous))
 
             Text("Noch keine Monitorings")
                 .font(.system(size: 22, weight: .bold, design: .rounded))
@@ -318,9 +318,9 @@ private struct HealthSummaryCard: View {
 
     private var stateColor: Color {
         switch state {
-        case .healthy: return Brand.success
-        case .degraded: return Brand.danger
-        case .attention: return Brand.warning
+        case .healthy: return Brand.successText
+        case .degraded: return Brand.dangerText
+        case .attention: return Brand.degradedText
         case .new: return Brand.accent
         }
     }
@@ -353,7 +353,7 @@ private struct SummaryMetric: View {
         VStack(alignment: .leading, spacing: 4) {
             Text("\(value)")
                 .font(.system(size: 22, weight: .black, design: .rounded))
-                .foregroundStyle(tone.color)
+                .foregroundStyle(tone.textColor)
             Text(label)
                 .font(.system(size: 11, weight: .medium, design: .rounded))
                 .foregroundStyle(Brand.mutedText)
@@ -414,7 +414,7 @@ private struct OverviewTrendCard: View {
             if let freshnessMessage {
                 Label(freshnessMessage, systemImage: appState.isOffline ? "wifi.slash" : "clock.arrow.circlepath")
                     .font(.system(size: 12, design: .rounded))
-                    .foregroundStyle(Brand.warning)
+                    .foregroundStyle(Brand.degradedText)
                     .padding(.top, 4)
             }
         }
@@ -447,18 +447,18 @@ private struct OverviewTrendCard: View {
 
     private func pointColor(_ point: OverviewTrendPoint) -> Color {
         guard point.hasData, let percentage = point.uptimePercentage else {
-            return Brand.mutedText
+            return Brand.noDataFill
         }
 
         if percentage >= 99 {
-            return Brand.success
+            return Brand.successFill
         }
 
         if percentage >= 95 {
-            return Brand.warning
+            return Brand.degradedFill
         }
 
-        return Brand.danger
+        return Brand.dangerFill
     }
 
     private func accessibilityLabel(for point: OverviewTrendPoint) -> String {
@@ -496,15 +496,15 @@ private struct DeliveryFailureCard: View {
     private var metricContent: some View {
         HStack(spacing: 12) {
             Image(systemName: count > 0 ? "exclamationmark.arrow.triangle.2.circlepath" : "checkmark.circle.fill")
-                .foregroundStyle(count > 0 ? Brand.danger : Brand.success)
+                .foregroundStyle(count > 0 ? Brand.dangerText : Brand.successText)
                 .frame(width: 38, height: 38)
-                .background((count > 0 ? Brand.danger : Brand.success).opacity(0.12))
-                .clipShape(RoundedRectangle(cornerRadius: 10))
+                .background(count > 0 ? Brand.dangerBackground : Brand.successBackground)
+                .clipShape(RoundedRectangle(cornerRadius: Brand.controlRadius, style: .continuous))
 
             VStack(alignment: .leading, spacing: 3) {
                 Text("\(count)")
                     .font(.system(size: 24, weight: .black, design: .rounded))
-                    .foregroundStyle(count > 0 ? Brand.danger : Brand.success)
+                    .foregroundStyle(count > 0 ? Brand.dangerText : Brand.successText)
                 Text(count == 1 ? "fehlgeschlagene Zustellung" : "fehlgeschlagene Zustellungen")
                     .font(.system(size: 13, weight: .medium, design: .rounded))
                     .foregroundStyle(Brand.mutedText)
@@ -560,10 +560,10 @@ private struct AttentionRow: View {
     var body: some View {
         HStack(spacing: 12) {
             Image(systemName: item.type == "incident" || item.type == "down" ? "exclamationmark.triangle.fill" : "questionmark.circle.fill")
-                .foregroundStyle(item.type == "incident" || item.type == "down" ? Brand.danger : Brand.warning)
+                .foregroundStyle(item.type == "incident" || item.type == "down" ? Brand.dangerText : Brand.degradedText)
                 .frame(width: 34, height: 34)
-                .background((item.type == "incident" || item.type == "down" ? Brand.danger : Brand.warning).opacity(0.12))
-                .clipShape(RoundedRectangle(cornerRadius: 10))
+                .background(item.type == "incident" || item.type == "down" ? Brand.dangerBackground : Brand.degradedBackground)
+                .clipShape(RoundedRectangle(cornerRadius: Brand.controlRadius, style: .continuous))
 
             VStack(alignment: .leading, spacing: 3) {
                 Text(item.monitoringName ?? "Benachrichtigungszustellung")
@@ -630,7 +630,7 @@ private struct ServiceLandscapeRow: View {
     var body: some View {
         HStack(spacing: 11) {
             Circle()
-                .fill(service.tone.color)
+                .fill(service.tone.fillColor)
                 .frame(width: 9, height: 9)
             VStack(alignment: .leading, spacing: 3) {
                 Text(service.name)
@@ -656,12 +656,8 @@ private struct ServiceLandscapeRow: View {
                 .foregroundStyle(Brand.mutedText)
         }
         .padding(12)
-        .background(service.tone.background.opacity(0.45))
-        .overlay(
-            RoundedRectangle(cornerRadius: 14)
-                .stroke(service.tone.color.opacity(0.14), lineWidth: 1)
-        )
-        .clipShape(RoundedRectangle(cornerRadius: 14))
+        .background(Brand.mutedSurface)
+        .clipShape(RoundedRectangle(cornerRadius: Brand.insetRadius, style: .continuous))
     }
 }
 
@@ -677,7 +673,7 @@ private struct MaintenanceContextCard: View {
                 } label: {
                     HStack(spacing: 12) {
                         Image(systemName: "calendar.badge.clock")
-                            .foregroundStyle(Brand.accent)
+                            .foregroundStyle(Brand.maintenanceText)
                         VStack(alignment: .leading, spacing: 3) {
                             Text(item.monitoringName)
                                 .font(.system(size: 15, weight: .bold, design: .rounded))
@@ -689,7 +685,7 @@ private struct MaintenanceContextCard: View {
                         Spacer()
                         Text(item.status == "active" ? "Aktiv" : "Bevorstehend")
                             .font(.system(size: 11, weight: .bold, design: .rounded))
-                            .foregroundStyle(item.status == "active" ? Brand.warning : Brand.accent)
+                            .foregroundStyle(Brand.maintenanceText)
                     }
                     .padding(.vertical, 8)
                 }
@@ -725,7 +721,7 @@ private struct OnCallCard: View {
                     Spacer(minLength: 8)
                     Text("Jetzt")
                         .font(.system(size: 12, weight: .medium, design: .rounded))
-                        .foregroundStyle(Brand.success)
+                        .foregroundStyle(Brand.successText)
                 }
                 .accessibilityElement(children: .combine)
                 .accessibilityIdentifier("\(WebGuardAccessibilityID.overviewOnCall).\(assignment.scheduleID)")
@@ -784,7 +780,7 @@ private struct RecentIncidentsCard: View {
     private func incidentRow(_ item: OverviewIncident) -> some View {
         HStack(spacing: 12) {
             Image(systemName: item.resolved ? "checkmark.circle.fill" : "xmark.octagon.fill")
-                .foregroundStyle(item.resolved ? Brand.success : Brand.danger)
+                .foregroundStyle(item.resolved ? Brand.successText : Brand.dangerText)
             VStack(alignment: .leading, spacing: 3) {
                 Text(item.monitoringName ?? "Unbekanntes Monitoring")
                     .font(.system(size: 15, weight: .bold, design: .rounded))
@@ -836,19 +832,15 @@ private struct NextActionCard: View {
                 Image(systemName: "arrow.up.right")
                     .foregroundStyle(Brand.accent)
                     .frame(width: 38, height: 38)
-                    .webGuardGlass(cornerRadius: 12)
+                    .background(Brand.accentSoft)
+                    .clipShape(RoundedRectangle(cornerRadius: Brand.controlRadius, style: .continuous))
             }
             Text("Nutze die Übersicht, um den operativen Zustand deines Accounts schnell zu beurteilen.")
                 .font(.system(size: 14, design: .rounded))
                 .foregroundStyle(Brand.mutedText)
         }
         .padding(20)
-        .background(Brand.accentSoft)
-        .overlay(
-            RoundedRectangle(cornerRadius: 20)
-                .stroke(Brand.accent.opacity(0.15), lineWidth: 1)
-        )
-        .clipShape(RoundedRectangle(cornerRadius: 20))
+        .webGuardPanel()
         .accessibilityIdentifier(WebGuardAccessibilityID.overviewNextAction)
     }
 
