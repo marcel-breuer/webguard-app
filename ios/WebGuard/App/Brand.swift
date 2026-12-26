@@ -1,20 +1,38 @@
 import SwiftUI
 
 enum Brand {
-    static let background = Color(red: 0.965, green: 0.973, blue: 0.984)
+    static let background = Color(red: 243.0 / 255.0, green: 244.0 / 255.0, blue: 249.0 / 255.0)
     static let surface = Color.white
-    static let text = Color(red: 0.06, green: 0.07, blue: 0.12)
-    static let mutedText = Color(red: 0.34, green: 0.38, blue: 0.46)
-    static let border = Color(red: 0.87, green: 0.89, blue: 0.93)
-    static let accent = Color(red: 0.49, green: 0.14, blue: 0.77)
-    static let accentDeep = Color(red: 0.23, green: 0.02, blue: 0.39)
-    static let accentSoft = Color(red: 0.96, green: 0.93, blue: 1.0)
-    static let success = Color(red: 0.18, green: 0.62, blue: 0.33)
-    static let successMuted = Color(red: 0.92, green: 0.98, blue: 0.94)
-    static let danger = Color(red: 0.94, green: 0.27, blue: 0.27)
-    static let dangerMuted = Color(red: 1.0, green: 0.93, blue: 0.93)
-    static let warning = Color(red: 0.85, green: 0.60, blue: 0.0)
-    static let warningMuted = Color(red: 1.0, green: 0.97, blue: 0.84)
+    static let mutedSurface = Color(red: 238.0 / 255.0, green: 240.0 / 255.0, blue: 246.0 / 255.0)
+    static let selectedSurface = Color(red: 231.0 / 255.0, green: 233.0 / 255.0, blue: 243.0 / 255.0)
+    static let text = Color(red: 19.0 / 255.0, green: 20.0 / 255.0, blue: 29.0 / 255.0)
+    static let mutedText = Color(red: 76.0 / 255.0, green: 80.0 / 255.0, blue: 104.0 / 255.0)
+    static let border = Color(red: 20.0 / 255.0, green: 22.0 / 255.0, blue: 45.0 / 255.0).opacity(0.08)
+    static let increasedContrastBorder = Color(red: 20.0 / 255.0, green: 22.0 / 255.0, blue: 45.0 / 255.0).opacity(0.22)
+    static let panelHairline = Color(red: 20.0 / 255.0, green: 22.0 / 255.0, blue: 45.0 / 255.0).opacity(0.05)
+    static let panelShadow = Color(red: 20.0 / 255.0, green: 22.0 / 255.0, blue: 45.0 / 255.0)
+    static let accent = Color(red: 126.0 / 255.0, green: 34.0 / 255.0, blue: 206.0 / 255.0)
+    static let accentStrong = Color(red: 107.0 / 255.0, green: 33.0 / 255.0, blue: 168.0 / 255.0)
+    static let accentSoft = Color(red: 126.0 / 255.0, green: 34.0 / 255.0, blue: 206.0 / 255.0).opacity(0.06)
+
+    static let successBackground = Color(red: 228.0 / 255.0, green: 243.0 / 255.0, blue: 235.0 / 255.0)
+    static let successText = Color(red: 23.0 / 255.0, green: 97.0 / 255.0, blue: 62.0 / 255.0)
+    static let successFill = Color(red: 21.0 / 255.0, green: 147.0 / 255.0, blue: 90.0 / 255.0)
+    static let dangerBackground = Color(red: 251.0 / 255.0, green: 235.0 / 255.0, blue: 234.0 / 255.0)
+    static let dangerText = Color(red: 163.0 / 255.0, green: 45.0 / 255.0, blue: 41.0 / 255.0)
+    static let dangerFill = Color(red: 217.0 / 255.0, green: 45.0 / 255.0, blue: 42.0 / 255.0)
+    static let degradedBackground = Color(red: 248.0 / 255.0, green: 240.0 / 255.0, blue: 220.0 / 255.0)
+    static let degradedText = Color(red: 118.0 / 255.0, green: 82.0 / 255.0, blue: 10.0 / 255.0)
+    static let degradedFill = Color(red: 194.0 / 255.0, green: 124.0 / 255.0, blue: 0.0)
+    static let maintenanceBackground = Color(red: 235.0 / 255.0, green: 235.0 / 255.0, blue: 240.0 / 255.0)
+    static let maintenanceText = Color(red: 80.0 / 255.0, green: 84.0 / 255.0, blue: 109.0 / 255.0)
+    static let maintenanceFill = maintenanceText
+    static let noDataFill = Color(red: 211.0 / 255.0, green: 214.0 / 255.0, blue: 226.0 / 255.0)
+
+    static let panelRadius: CGFloat = 18
+    static let insetRadius: CGFloat = 12
+    static let controlRadius: CGFloat = 10
+    static let dialogRadius: CGFloat = 22
 }
 
 enum WebGuardAccessibilityID {
@@ -76,48 +94,32 @@ enum WebGuardAccessibilityID {
     }
 }
 
-// Keep opaque brand-colored content readable over the system material in every appearance.
-struct WebGuardGlassSurface: View {
+// Keep panels opaque and readable when accessibility contrast settings are enabled.
+struct WebGuardPanelSurface: View {
     @Environment(\.accessibilityReduceTransparency) private var reduceTransparency
     @Environment(\.colorSchemeContrast) private var contrast
-    var cornerRadius: CGFloat = 16
+    var cornerRadius: CGFloat = Brand.panelRadius
 
     private var opaque: Bool { reduceTransparency || contrast == .increased }
 
     var body: some View {
         let shape = RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
-        ZStack {
-            if opaque {
-                shape.fill(Brand.surface)
-            } else {
-                shape.fill(.regularMaterial)
-                shape.fill(Brand.surface.opacity(0.82))
-            }
-        }
+        shape.fill(Brand.surface)
         .overlay {
-            shape.strokeBorder(Brand.border, lineWidth: contrast == .increased ? 2 : 1)
+            shape.strokeBorder(
+                contrast == .increased ? Brand.increasedContrastBorder : Brand.panelHairline,
+                lineWidth: contrast == .increased ? 2 : 1
+            )
         }
-        .shadow(color: Brand.text.opacity(opaque ? 0 : 0.04), radius: 12, x: 0, y: 4)
+        .shadow(color: Brand.panelShadow.opacity(opaque ? 0 : 0.12), radius: 16, x: 0, y: 10)
         .allowsHitTesting(false)
         .accessibilityHidden(true)
     }
 }
 
 struct WebGuardBackground: View {
-    @Environment(\.accessibilityReduceTransparency) private var reduceTransparency
-    @Environment(\.colorSchemeContrast) private var contrast
-
     var body: some View {
         Brand.background
-            .overlay {
-                if !reduceTransparency && contrast != .increased {
-                    LinearGradient(
-                        colors: [Brand.surface.opacity(0.75), .clear, Brand.border.opacity(0.35)],
-                        startPoint: .topLeading,
-                        endPoint: .bottomTrailing
-                    )
-                }
-            }
             .ignoresSafeArea()
             .allowsHitTesting(false)
             .accessibilityHidden(true)
@@ -148,7 +150,7 @@ struct CardModifier: ViewModifier {
     func body(content: Content) -> some View {
         content
             .padding(16)
-            .webGuardGlass()
+            .webGuardPanel()
     }
 }
 
@@ -159,16 +161,16 @@ struct WebGuardStatusBadge: View {
     var body: some View {
         HStack(spacing: 6) {
             Circle()
-                .fill(tone.color)
+                .fill(tone.fillColor)
                 .frame(width: 7, height: 7)
             Text(label ?? tone.displayName)
                 .font(.system(size: 11, weight: .bold, design: .rounded))
                 .textCase(.uppercase)
         }
-        .foregroundStyle(tone.color)
+        .foregroundStyle(tone.textColor)
         .padding(.horizontal, 10)
         .padding(.vertical, 7)
-        .background(tone.background)
+        .background(tone.backgroundColor)
         .clipShape(Capsule())
         .accessibilityElement(children: .combine)
         .accessibilityLabel(label ?? tone.displayName)
@@ -176,21 +178,31 @@ struct WebGuardStatusBadge: View {
 }
 
 extension MonitorTone {
-    var color: Color {
+    var textColor: Color {
         switch self {
-        case .up: return Brand.success
-        case .down: return Brand.danger
-        case .maintenance: return Brand.warning
-        case .unknown: return Brand.mutedText
+        case .up: return Brand.successText
+        case .down: return Brand.dangerText
+        case .degraded: return Brand.degradedText
+        case .maintenance, .unknown: return Brand.maintenanceText
         }
     }
 
-    var background: Color {
+    var fillColor: Color {
         switch self {
-        case .up: return Brand.successMuted
-        case .down: return Brand.dangerMuted
-        case .maintenance: return Brand.warningMuted
-        case .unknown: return Brand.border
+        case .up: return Brand.successFill
+        case .down: return Brand.dangerFill
+        case .degraded: return Brand.degradedFill
+        case .maintenance: return Brand.maintenanceFill
+        case .unknown: return Brand.noDataFill
+        }
+    }
+
+    var backgroundColor: Color {
+        switch self {
+        case .up: return Brand.successBackground
+        case .down: return Brand.dangerBackground
+        case .degraded: return Brand.degradedBackground
+        case .maintenance, .unknown: return Brand.maintenanceBackground
         }
     }
 
@@ -198,6 +210,7 @@ extension MonitorTone {
         switch self {
         case .up: return "Up"
         case .down: return "Down"
+        case .degraded: return "Degraded"
         case .maintenance: return "Maintenance"
         case .unknown: return "Unknown"
         }
@@ -205,9 +218,9 @@ extension MonitorTone {
 }
 
 extension View {
-    func webGuardGlass(cornerRadius: CGFloat = 16) -> some View {
-        background { WebGuardGlassSurface(cornerRadius: cornerRadius) }
-            .clipShape(RoundedRectangle(cornerRadius: cornerRadius, style: .continuous))
+    func webGuardPanel(cornerRadius: CGFloat = Brand.panelRadius) -> some View {
+        clipShape(RoundedRectangle(cornerRadius: cornerRadius, style: .continuous))
+            .background { WebGuardPanelSurface(cornerRadius: cornerRadius) }
     }
 
     func webGuardScreen() -> some View {

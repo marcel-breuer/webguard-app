@@ -60,7 +60,7 @@ struct NotificationsView: View {
                 }
             }
             if appState.notificationBoardMeta.unreadCount > 0 {
-                Text("\(appState.notificationBoardMeta.unreadCount) ungelesen").font(.system(size: 13, weight: .bold, design: .rounded)).foregroundStyle(Brand.accent)
+                Text("\(appState.notificationBoardMeta.unreadCount) ungelesen").font(.system(size: 13, weight: .bold, design: .rounded)).foregroundStyle(Brand.mutedText)
             }
         }
     }
@@ -71,15 +71,15 @@ struct NotificationsView: View {
             systemImage: appState.isOffline ? "wifi.slash" : "clock.arrow.circlepath"
         )
         .font(.system(size: 14, weight: .medium, design: .rounded))
-        .foregroundStyle(Brand.warning).padding(12).frame(maxWidth: .infinity, alignment: .leading)
-        .background(Brand.warning.opacity(0.12)).clipShape(RoundedRectangle(cornerRadius: 12))
+        .foregroundStyle(Brand.degradedText).padding(12).frame(maxWidth: .infinity, alignment: .leading)
+        .background(Brand.degradedBackground).clipShape(RoundedRectangle(cornerRadius: Brand.insetRadius, style: .continuous))
     }
 
     private var notificationList: some View {
         VStack(spacing: 0) {
             if visibleEntries.isEmpty {
                 VStack(alignment: .leading, spacing: 8) {
-                    Image(systemName: "bell.slash").font(.title2).foregroundStyle(Brand.accent)
+                    Image(systemName: "bell.slash").font(.title2).foregroundStyle(Brand.mutedText)
                     Text("Keine passenden Benachrichtigungen").font(.system(size: 17, weight: .bold, design: .rounded)).foregroundStyle(Brand.text)
                     Text("Neue Ereignisse werden automatisch mit dem WebGuard-Server abgeglichen.").font(.system(size: 14, design: .rounded)).foregroundStyle(Brand.mutedText)
                 }
@@ -129,7 +129,7 @@ private struct NotificationBoardRow: View {
     private var tone: MonitorTone {
         switch entry.severity {
         case "critical": .down
-        case "warning": .maintenance
+        case "warning": .degraded
         case "info": .up
         default: .unknown
         }
@@ -137,8 +137,8 @@ private struct NotificationBoardRow: View {
 
     var body: some View {
         HStack(alignment: .center, spacing: 12) {
-            RoundedRectangle(cornerRadius: 4).fill(tone.color).frame(width: 4)
-            Image(systemName: icon).foregroundStyle(tone.color).frame(width: 32, height: 32).background(tone.background).clipShape(RoundedRectangle(cornerRadius: 9))
+            RoundedRectangle(cornerRadius: 4).fill(tone.fillColor).frame(width: 4)
+            Image(systemName: icon).foregroundStyle(tone.textColor).frame(width: 32, height: 32).background(tone.backgroundColor).clipShape(RoundedRectangle(cornerRadius: Brand.controlRadius, style: .continuous))
             NavigationLink { MonitoringDetailView(monitor: monitor) } label: {
                 VStack(alignment: .leading, spacing: 4) {
                     Text(entry.monitoring.name).font(.system(size: 15, weight: .bold, design: .rounded)).foregroundStyle(Brand.text).lineLimit(2)
@@ -150,7 +150,7 @@ private struct NotificationBoardRow: View {
             Spacer(minLength: 4)
             VStack(alignment: .trailing, spacing: 7) {
                 Text(entry.occurredAt.formatted(date: .numeric, time: .shortened)).font(.system(size: 11, design: .rounded)).foregroundStyle(Brand.mutedText)
-                Text(entry.read ? "Gelesen" : entry.eventType.replacingOccurrences(of: "_", with: " ").capitalized).font(.system(size: 11, weight: .bold, design: .rounded)).foregroundStyle(entry.read ? Brand.mutedText : tone.color)
+                Text(entry.read ? "Gelesen" : entry.eventType.replacingOccurrences(of: "_", with: " ").capitalized).font(.system(size: 11, weight: .bold, design: .rounded)).foregroundStyle(entry.read ? Brand.mutedText : tone.textColor)
                 if !entry.read && !entry.id.hasPrefix("local-") {
                     Button("Lesen", action: markRead).font(.system(size: 12, weight: .bold, design: .rounded)).buttonStyle(.borderless).tint(Brand.accent)
                 }

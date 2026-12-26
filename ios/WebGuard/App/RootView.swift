@@ -55,7 +55,7 @@ struct MainTabsView: View {
                                     .tag(destination as MainDestination?)
                             }
                         }
-                        .listRowBackground(WebGuardGlassSurface(cornerRadius: 12))
+                        .listRowBackground(WebGuardPanelSurface(cornerRadius: Brand.insetRadius))
                     }
                     .webGuardScreen()
                     .navigationTitle("WebGuard")
@@ -168,7 +168,7 @@ struct StatusPageWorkspaceView: View {
         NavigationStack {
             List {
                 Group {
-                    if appState.isOffline { Label("Offline: Arbeitsdaten können veraltet sein.", systemImage: "wifi.slash").foregroundStyle(Brand.warning) }
+                    if appState.isOffline { Label("Offline: Arbeitsdaten können veraltet sein.", systemImage: "wifi.slash").foregroundStyle(Brand.degradedText) }
                     ForEach(appState.statusPages) { page in
                         Button { selectedPage = page; Task { await appState.refreshStatusPageIncidents(page.id) } } label: {
                             VStack(alignment: .leading) {
@@ -179,7 +179,7 @@ struct StatusPageWorkspaceView: View {
                     }
                     if appState.statusPages.isEmpty { ContentUnavailableView("Keine Statusseiten", systemImage: "rectangle.on.rectangle.slash", description: Text("Keine autorisierten Statusseiten verfügbar.")) }
                 }
-                .listRowBackground(WebGuardGlassSurface(cornerRadius: 12))
+                .listRowBackground(WebGuardPanelSurface(cornerRadius: Brand.insetRadius))
             }
             .webGuardScreen().navigationTitle("Statusseiten").task { await appState.refreshStatusPages() }
              .sheet(item: $selectedPage) { page in StatusPageIncidentSheet(page: page) }
@@ -219,7 +219,7 @@ private struct StatusPageIncidentSheet: View {
                         }
                     }
                 }
-                .listRowBackground(WebGuardGlassSurface(cornerRadius: 12))
+                .listRowBackground(WebGuardPanelSurface(cornerRadius: Brand.insetRadius))
             }
             .webGuardScreen()
             .navigationTitle(page.name)
@@ -251,7 +251,7 @@ private struct StatusPageIncidentWorkspaceCard: View {
                     .foregroundStyle(Brand.text)
                 Text(incident.lifecycle.state == "resolved" ? "Wiederhergestellt" : "Offener Incident")
                     .font(.system(size: 13, weight: .bold, design: .rounded))
-                    .foregroundStyle(incident.lifecycle.state == "resolved" ? Brand.success : Brand.danger)
+                    .foregroundStyle(incident.lifecycle.state == "resolved" ? Brand.successText : Brand.dangerText)
             }
 
             incidentMetadataSummary
@@ -426,7 +426,7 @@ private struct StatusPageIncidentWorkspaceCard: View {
                         Spacer()
                         Text(followUp.status)
                             .font(.caption.bold())
-                            .foregroundStyle(followUp.status == "completed" ? Brand.success : Brand.warning)
+                            .foregroundStyle(followUp.status == "completed" ? Brand.successText : Brand.degradedText)
                     }
                     WorkspaceValueRow(label: "Zuständig", value: followUp.assignedUser?.name ?? followUp.assignedUser?.id)
                     WorkspaceValueRow(label: "Fällig", value: followUp.dueAt)
@@ -483,7 +483,7 @@ private struct WorkspaceTimelineRow: View {
 
     var body: some View {
         HStack(alignment: .top, spacing: 8) {
-            Image(systemName: icon).foregroundStyle(Brand.accent)
+            Image(systemName: icon).foregroundStyle(Brand.mutedText)
             VStack(alignment: .leading, spacing: 3) {
                 Text(title).font(.system(size: 14, weight: .bold, design: .rounded))
                 if let description, !description.isEmpty {
@@ -537,7 +537,7 @@ private struct IncidentMetadataEditor: View {
                         TextField("Lösungsbeschreibung", text: $resolutionDescription, axis: .vertical).lineLimit(3...8)
                     }
                 }
-                .listRowBackground(WebGuardGlassSurface(cornerRadius: 12))
+                .listRowBackground(WebGuardPanelSurface(cornerRadius: Brand.insetRadius))
             }
             .webGuardScreen()
             .navigationTitle("Incident bearbeiten")
@@ -604,7 +604,7 @@ private struct IncidentFollowUpEditor: View {
                         }
                     }
                 }
-                .listRowBackground(WebGuardGlassSurface(cornerRadius: 12))
+                .listRowBackground(WebGuardPanelSurface(cornerRadius: Brand.insetRadius))
             }
             .webGuardScreen()
             .navigationTitle(followUp == nil ? "Follow-up anlegen" : "Follow-up bearbeiten")
@@ -646,7 +646,7 @@ private struct IncidentTimelineEditor: View {
                     TextField("Beschreibung", text: $description, axis: .vertical).lineLimit(3...8)
                     TextField("Zeitpunkt (ISO 8601)", text: $occurredAt)
                 }
-                .listRowBackground(WebGuardGlassSurface(cornerRadius: 12))
+                .listRowBackground(WebGuardPanelSurface(cornerRadius: Brand.insetRadius))
             }
             .webGuardScreen()
             .navigationTitle(event == nil ? "Ereignis anlegen" : "Ereignis bearbeiten")

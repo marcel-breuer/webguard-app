@@ -2,6 +2,19 @@ import AppIntents
 import SwiftUI
 import WidgetKit
 
+private enum WidgetPalette {
+    static let canvas = Color(red: 243.0 / 255.0, green: 244.0 / 255.0, blue: 249.0 / 255.0)
+    static let text = Color(red: 19.0 / 255.0, green: 20.0 / 255.0, blue: 29.0 / 255.0)
+    static let mutedText = Color(red: 76.0 / 255.0, green: 80.0 / 255.0, blue: 104.0 / 255.0)
+    static let successText = Color(red: 23.0 / 255.0, green: 97.0 / 255.0, blue: 62.0 / 255.0)
+    static let successFill = Color(red: 21.0 / 255.0, green: 147.0 / 255.0, blue: 90.0 / 255.0)
+    static let dangerText = Color(red: 163.0 / 255.0, green: 45.0 / 255.0, blue: 41.0 / 255.0)
+    static let dangerFill = Color(red: 217.0 / 255.0, green: 45.0 / 255.0, blue: 42.0 / 255.0)
+    static let maintenanceText = Color(red: 80.0 / 255.0, green: 84.0 / 255.0, blue: 109.0 / 255.0)
+    static let maintenanceFill = maintenanceText
+    static let noDataFill = Color(red: 211.0 / 255.0, green: 214.0 / 255.0, blue: 226.0 / 255.0)
+}
+
 struct WidgetMonitoringEntity: AppEntity, Identifiable {
     static var typeDisplayRepresentation = TypeDisplayRepresentation(name: "Monitoring")
     static var defaultQuery = WidgetMonitoringQuery()
@@ -117,7 +130,7 @@ struct WebGuardWidgetView: View {
             }
         }
         .containerBackground(for: .widget) {
-            Color(red: 0.06, green: 0.08, blue: 0.12)
+            WidgetPalette.canvas
         }
         .widgetURL(widgetURL)
         .accessibilityElement(children: .combine)
@@ -149,16 +162,16 @@ struct WebGuardWidgetView: View {
         VStack(alignment: .leading, spacing: 10) {
             Label("WebGuard", systemImage: "shield.checkered")
                 .font(.headline)
-                .foregroundStyle(.white)
+                .foregroundStyle(WidgetPalette.text)
 
             if entry.snapshot == nil {
-                statusLine(title: "Nicht verbunden", color: .gray)
+                statusLine(title: "Nicht verbunden", textColor: WidgetPalette.maintenanceText, fillColor: WidgetPalette.noDataFill)
             } else if downCount > 0 {
-                statusLine(title: "\(downCount) Down", color: .red)
+                statusLine(title: "\(downCount) Down", textColor: WidgetPalette.dangerText, fillColor: WidgetPalette.dangerFill)
             } else if maintenanceCount > 0 {
-                statusLine(title: "\(maintenanceCount) Wartung", color: .orange)
+                statusLine(title: "\(maintenanceCount) Wartung", textColor: WidgetPalette.maintenanceText, fillColor: WidgetPalette.maintenanceFill)
             } else {
-                statusLine(title: "Alle Systeme stabil", color: .green)
+                statusLine(title: "Alle Systeme stabil", textColor: WidgetPalette.successText, fillColor: WidgetPalette.successFill)
             }
 
             HStack(spacing: 12) {
@@ -175,26 +188,39 @@ struct WebGuardWidgetView: View {
         VStack(alignment: .leading, spacing: 10) {
             Label("WebGuard", systemImage: "shield.checkered")
                 .font(.headline)
-                .foregroundStyle(.white)
+                .foregroundStyle(WidgetPalette.text)
 
             Text(monitor.name)
                 .font(.title3.bold())
-                .foregroundStyle(.white)
+                .foregroundStyle(WidgetPalette.text)
                 .lineLimit(2)
 
             statusLine(
                 title: monitor.statusLabel,
-                color: monitor.isDown ? .red : monitor.isMaintenance ? .orange : .green
+                textColor: textColor(for: monitor),
+                fillColor: fillColor(for: monitor)
             )
 
             Text(monitor.target.isEmpty ? monitor.id : monitor.target)
                 .font(.caption)
-                .foregroundStyle(.white.opacity(0.7))
+                .foregroundStyle(WidgetPalette.mutedText)
                 .lineLimit(1)
 
             updatedLabel
         }
         .padding()
+    }
+
+    private func textColor(for monitor: WidgetMonitorSnapshot) -> Color {
+        if monitor.isDown { return WidgetPalette.dangerText }
+        if monitor.isMaintenance { return WidgetPalette.maintenanceText }
+        return monitor.statusLabel == "UP" ? WidgetPalette.successText : WidgetPalette.maintenanceText
+    }
+
+    private func fillColor(for monitor: WidgetMonitorSnapshot) -> Color {
+        if monitor.isDown { return WidgetPalette.dangerFill }
+        if monitor.isMaintenance { return WidgetPalette.maintenanceFill }
+        return monitor.statusLabel == "UP" ? WidgetPalette.successFill : WidgetPalette.noDataFill
     }
 
     private var updatedLabel: some View {
@@ -206,17 +232,17 @@ struct WebGuardWidgetView: View {
             }
         }
         .font(.caption2)
-        .foregroundStyle(.white.opacity(0.55))
+        .foregroundStyle(WidgetPalette.mutedText)
     }
 
-    private func statusLine(title: String, color: Color) -> some View {
+    private func statusLine(title: String, textColor: Color, fillColor: Color) -> some View {
         HStack(spacing: 7) {
             Circle()
-                .fill(color)
+                .fill(fillColor)
                 .frame(width: 9, height: 9)
             Text(title)
                 .font(.subheadline.bold())
-                .foregroundStyle(color)
+                .foregroundStyle(textColor)
         }
     }
 
@@ -224,10 +250,10 @@ struct WebGuardWidgetView: View {
         VStack(alignment: .leading, spacing: 2) {
             Text("\(value)")
                 .font(.title2.bold())
-                .foregroundStyle(.white)
+                .foregroundStyle(WidgetPalette.text)
             Text(label)
                 .font(.caption2)
-                .foregroundStyle(.white.opacity(0.65))
+                .foregroundStyle(WidgetPalette.mutedText)
         }
     }
 }

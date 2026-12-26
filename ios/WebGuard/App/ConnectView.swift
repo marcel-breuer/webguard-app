@@ -14,7 +14,7 @@ struct ConnectView: View {
                             .font(.system(size: 32, weight: .bold))
                             .foregroundStyle(Brand.accent)
                             .frame(width: 56, height: 56)
-                            .background(Brand.accent.opacity(0.12))
+                            .background(Brand.accentSoft)
                             .clipShape(Circle())
                             .overlay(Circle().stroke(Brand.accent, lineWidth: 1))
 
@@ -103,7 +103,12 @@ struct FormTextField: View {
             .font(.system(size: 17, design: .rounded))
             .padding(14)
             .foregroundStyle(Brand.text)
-            .webGuardGlass(cornerRadius: 8)
+            .background(Brand.surface)
+            .clipShape(RoundedRectangle(cornerRadius: Brand.controlRadius, style: .continuous))
+            .overlay {
+                RoundedRectangle(cornerRadius: Brand.controlRadius, style: .continuous)
+                    .stroke(Brand.border, lineWidth: 1)
+            }
         }
     }
 }
@@ -114,8 +119,8 @@ struct PrimaryButtonStyle: ButtonStyle {
         configuration.label
             .foregroundStyle(.white)
             .padding(.vertical, 16)
-            .background(configuration.isPressed ? Brand.accent.opacity(0.85) : Brand.accent)
-            .clipShape(RoundedRectangle(cornerRadius: 8))
+            .background(configuration.isPressed ? Brand.accentStrong : Brand.accent)
+            .clipShape(RoundedRectangle(cornerRadius: Brand.controlRadius, style: .continuous))
             .opacity(isEnabled ? 1 : 0.45)
     }
 }
