@@ -2,17 +2,17 @@ import AppIntents
 import SwiftUI
 import WidgetKit
 
+// Dark web tokens: StandBy removes the widget background and shows the content on black.
 private enum WidgetPalette {
-    static let canvas = Color(red: 243.0 / 255.0, green: 244.0 / 255.0, blue: 249.0 / 255.0)
-    static let text = Color(red: 19.0 / 255.0, green: 20.0 / 255.0, blue: 29.0 / 255.0)
-    static let mutedText = Color(red: 76.0 / 255.0, green: 80.0 / 255.0, blue: 104.0 / 255.0)
-    static let successText = Color(red: 23.0 / 255.0, green: 97.0 / 255.0, blue: 62.0 / 255.0)
-    static let successFill = Color(red: 21.0 / 255.0, green: 147.0 / 255.0, blue: 90.0 / 255.0)
-    static let dangerText = Color(red: 163.0 / 255.0, green: 45.0 / 255.0, blue: 41.0 / 255.0)
-    static let dangerFill = Color(red: 217.0 / 255.0, green: 45.0 / 255.0, blue: 42.0 / 255.0)
-    static let maintenanceText = Color(red: 80.0 / 255.0, green: 84.0 / 255.0, blue: 109.0 / 255.0)
+    static let canvas = Color(red: 8.0 / 255.0, green: 9.0 / 255.0, blue: 13.0 / 255.0)
+    static let text = Color(red: 241.0 / 255.0, green: 240.0 / 255.0, blue: 247.0 / 255.0)
+    static let mutedText = Color(red: 174.0 / 255.0, green: 176.0 / 255.0, blue: 192.0 / 255.0)
+    static let successText = Color(red: 121.0 / 255.0, green: 214.0 / 255.0, blue: 165.0 / 255.0)
+    static let successFill = Color(red: 63.0 / 255.0, green: 191.0 / 255.0, blue: 134.0 / 255.0)
+    static let dangerText = Color(red: 255.0 / 255.0, green: 140.0 / 255.0, blue: 135.0 / 255.0)
+    static let dangerFill = Color(red: 255.0 / 255.0, green: 111.0 / 255.0, blue: 106.0 / 255.0)
+    static let maintenanceText = Color(red: 169.0 / 255.0, green: 171.0 / 255.0, blue: 189.0 / 255.0)
     static let maintenanceFill = maintenanceText
-    static let noDataFill = Color(red: 211.0 / 255.0, green: 214.0 / 255.0, blue: 226.0 / 255.0)
 }
 
 struct WidgetMonitoringEntity: AppEntity, Identifiable {
@@ -165,7 +165,7 @@ struct WebGuardWidgetView: View {
                 .foregroundStyle(WidgetPalette.text)
 
             if entry.snapshot == nil {
-                statusLine(title: "Nicht verbunden", textColor: WidgetPalette.maintenanceText, fillColor: WidgetPalette.noDataFill)
+                statusLine(title: "Nicht verbunden", textColor: WidgetPalette.maintenanceText, fillColor: WidgetPalette.maintenanceFill)
             } else if downCount > 0 {
                 statusLine(title: "\(downCount) Down", textColor: WidgetPalette.dangerText, fillColor: WidgetPalette.dangerFill)
             } else if maintenanceCount > 0 {
@@ -220,7 +220,7 @@ struct WebGuardWidgetView: View {
     private func fillColor(for monitor: WidgetMonitorSnapshot) -> Color {
         if monitor.isDown { return WidgetPalette.dangerFill }
         if monitor.isMaintenance { return WidgetPalette.maintenanceFill }
-        return monitor.statusLabel == "UP" ? WidgetPalette.successFill : WidgetPalette.noDataFill
+        return monitor.statusLabel == "UP" ? WidgetPalette.successFill : WidgetPalette.maintenanceFill
     }
 
     private var updatedLabel: some View {

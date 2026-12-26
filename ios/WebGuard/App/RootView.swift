@@ -483,7 +483,7 @@ private struct WorkspaceTimelineRow: View {
 
     var body: some View {
         HStack(alignment: .top, spacing: 8) {
-            Image(systemName: icon).foregroundStyle(Brand.mutedText)
+            Image(systemName: icon).foregroundStyle(Brand.accent)
             VStack(alignment: .leading, spacing: 3) {
                 Text(title).font(.system(size: 14, weight: .bold, design: .rounded))
                 if let description, !description.isEmpty {

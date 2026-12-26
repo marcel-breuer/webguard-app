@@ -998,7 +998,7 @@ private struct ResponseTimeChart: View {
                     ForEach(displayed) { point in
                         VStack(spacing: 3) {
                             RoundedRectangle(cornerRadius: 3)
-                                .fill(Brand.mutedText)
+                                .fill(Brand.accent)
                                 .frame(height: max(8, CGFloat((point.avg ?? 0) / maximum) * 88))
                             Text(point.date.formatted(.dateTime.hour()))
                                 .font(.system(size: 9, design: .rounded))

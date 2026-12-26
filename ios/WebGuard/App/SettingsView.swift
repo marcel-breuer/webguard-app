@@ -29,7 +29,7 @@ struct SettingsView: View {
                             .padding(.bottom, 18)
 
                         HStack(spacing: 14) {
-                            SettingsIcon(systemName: "bell", color: Brand.mutedText)
+                            SettingsIcon(systemName: "bell", color: Brand.accent)
                             VStack(alignment: .leading, spacing: 4) {
                                 Text("Push aktiv")
                                     .font(.system(size: 17, weight: .black, design: .rounded))
@@ -185,7 +185,7 @@ struct StaticSettingsRow: View {
     var systemName: String
     var title: String
     var meta: String
-    var color: Color = Brand.mutedText
+    var color: Color = Brand.accent
 
     var body: some View {
         HStack(spacing: 14) {

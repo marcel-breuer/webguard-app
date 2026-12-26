@@ -60,7 +60,7 @@ struct NotificationsView: View {
                 }
             }
             if appState.notificationBoardMeta.unreadCount > 0 {
-                Text("\(appState.notificationBoardMeta.unreadCount) ungelesen").font(.system(size: 13, weight: .bold, design: .rounded)).foregroundStyle(Brand.mutedText)
+                Text("\(appState.notificationBoardMeta.unreadCount) ungelesen").font(.system(size: 13, weight: .bold, design: .rounded)).foregroundStyle(Brand.accent)
             }
         }
     }
@@ -79,7 +79,7 @@ struct NotificationsView: View {
         VStack(spacing: 0) {
             if visibleEntries.isEmpty {
                 VStack(alignment: .leading, spacing: 8) {
-                    Image(systemName: "bell.slash").font(.title2).foregroundStyle(Brand.mutedText)
+                    Image(systemName: "bell.slash").font(.title2).foregroundStyle(Brand.accent)
                     Text("Keine passenden Benachrichtigungen").font(.system(size: 17, weight: .bold, design: .rounded)).foregroundStyle(Brand.text)
                     Text("Neue Ereignisse werden automatisch mit dem WebGuard-Server abgeglichen.").font(.system(size: 14, design: .rounded)).foregroundStyle(Brand.mutedText)
                 }

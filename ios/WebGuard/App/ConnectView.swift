@@ -107,7 +107,7 @@ struct FormTextField: View {
             .clipShape(RoundedRectangle(cornerRadius: Brand.controlRadius, style: .continuous))
             .overlay {
                 RoundedRectangle(cornerRadius: Brand.controlRadius, style: .continuous)
-                    .stroke(Brand.border, lineWidth: 1)
+                    .stroke(Brand.controlBorder, lineWidth: 1)
             }
         }
     }

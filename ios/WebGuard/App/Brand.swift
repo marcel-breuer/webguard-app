@@ -8,6 +8,7 @@ enum Brand {
     static let text = Color(red: 19.0 / 255.0, green: 20.0 / 255.0, blue: 29.0 / 255.0)
     static let mutedText = Color(red: 76.0 / 255.0, green: 80.0 / 255.0, blue: 104.0 / 255.0)
     static let border = Color(red: 20.0 / 255.0, green: 22.0 / 255.0, blue: 45.0 / 255.0).opacity(0.08)
+    static let controlBorder = Color(red: 136.0 / 255.0, green: 138.0 / 255.0, blue: 153.0 / 255.0)
     static let increasedContrastBorder = Color(red: 20.0 / 255.0, green: 22.0 / 255.0, blue: 45.0 / 255.0).opacity(0.22)
     static let panelHairline = Color(red: 20.0 / 255.0, green: 22.0 / 255.0, blue: 45.0 / 255.0).opacity(0.05)
     static let panelShadow = Color(red: 20.0 / 255.0, green: 22.0 / 255.0, blue: 45.0 / 255.0)
@@ -32,7 +33,6 @@ enum Brand {
     static let panelRadius: CGFloat = 18
     static let insetRadius: CGFloat = 12
     static let controlRadius: CGFloat = 10
-    static let dialogRadius: CGFloat = 22
 }
 
 enum WebGuardAccessibilityID {
@@ -111,7 +111,7 @@ struct WebGuardPanelSurface: View {
                 lineWidth: contrast == .increased ? 2 : 1
             )
         }
-        .shadow(color: Brand.panelShadow.opacity(opaque ? 0 : 0.12), radius: 16, x: 0, y: 10)
+        .shadow(color: Brand.panelShadow.opacity(opaque ? 0 : 0.07), radius: 14, x: 0, y: 8)
         .allowsHitTesting(false)
         .accessibilityHidden(true)
     }
@@ -192,8 +192,7 @@ extension MonitorTone {
         case .up: return Brand.successFill
         case .down: return Brand.dangerFill
         case .degraded: return Brand.degradedFill
-        case .maintenance: return Brand.maintenanceFill
-        case .unknown: return Brand.noDataFill
+        case .maintenance, .unknown: return Brand.maintenanceFill
         }
     }
 
