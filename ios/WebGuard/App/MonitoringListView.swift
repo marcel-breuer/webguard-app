@@ -5,6 +5,7 @@ struct MonitoringListView: View {
     @EnvironmentObject private var appState: AppState
     @State private var query = ""
     @State private var filter: MonitorFilter = .systems
+    @State private var selectedTagIDs: Set<String> = []
     @State private var selectedMonitor: KnownMonitor?
     @State private var showingCreate = false
     @State private var showingCollaboration = false
@@ -15,17 +16,35 @@ struct MonitoringListView: View {
         defer { WebGuardPerformance.end("MonitoringListFiltering", filteringInterval) }
 
         let base = filter == .systems ? appState.monitors.filter { $0.status != nil } : appState.monitors
+        let tagFiltered = base.filter { MonitoringTagFilter.matches($0, selectedTagIDs: selectedTagIDs) }
         let normalized = query.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
 
         guard !normalized.isEmpty else {
-            return base
+            return tagFiltered
         }
 
-        return base.filter {
+        return tagFiltered.filter {
             $0.name.lowercased().contains(normalized)
                 || $0.target.lowercased().contains(normalized)
                 || $0.id.lowercased().contains(normalized)
         }
+    }
+
+    private var availableTags: [MonitoringTag] {
+        var tagsByID: [String: MonitoringTag] = [:]
+        for tag in appState.monitors.flatMap({ $0.tags ?? [] }) {
+            tagsByID[tag.id] = tag
+        }
+        return tagsByID.values.sorted { $0.name.localizedCaseInsensitiveCompare($1.name) == .orderedAscending }
+    }
+
+    private var availableTagIDs: Set<String> {
+        Set(availableTags.map(\.id))
+    }
+
+    private var tagFilterLabel: String {
+        let names = availableTags.filter { selectedTagIDs.contains($0.id) }.map(\.name)
+        return names.isEmpty ? "Tags" : names.joined(separator: ", ")
     }
 
     private var maintenanceMonitors: [KnownMonitor] {
@@ -88,6 +107,42 @@ struct MonitoringListView: View {
                     FormTextField(title: "Suchen", text: $query)
                         .accessibilityIdentifier(WebGuardAccessibilityID.monitoringSearch)
 
+                    if !availableTags.isEmpty {
+                        HStack {
+                            Spacer()
+                            Menu {
+                                ForEach(availableTags) { tag in
+                                    Toggle(tag.name, isOn: Binding(
+                                        get: { selectedTagIDs.contains(tag.id) },
+                                        set: { isSelected in
+                                            if isSelected {
+                                                selectedTagIDs.insert(tag.id)
+                                            } else {
+                                                selectedTagIDs.remove(tag.id)
+                                            }
+                                        }
+                                    ))
+                                }
+                                if !selectedTagIDs.isEmpty {
+                                    Divider()
+                                    Button("Filter zurücksetzen") {
+                                        selectedTagIDs.removeAll()
+                                    }
+                                }
+                            } label: {
+                                Label(tagFilterLabel, systemImage: "tag")
+                                    .font(.system(size: 14, weight: .semibold, design: .rounded))
+                                    .foregroundStyle(selectedTagIDs.isEmpty ? Brand.mutedText : Brand.accentStrong)
+                                    .lineLimit(1)
+                                    .frame(minHeight: 44)
+                                    .contentShape(Rectangle())
+                            }
+                            .accessibilityLabel("Nach Tags filtern")
+                            .accessibilityValue(selectedTagIDs.isEmpty ? "Kein Tag ausgewählt" : tagFilterLabel)
+                            .accessibilityIdentifier(WebGuardAccessibilityID.monitoringTagFilter)
+                        }
+                    }
+
                     LazyVStack(spacing: 0) {
                         if filteredMonitors.isEmpty {
                             Text(emptyStateMessage)
@@ -126,6 +181,9 @@ struct MonitoringListView: View {
             }
             .onChange(of: appState.pendingMonitoringID) { _, _ in
                 openPendingMonitoringIfNeeded()
+            }
+            .onChange(of: availableTagIDs) { _, tags in
+                selectedTagIDs.formIntersection(tags)
             }
             .navigationDestination(item: $selectedMonitor) { monitor in
                 MonitoringDetailView(monitor: monitor)
@@ -1721,6 +1779,14 @@ struct MonitorRow: View {
                     .font(.system(size: 15, design: .rounded))
                     .foregroundStyle(Brand.mutedText)
                     .lineLimit(1)
+                if let tags = monitor.tags, !tags.isEmpty {
+                    tagLine(tags)
+                        .font(.system(size: 13, weight: .medium, design: .rounded))
+                        .foregroundStyle(Brand.mutedText)
+                        .lineLimit(2)
+                        .fixedSize(horizontal: false, vertical: true)
+                        .accessibilityLabel("Tags: " + tags.map(\.name).joined(separator: ", "))
+                }
             }
 
             Spacer(minLength: 8)
@@ -1728,6 +1794,14 @@ struct MonitorRow: View {
             StatusPill(tone: monitor.tone, label: monitor.status ?? "Unknown")
         }
         .padding(.vertical, 12)
+    }
+
+    private func tagLine(_ tags: [MonitoringTag]) -> Text {
+        tags.reduce(Text(verbatim: "")) { line, tag in
+            line
+                + Text(verbatim: "● ").foregroundColor(Brand.monitoringTagDot(tag.color))
+                + Text(verbatim: "\(tag.name)  ")
+        }
     }
 
     private var iconName: String {

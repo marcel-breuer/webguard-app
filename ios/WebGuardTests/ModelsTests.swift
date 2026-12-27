@@ -2,6 +2,38 @@ import XCTest
 @testable import WebGuard
 
 final class ModelsTests: XCTestCase {
+    func testMonitoringTagFilterRequiresEverySelectedTagAndAcceptsEmptySelection() {
+        let production = MonitoringTag(id: "tag-production", name: "Production", color: "#7E22CE")
+        let critical = MonitoringTag(id: "tag-critical", name: "Critical", color: nil)
+        let tagged = KnownMonitor(
+            id: "monitor-1",
+            name: "API",
+            target: "https://example.test",
+            lastSeenAt: Date(timeIntervalSince1970: 1_700_000_000),
+            tags: [production, critical]
+        )
+        let untagged = KnownMonitor(
+            id: "monitor-2",
+            name: "Worker",
+            target: "https://worker.example.test",
+            lastSeenAt: Date(timeIntervalSince1970: 1_700_000_000)
+        )
+
+        XCTAssertTrue(MonitoringTagFilter.matches(tagged, selectedTagIDs: [production.id, critical.id]))
+        XCTAssertFalse(MonitoringTagFilter.matches(tagged, selectedTagIDs: [production.id, "tag-missing"]))
+        XCTAssertTrue(MonitoringTagFilter.matches(tagged, selectedTagIDs: []))
+        XCTAssertTrue(MonitoringTagFilter.matches(untagged, selectedTagIDs: []))
+        XCTAssertFalse(MonitoringTagFilter.matches(untagged, selectedTagIDs: [production.id]))
+    }
+
+    func testKnownMonitorDecodesCachedJSONWithoutTags() throws {
+        let data = Data(#"{"id":"monitor-1","name":"API","target":"https://example.test","lastSeenAt":"2026-08-22T10:30:00Z"}"#.utf8)
+
+        let monitor = try WebGuardJSONCoding.makeDecoder().decode(KnownMonitor.self, from: data)
+
+        XCTAssertNil(monitor.tags)
+    }
+
     func testIncidentPushResolvesOnlyTheMatchingOpenIncident() {
         let occurredAt = Date(timeIntervalSince1970: 1_786_000_000)
         let event = PushEvent(
@@ -86,7 +118,8 @@ final class ModelsTests: XCTestCase {
             type: "keyword",
             keyword: "healthy",
             checkIntervalMinutes: 15,
-            lastSeenAt: Date()
+            lastSeenAt: Date(),
+            tags: [MonitoringTag(id: "tag-production", name: "Production", color: nil)]
         )
 
         XCTAssertEqual(current.knownMonitor(fallback: fallback).checkIntervalMinutes, 30)
@@ -99,6 +132,7 @@ final class ModelsTests: XCTestCase {
 
         XCTAssertEqual(legacy.knownMonitor(fallback: fallback).checkIntervalMinutes, 15)
         XCTAssertEqual(legacy.knownMonitor(fallback: fallback).keyword, "healthy")
+        XCTAssertEqual(legacy.knownMonitor(fallback: fallback).tags, fallback.tags)
     }
 
     func testFallbackCreatesDegradedOverviewForDownMonitor() {
