@@ -30,6 +30,19 @@ enum Brand {
     static let maintenanceFill = maintenanceText
     static let noDataFill = Color(red: 211.0 / 255.0, green: 214.0 / 255.0, blue: 226.0 / 255.0)
 
+    static func monitoringTagDot(_ value: String?) -> Color {
+        guard let value, value.count == 7, value.hasPrefix("#"),
+              let hex = UInt32(value.dropFirst(), radix: 16) else {
+            return maintenanceFill
+        }
+
+        return Color(
+            red: Double((hex >> 16) & 0xFF) / 255,
+            green: Double((hex >> 8) & 0xFF) / 255,
+            blue: Double(hex & 0xFF) / 255
+        )
+    }
+
     static let panelRadius: CGFloat = 18
     static let insetRadius: CGFloat = 12
     static let controlRadius: CGFloat = 10
@@ -49,6 +62,7 @@ enum WebGuardAccessibilityID {
     static let overviewNextAction = "webguard.overview.next-action"
     static let monitoringList = "webguard.monitorings"
     static let monitoringSearch = "webguard.monitorings.search"
+    static let monitoringTagFilter = "webguard.monitorings.tag-filter"
     static let notifications = "webguard.notifications"
     static let settings = "webguard.settings"
     static let pushToggle = "webguard.settings.push-toggle"

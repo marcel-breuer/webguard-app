@@ -386,6 +386,37 @@ final class WebGuardTests: XCTestCase {
         XCTAssertEqual(updatePayload["check_interval_minutes"] as? Int, 5)
     }
 
+    func testListMonitoringsMapsTagsAndAcceptsResponsesWithoutTags() async throws {
+        URLProtocolStub.reset()
+        URLProtocolStub.install { request in
+            let responseBody = ##"{"data":[{"id":"monitor-tagged","name":"Tagged","target":"https://tagged.example.test","groups":[],"open_incident":false,"maintenance":{"has_recurring_window":false},"tags":[{"id":"tag-1","name":"Production","color":"#7E22CE"},{"id":"tag-2","name":"Critical","color":null}]},{"id":"monitor-legacy","name":"Legacy","target":"https://legacy.example.test","groups":[],"open_incident":false,"maintenance":{"has_recurring_window":false}}],"meta":{"last_page":1}}"##
+            let response = HTTPURLResponse(
+                url: request.url!,
+                statusCode: 200,
+                httpVersion: nil,
+                headerFields: ["Content-Type": "application/json"]
+            )!
+            return (response, Data(responseBody.utf8))
+        }
+        defer { URLProtocolStub.reset() }
+
+        let configuration = URLSessionConfiguration.ephemeral
+        configuration.protocolClasses = [URLProtocolStub.self]
+        let client = WebGuardAPIClient(
+            serverURL: URL(string: "https://webguard.example.test")!,
+            token: "mobile-token",
+            urlSession: URLSession(configuration: configuration)
+        )
+
+        let monitors = try await client.listMonitorings()
+
+        XCTAssertEqual(monitors[0].tags, [
+            MonitoringTag(id: "tag-1", name: "Production", color: "#7E22CE"),
+            MonitoringTag(id: "tag-2", name: "Critical", color: nil)
+        ])
+        XCTAssertNil(monitors[1].tags)
+    }
+
     func testClientLoadsEveryMonitoringPage() async throws {
         URLProtocolStub.reset()
         URLProtocolStub.install { request in

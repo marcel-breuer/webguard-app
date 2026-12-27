@@ -10,6 +10,7 @@ WebGuard brings your monitoring list and critical status changes directly to you
 
 - Receive status changes immediately through Apple Push Notifications.
 - Load monitorings from your WebGuard account.
+- View and filter monitorings by their tags.
 - Review alerts, recoveries, and recent push events locally.
 - Enable or disable push notifications per device.
 - Avoid Firebase dependencies in the iOS app.

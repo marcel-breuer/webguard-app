@@ -51,6 +51,7 @@ struct KnownMonitor: Codable, Identifiable, Equatable, Hashable {
     var maintenanceFrom: Date? = nil
     var maintenanceUntil: Date? = nil
     var maintenanceHasRecurringWindow: Bool? = nil
+    var tags: [MonitoringTag]? = nil
 }
 
 enum WebsiteCheckIntervals {
@@ -69,6 +70,20 @@ enum WebsiteCheckIntervals {
 struct MonitoringGroupReference: Codable, Equatable, Hashable, Identifiable {
     var id: String
     var name: String
+}
+
+struct MonitoringTag: Codable, Equatable, Hashable, Identifiable {
+    var id: String
+    var name: String
+    var color: String?
+}
+
+enum MonitoringTagFilter {
+    static func matches(_ monitor: KnownMonitor, selectedTagIDs: Set<String>) -> Bool {
+        guard !selectedTagIDs.isEmpty else { return true }
+        let monitorTagIDs = Set(monitor.tags?.map(\.id) ?? [])
+        return selectedTagIDs.isSubset(of: monitorTagIDs)
+    }
 }
 
 struct MonitoringLatestCheck: Decodable, Equatable {
@@ -308,7 +323,8 @@ struct MonitoringManagementItem: Decodable, Equatable {
             maintenanceActive: fallback?.maintenanceActive,
             maintenanceFrom: fallback?.maintenanceFrom,
             maintenanceUntil: fallback?.maintenanceUntil,
-            maintenanceHasRecurringWindow: fallback?.maintenanceHasRecurringWindow
+            maintenanceHasRecurringWindow: fallback?.maintenanceHasRecurringWindow,
+            tags: fallback?.tags
         )
     }
 }
@@ -1112,6 +1128,7 @@ struct MonitoringSummary: Decodable, Identifiable {
     var openIncident: Bool
     var canManage: Bool?
     var maintenance: MonitoringMaintenanceSummary
+    var tags: [MonitoringTag]?
 
     enum CodingKeys: String, CodingKey {
         case id
@@ -1127,6 +1144,7 @@ struct MonitoringSummary: Decodable, Identifiable {
         case openIncident = "open_incident"
         case canManage = "can_manage"
         case maintenance
+        case tags
     }
 }
 

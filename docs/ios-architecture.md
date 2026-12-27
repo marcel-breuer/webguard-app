@@ -48,6 +48,8 @@ The app reads its base URL from `WEBGUARD_BASE_URL`. Mobile resources use `/api/
 | `POST` | `/api/mobile/status-pages/{id}/incidents/{incidentId}/updates`, `/follow-ups`, and `/timeline` |
 | `PATCH`, `DELETE` | `/api/mobile/status-pages/{id}/incidents/{incidentId}/follow-ups/{followUpId}` and `/timeline/{eventId}` |
 
+Monitoring tags are read-only in the iOS app and filtered locally from the fully loaded monitoring list. Bulk actions remain in the web app: multi-select with destructive actions fits a phone poorly, and maintenance for groups is already available in the app. Although Core exposes `POST /api/monitorings/bulk`, the iOS app does not use it.
+
 Incident update, follow-up, and timeline creation requests include an `Idempotency-Key`. A `204` response is accepted only for calls that expect no response body. HTTP `401` is treated as an expired or unauthorized session. HTTP `403` only rejects the action and keeps the session. Other HTTP failures use localized messages that do not expose response bodies.
 
 ## Refresh and offline behavior

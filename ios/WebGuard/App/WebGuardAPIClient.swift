@@ -132,7 +132,8 @@ final class WebGuardAPIClient: WebGuardAPIClientProtocol {
                 maintenanceActive: monitoring.maintenance.isActive,
                 maintenanceFrom: monitoring.maintenance.startsAt,
                 maintenanceUntil: monitoring.maintenance.endsAt,
-                maintenanceHasRecurringWindow: monitoring.maintenance.hasRecurringWindow
+                maintenanceHasRecurringWindow: monitoring.maintenance.hasRecurringWindow,
+                tags: monitoring.tags
             )
         }
     }
