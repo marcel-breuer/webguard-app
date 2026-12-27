@@ -227,6 +227,6 @@ Kept workflows:
 
 - `.github/workflows/ios.yml`, job `build-and-test`: release identity check (`scripts/validate-release-identity.sh`), XCTest simulator suite (`WebGuardTests`), and a device build on `main`. The identity check stays because it guards release validity.
 - `.github/workflows/ios.yml`, job `release`: after a green `build-and-test` on `main`, creates the `vX.Y.Z` tag and GitHub release if the commit has none yet.
-- `.github/workflows/dependabot-auto-merge.yml`: queues Dependabot patch and minor updates for auto-merge after their pull request checks pass. Major updates are not auto-merged.
+- `.github/workflows/dependabot-auto-merge.yml`: queues all Dependabot updates, including major updates, for auto-merge after their pull request checks pass.
 
 Rule: run all pipeline steps locally before every PR. Run the identity check, device build, and simulator tests. Check the release job syntactically only and never create real releases or tags from a local run.
