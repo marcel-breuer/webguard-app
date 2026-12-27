@@ -1,63 +1,58 @@
-# iOS App Store Release
+# iOS App Store release
 
-Diese Anleitung beschreibt den Weg von lokalem Xcode-Build zu TestFlight und App Store Review fuer WebGuard for iOS.
+This guide covers the path from a local Xcode build to TestFlight and App Review.
 
-Offizielle Apple-Einstiege:
+Apple resources:
 
 - [Apple Developer Program](https://developer.apple.com/programs/)
 - [App Store Connect](https://appstoreconnect.apple.com/)
 - [TestFlight](https://developer.apple.com/testflight/)
 - [App Review Guidelines](https://developer.apple.com/app-store/review/guidelines/)
 
-## 1. Apple Developer Setup
+## 1. Apple Developer setup
 
-Voraussetzungen:
+Requirements:
 
-- Aktive Apple Developer Program Mitgliedschaft
-- Zugriff auf App Store Connect
-- Zugriff auf Certificates, Identifiers & Profiles
-- Ein echtes iPhone oder iPad fuer APNs-Tests
+- Active Apple Developer Program membership
+- Access to App Store Connect and Certificates, Identifiers & Profiles
+- A real iPhone or iPad for APNs tests
 
-App Identifier:
+Register the App ID `com.marcelbreuer.webguard`, enable Push Notifications for it, and register the app group `group.com.marcelbreuer.webguard`. The app and widget share this group.
 
-```text
-com.marcelbreuer.webguard
-```
-
-Aktiviere fuer diese App ID:
-
-- Push Notifications
-
-Danach einen APNs Auth Key erstellen:
+Then create an APNs auth key and note these values:
 
 ```text
 Key ID
 Team ID
-Auth Key .p8
-Bundle ID / Topic: com.marcelbreuer.webguard
+Auth key (.p8)
+Bundle ID / topic: com.marcelbreuer.webguard
 ```
 
-Der `.p8` Key gehoert ins Backend-Deployment, nicht in die iOS-App und nicht ins Git-Repo.
+The `.p8` key belongs in the backend deployment. Never add it to the iOS app or the Git repository.
 
-## 2. Backend Deployment
+## 2. Backend deployment
 
-Die App ist erst voll nutzbar, wenn WebGuard Core diese Mobile-Endpunkte deployt hat:
+The app needs a WebGuard Core deployment with these endpoints:
 
 ```text
-POST /api/mobile/login
-GET  /api/mobile/me
-POST /api/mobile/logout
-GET  /api/monitorings
-GET  /api/monitorings/{id}/status
-GET  /api/mobile/overview?service_page={page}
-GET  /api/mobile/monitorings/{id}/notification-preferences
-PATCH /api/mobile/monitorings/{id}/notification-preferences
-POST /api/mobile/push-devices
-PATCH /api/mobile/push-devices/{id}
+POST   /api/mobile/login
+GET    /api/mobile/me
+POST   /api/mobile/logout
+GET    /api/monitorings
+GET    /api/monitorings/{id}/status
+GET    /api/mobile/overview?service_page={page}
+GET    /api/mobile/monitorings/{id}/notification-preferences
+PATCH  /api/mobile/monitorings/{id}/notification-preferences
+GET    /api/profile/notification-settings
+PATCH  /api/profile/notification-settings
+POST   /api/mobile/push-devices
+PATCH  /api/mobile/push-devices/{id}
 DELETE /api/mobile/push-devices/{id}
 ```
 
-Produktive APNs-Werte im Backend:
+`PATCH /api/profile/notification-settings` replaces the complete settings object. The app therefore fetches the current settings before saving quiet hours and preserves all other known and unknown fields. Servers without quiet-hours support remain compatible.
+
+Production APNs values in the backend:
 
 ```env
 APNS_KEY_ID=
@@ -68,28 +63,23 @@ APNS_PRIVATE_KEY_PATH=
 APNS_ENVIRONMENT=production
 ```
 
-Fuer Xcode-Development-Builds ausserhalb von TestFlight:
+For development builds installed from Xcode instead of TestFlight:
 
 ```env
 APNS_ENVIRONMENT=development
 ```
 
-## 3. Lokales Xcode Setup
+## 3. Local Xcode setup
 
-Projekt:
+Project and configuration files:
 
 ```text
 ios/WebGuard.xcodeproj
-```
-
-Konfiguration:
-
-```text
 ios/WebGuard/Config/Debug.xcconfig
 ios/WebGuard/Config/Release.xcconfig
 ```
 
-Setze lokal:
+Build values:
 
 ```xcconfig
 APPLE_DEVELOPMENT_TEAM = <Apple-Team-ID>
@@ -99,7 +89,9 @@ WEBGUARD_BASE_URL = https:/$()/app.webguard.dev
 WEBGUARD_REGISTRATION_URL = https:/$()/app.webguard.dev/register
 ```
 
-`APPLE_DEVELOPMENT_TEAM` is the ten-character Team ID shown in the Apple Developer account. Provide it as an Xcode build setting or protected CI variable when creating a signed archive; the checked-in xcconfig forwards it to Xcode without storing account-specific data. The app and widget share `group.com.marcelbreuer.webguard` for app-group storage. Register that group and enable Push Notifications for the app identifier before signing.
+`APPLE_DEVELOPMENT_TEAM` is the ten-character Team ID shown in the Apple Developer account. Provide it as an Xcode build setting or protected CI variable when creating a signed archive; the checked-in xcconfig forwards it to Xcode without storing account-specific data.
+
+`WEBGUARD_BASE_URL` and `WEBGUARD_REGISTRATION_URL` must be valid HTTPS URLs. The app does not show the server URL on the login screen. Users sign in with their email address and password only.
 
 The release identity is checked before CI tests run:
 
@@ -107,182 +99,142 @@ The release identity is checked before CI tests run:
 ./scripts/validate-release-identity.sh
 ```
 
-`WEBGUARD_BASE_URL` und `WEBGUARD_REGISTRATION_URL` sind Build-Werte. Beide muessen gueltige HTTPS-URLs sein. Die App zeigt die Server-URL nicht im Login an und Benutzer melden sich nur mit E-Mail und Passwort an.
+The app is universal (`TARGETED_DEVICE_FAMILY = 1,2`). It supports portrait on iPhone, and portrait and landscape on iPad.
 
-Die App ist als Universal-App konfiguriert:
+## 4. Device test
 
-```text
-TARGETED_DEVICE_FAMILY = 1,2
-```
+APNs delivery cannot be tested in the simulator.
 
-Unterstuetzte Geraete:
+1. Connect an iPhone or iPad by USB or over the network.
+2. Select the device as the run destination in Xcode.
+3. Run the `WebGuard` scheme.
+4. Sign in with a test account.
+5. Check that the monitorings are visible.
+6. Enable push notifications.
+7. Accept the iOS permission dialog.
+8. In the backend, check that a `mobile_push_devices` record with `push_provider = apns` was created.
 
-- iPhone
-- iPad
+## 5. App Store Connect app
 
-Orientierungen:
+1. Open `My Apps` and create a new app.
+2. Platform: iOS.
+3. Name: `WebGuard`.
+4. Primary language: German or English.
+5. Bundle ID: `com.marcelbreuer.webguard`.
+6. SKU: for example `webguard-ios`.
+7. Set the appropriate user access.
 
-- iPhone: Portrait
-- iPad: Portrait und Landscape
-
-## 4. Lokaler Geraetetest
-
-Ein echter APNs-Test funktioniert nicht im Simulator.
-
-1. iPhone oder iPad per USB oder Netzwerk verbinden.
-2. In Xcode das echte Geraet als Run Destination auswaehlen.
-3. `WebGuard` Scheme starten.
-4. Mit einem Test-Account einloggen.
-5. Monitorings muessen sichtbar sein.
-6. Push aktivieren.
-7. iOS Permission Dialog bestaetigen.
-8. Im Backend pruefen, ob ein `mobile_push_devices` Eintrag mit `push_provider = apns` angelegt wurde.
-
-## 5. App Store Connect App Anlegen
-
-In App Store Connect:
-
-1. `My Apps` oeffnen.
-2. Neue App erstellen.
-3. Platform: iOS.
-4. Name: `WebGuard`.
-5. Primary language: Deutsch oder Englisch.
-6. Bundle ID: `com.marcelbreuer.webguard`.
-7. SKU: z. B. `webguard-ios`.
-8. User Access passend setzen.
-
-## 6. App Metadata
-
-Empfohlene Werte:
+## 6. App metadata
 
 ```text
 Name: WebGuard
-Subtitle: Monitoring Alerts fuer iPhone und iPad
+Subtitle: Monitoring alerts for iPhone and iPad
 Category: Utilities
-Content Rights: keine Drittinhalte
-Age Rating: 4+
+Content rights: no third-party content
+Age rating: 4+
+Keywords: monitoring, uptime, alerts, status, incident, push, website, server, webguard
 ```
 
-Beschreibung:
+Description:
 
 ```text
-WebGuard fuer iOS verbindet sich mit deinem WebGuard Account und zeigt dir deine Monitorings auf iPhone und iPad.
+WebGuard for iOS connects to your WebGuard account and shows your monitorings on iPhone and iPad.
 
-Aktiviere Push-Benachrichtigungen, um kritische Vorfaelle und Wiederherstellungen direkt auf deinem Geraet zu erhalten. Die App ist auf schnelle Einschaetzung ausgelegt: Monitoring-Liste, Status, letzte Push Events und Geraeteeinstellungen bleiben uebersichtlich an einem Ort.
+Enable push notifications to receive critical incidents and recoveries directly on your device. The app is designed for quick assessment: monitoring list, status, recent push events, and device settings stay organized in one place.
 
 Highlights:
-- Login mit deinem WebGuard Account
-- Monitoring-Liste mit Statusuebersicht
-- Push Alerts fuer Vorfaelle und Recoveries
-- Letzte Benachrichtigungen lokal im Blick
-- Geraetebezogene Push-Einstellungen
-- Native iPhone- und iPad-App
+- Sign in with your WebGuard account
+- Monitoring list with status overview
+- Push alerts for incidents and recoveries
+- Recent notifications available locally
+- Device-specific push settings
+- Native iPhone and iPad app
 
-WebGuard fuer iOS ist die mobile Ergaenzung fuer bestehende WebGuard Accounts.
+WebGuard for iOS is the mobile companion for existing WebGuard accounts.
 ```
 
 ## 7. Screenshots
 
-Bereite Screenshots fuer iPhone und iPad vor.
+Prepare screenshots for iPhone and iPad:
 
-Empfohlene Motive:
+- Login screen with WebGuard branding
+- Monitoring list with an active monitoring
+- Notifications screen
+- Settings with the push toggle
+- Monitoring overview on iPad in landscape
 
-- Login Screen mit WebGuard Branding
-- Monitoring-Liste mit einem aktiven Monitoring
-- Benachrichtigungen Screen
-- Einstellungen mit Push Toggle
-- iPad Landscape Monitoring-Uebersicht
+Show the real product interface. Do not include credentials, private targets, or tokens.
 
-Screenshots sollten echte Produktoberflaeche zeigen. Keine Zugangsdaten, keine privaten Targets, keine Tokens.
+## 8. App privacy in App Store Connect
 
-## 8. Datenschutz In App Store Connect
+The app uses no tracking and no advertising. Prepare these disclosures:
 
-Die App nutzt kein Tracking und keine Werbung.
+- Email address: account login
+- User ID: account mapping
+- Device ID / push token: push delivery
+- Product interaction: monitoring and alert data within the account
 
-Angaben fuer App Privacy vorbereiten:
+Do not declare data the app does not use, such as location, contacts, payment data, or tracking across other companies' apps and websites.
 
-- E-Mail-Adresse: Account Login
-- User ID: Account-Zuordnung
-- Device ID / Push Token: Push-Zustellung
-- Produktinteraktion: Monitoring- und Alertdaten innerhalb des Accounts
-
-Nicht angeben, wenn nicht genutzt:
-
-- Standort
-- Kontakte
-- Zahlungsdaten
-- Tracking ueber Apps oder Websites anderer Unternehmen
-
-Die Privacy Manifest Datei ist im Projekt eingebunden:
+The privacy manifest is part of the project:
 
 ```text
 ios/WebGuard/PrivacyInfo.xcprivacy
 ```
 
-## 9. Archive Erstellen
+## 9. Archive
 
-In Xcode:
-
-1. Scheme `WebGuard` auswaehlen.
-2. Run Destination `Any iOS Device` oder ein angeschlossenes echtes Geraet auswaehlen.
-3. `Product > Archive` starten.
-4. Organizer oeffnen.
-5. Archive validieren.
-6. `Distribute App > App Store Connect` waehlen.
-7. Upload abschliessen.
+1. Select the `WebGuard` scheme in Xcode.
+2. Select `Any iOS Device` or a connected device as the run destination.
+3. Choose `Product > Archive`.
+4. Open the Organizer and validate the archive.
+5. Choose `Distribute App > App Store Connect` and complete the upload.
 
 ## 10. TestFlight
 
-Nach dem Upload:
+1. Wait until the build appears in App Store Connect.
+2. Answer the export compliance questions.
+3. Create an internal TestFlight group.
+4. Release the build to internal testers.
+5. Install it on iPhone and iPad.
 
-1. In App Store Connect den Build abwarten.
-2. Export Compliance beantworten.
-3. Internen TestFlight-Kreis anlegen.
-4. Build fuer interne Tester freigeben.
-5. Auf iPhone und iPad installieren.
+Test plan:
 
-Testplan:
-
-- Login funktioniert
-- Monitoring-Liste wird geladen
-- Pull-to-refresh aktualisiert Monitorings
-- Push Permission Dialog erscheint
-- Device wird im Backend als APNs Device registriert
-- Push Toggle deaktiviert/aktiviert das Device
-- Logout widerruft Device und Session
-- iPad Portrait und Landscape sind nutzbar
+- Login works.
+- The monitoring list loads.
+- Pull to refresh updates the monitorings.
+- The push permission dialog appears.
+- The device is registered in the backend as an APNs device.
+- The push toggle disables and enables the device.
+- Logout revokes the device and session.
+- iPad works in portrait and landscape.
 
 ## 11. App Review
 
-Vor dem Einreichen:
+Before submitting:
 
-- Support URL eintragen
-- Privacy Policy URL eintragen
-- Test-Account fuer App Review bereitstellen
-- Kurze Review Notes schreiben
-- Erklaeren, dass ein WebGuard Account erforderlich ist
-- Push Notification Zweck beschreiben
+- Enter the support URL and privacy policy URL.
+- Provide a test account for App Review.
+- Write short review notes that explain the need for a WebGuard account and the purpose of push notifications.
 
-Beispiel Review Notes:
+Example review notes:
 
 ```text
 WebGuard requires a WebGuard account. Please use the provided demo account to log in. The app shows monitorings for the account and can register this device for APNs alerts when notification permission is granted.
 ```
 
-Keine echten produktiven Admin-Zugangsdaten in Review Notes verwenden. Fuer Apple Review einen separaten Test-Account mit minimalen Rechten anlegen.
+Do not use production administrator credentials in the review notes. Create a separate test account with minimal permissions.
 
 ## 12. Release
 
-Empfehlung:
+1. Start with internal TestFlight.
+2. Continue with a small external TestFlight group.
+3. Submit the app for App Review.
+4. Release it manually after approval.
 
-1. Erst interner TestFlight.
-2. Dann externer TestFlight mit kleiner Gruppe.
-3. Danach App Review.
-4. Manuelle Freigabe nach Approval.
+After the release:
 
-Nach Release:
-
-- Crash Reports beobachten
-- APNs Delivery im Backend loggen
-- Login-Fehler sowie 401 (Sitzung abgelaufen) und 403 (Aktion nicht erlaubt) getrennt pruefen
-- App Store Bewertungen und Review Feedback verfolgen
+- Watch the crash reports.
+- Log APNs delivery in the backend.
+- Check login errors, 401 (session expired), and 403 (action not allowed) separately.
+- Follow App Store ratings and review feedback.
