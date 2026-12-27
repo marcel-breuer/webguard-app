@@ -3,6 +3,7 @@ import SwiftUI
 
 @MainActor
 final class AppState: ObservableObject {
+    enum QuietHoursLoadState: Equatable { case loading, unsupported, failed, loaded }
     @Published var session: StoredSession?
     @Published var monitors: [KnownMonitor] = []
     @Published var overview = MobileOverviewPayload.fallback(monitors: [], events: [])
@@ -12,6 +13,9 @@ final class AppState: ObservableObject {
     @Published private(set) var notificationBoardFetchedAt: Date?
     @Published private(set) var isNotificationBoardRefreshing = false
     @Published var notificationPreferences: [String: MonitoringNotificationPreference] = [:]
+    @Published private(set) var quietHours: QuietHours?
+    @Published private(set) var quietHoursLoadState: QuietHoursLoadState = .loading
+    @Published private(set) var isSavingQuietHours = false
     @Published private(set) var monitoringDetails: [String: CachedMonitoringDetail] = [:]
     @Published private(set) var incidentWorkspaces: [String: MobileIncidentWorkspace] = [:]
     @Published private(set) var monitoringGroups: [MobileMonitoringGroup] = []
@@ -1016,6 +1020,48 @@ final class AppState: ObservableObject {
         }
     }
 
+    func loadQuietHours() async {
+        guard let client = apiClient, let userID = session?.user.id else { return }
+        if quietHours == nil { quietHoursLoadState = .loading }
+        do {
+            let value = try await client.quietHours()
+            guard session?.user.id == userID, authenticationState == .authenticated else { return }
+            quietHours = value
+            quietHoursLoadState = value == nil ? .unsupported : .loaded
+        } catch WebGuardAPIError.unauthorized {
+            guard session?.user.id == userID, authenticationState == .authenticated else { return }
+            quietHours = nil
+            await signOut()
+            show(WebGuardAPIError.unauthorized)
+        } catch {
+            guard session?.user.id == userID, authenticationState == .authenticated else { return }
+            // The settings card shows this state with a retry; an alert would repeat it.
+            quietHoursLoadState = .failed
+        }
+    }
+
+    func saveQuietHours(_ value: QuietHours) async -> Bool {
+        guard let client = apiClient, let userID = session?.user.id else { return false }
+        isSavingQuietHours = true
+        defer { isSavingQuietHours = false }
+        do {
+            let updated = try await client.updateQuietHours(value)
+            guard session?.user.id == userID, authenticationState == .authenticated else { return false }
+            quietHours = updated
+            quietHoursLoadState = .loaded
+            updateLastAPICallAt()
+            return true
+        } catch WebGuardAPIError.unauthorized {
+            guard session?.user.id == userID, authenticationState == .authenticated else { return false }
+            await signOut()
+            show(WebGuardAPIError.unauthorized)
+        } catch {
+            guard session?.user.id == userID, authenticationState == .authenticated else { return false }
+            show(error)
+        }
+        return false
+    }
+
     func signOut() async {
         authenticationState = .signingOut
         if let client = apiClient {
@@ -1041,6 +1087,9 @@ final class AppState: ObservableObject {
         notificationBoardFetchedAt = nil
         overview = .fallback(monitors: [], events: [])
         notificationPreferences = [:]
+        quietHours = nil
+        quietHoursLoadState = .loading
+        isSavingQuietHours = false
         monitoringDetails = [:]
         pendingMonitoringID = nil
         isOffline = false
@@ -1105,7 +1154,7 @@ final class AppState: ObservableObject {
             id: "local-\(event.notificationID)",
             eventType: event.eventType,
             severity: event.severity,
-            message: event.eventType == "recovery" ? "Wiederhergestellt" : "Push-Benachrichtigung empfangen",
+            message: event.isFlapping == true ? "FLAPPING" : (event.eventType == "recovery" ? "Wiederhergestellt" : "Push-Benachrichtigung empfangen"),
             occurredAt: event.occurredAt,
             read: false,
             deliveryStatus: "unknown",

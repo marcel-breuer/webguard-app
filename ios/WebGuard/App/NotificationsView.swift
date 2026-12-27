@@ -9,7 +9,7 @@ struct NotificationsView: View {
             switch filter {
             case .all: true
             case .unread: !entry.read
-            case .incidents: entry.eventType == "incident" || entry.eventType == "performance_degraded"
+            case .incidents: entry.isFlapping || entry.eventType == "incident" || entry.eventType == "performance_degraded"
             case .recoveries: entry.eventType == "recovery" || entry.eventType == "performance_recovered"
             case .maintenance: entry.eventType == "maintenance"
             case .expiry: entry.eventType.hasPrefix("ssl_") || entry.eventType.hasPrefix("domain_")
@@ -127,7 +127,8 @@ private struct NotificationBoardRow: View {
     let markRead: () -> Void
 
     private var tone: MonitorTone {
-        switch entry.severity {
+        if entry.isFlapping { return .degraded }
+        return switch entry.severity {
         case "critical": .down
         case "warning": .degraded
         case "info": .up
@@ -142,7 +143,7 @@ private struct NotificationBoardRow: View {
             NavigationLink { MonitoringDetailView(monitor: monitor) } label: {
                 VStack(alignment: .leading, spacing: 4) {
                     Text(entry.monitoring.name).font(.system(size: 15, weight: .bold, design: .rounded)).foregroundStyle(Brand.text).lineLimit(2)
-                    Text(entry.message).font(.system(size: 13, design: .rounded)).foregroundStyle(Brand.mutedText).lineLimit(2)
+                    Text(entry.isFlapping ? "Status wechselt häufig. Weitere Meldungen werden zusammengefasst, bis der Status stabil bleibt." : entry.message).font(.system(size: 13, design: .rounded)).foregroundStyle(Brand.mutedText).lineLimit(3)
                     Text(entry.monitoring.target).font(.system(size: 12, design: .rounded)).foregroundStyle(Brand.mutedText).lineLimit(1)
                 }
             }
@@ -150,7 +151,7 @@ private struct NotificationBoardRow: View {
             Spacer(minLength: 4)
             VStack(alignment: .trailing, spacing: 7) {
                 Text(entry.occurredAt.formatted(date: .numeric, time: .shortened)).font(.system(size: 11, design: .rounded)).foregroundStyle(Brand.mutedText)
-                Text(entry.read ? "Gelesen" : entry.eventType.replacingOccurrences(of: "_", with: " ").capitalized).font(.system(size: 11, weight: .bold, design: .rounded)).foregroundStyle(entry.read ? Brand.mutedText : tone.textColor)
+                Text(entry.read ? "Gelesen" : statusLabel).font(.system(size: 11, weight: .bold, design: .rounded)).foregroundStyle(entry.read ? Brand.mutedText : tone.textColor)
                 if !entry.read && !entry.id.hasPrefix("local-") {
                     Button("Lesen", action: markRead).font(.system(size: 12, weight: .bold, design: .rounded)).buttonStyle(.borderless).tint(Brand.accent)
                 }
@@ -162,12 +163,17 @@ private struct NotificationBoardRow: View {
     }
 
     private var icon: String {
-        switch entry.eventType {
+        if entry.isFlapping { return "waveform.path.ecg" }
+        return switch entry.eventType {
         case "recovery", "performance_recovered": "checkmark.circle.fill"
         case "maintenance": "wrench.and.screwdriver.fill"
         case "ssl_expiring", "ssl_expired", "domain_expiring", "domain_expired": "shield.lefthalf.filled"
         case "delivery_failure": "exclamationmark.arrow.triangle.2.circlepath"
         default: "xmark.octagon.fill"
         }
+    }
+
+    private var statusLabel: String {
+        entry.isFlapping ? "Instabil" : entry.eventType.replacingOccurrences(of: "_", with: " ").capitalized
     }
 }

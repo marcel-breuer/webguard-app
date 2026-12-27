@@ -4,6 +4,62 @@ import XCTest
 @testable import WebGuard
 
 final class WebGuardTests: XCTestCase {
+    func testQuietHoursUpdateGetsAndPreservesAllNotificationSettings() async throws {
+        URLProtocolStub.reset()
+        URLProtocolStub.install { request in
+            let current = #"{"data":{"notification_channels":{"slack":{"enabled":true,"webhook_url":"secret"}},"quiet_hours":{"enabled":false,"starts_at":"22:00","ends_at":"07:00","timezone":"UTC","channels":[]},"group_alerts":true,"monitoring_digest_enabled":true,"monitoring_digest_frequency":"daily","unread_notifications_reminder_enabled":true,"unread_notifications_reminder_frequency":"weekly","future_setting":{"count":7}}}"#
+            let response = HTTPURLResponse(url: request.url!, statusCode: 200, httpVersion: nil, headerFields: ["Content-Type": "application/json"])!
+            if request.httpMethod == "GET" { return (response, Data(current.utf8)) }
+            let patched = #"{"data":{"quiet_hours":{"enabled":true,"starts_at":"21:00","ends_at":"08:00","timezone":"UTC","channels":["email"]}}}"#
+            return (response, Data(patched.utf8))
+        }
+        defer { URLProtocolStub.reset() }
+        let configuration = URLSessionConfiguration.ephemeral
+        configuration.protocolClasses = [URLProtocolStub.self]
+        let client = WebGuardAPIClient(serverURL: URL(string: "https://example.test")!, urlSession: URLSession(configuration: configuration))
+        let result = try await client.updateQuietHours(QuietHours(enabled: true, startsAt: "21:00", endsAt: "08:00", timezone: "UTC", channels: ["email"]))
+        XCTAssertEqual(result.startsAt, "21:00")
+        let requests = URLProtocolStub.recordedRequests()
+        XCTAssertEqual(requests.map(\.httpMethod), ["GET", "PATCH"])
+        let patchBody = try XCTUnwrap(requests.last?.httpBody)
+        let object = try JSONSerialization.jsonObject(with: patchBody) as? [String: Any]
+        let slack = (object?["notification_channels"] as? [String: Any])?["slack"] as? [String: Any]
+        XCTAssertEqual(slack?["enabled"] as? Bool, true)
+        XCTAssertEqual(slack?["webhook_url"] as? String, "secret")
+        XCTAssertEqual(object?["monitoring_digest_enabled"] as? Bool, true)
+        XCTAssertEqual(object?["monitoring_digest_frequency"] as? String, "daily")
+        XCTAssertEqual(object?["unread_notifications_reminder_enabled"] as? Bool, true)
+        XCTAssertEqual(object?["unread_notifications_reminder_frequency"] as? String, "weekly")
+        XCTAssertEqual((object?["future_setting"] as? [String: Any])?["count"] as? Int, 7)
+        XCTAssertEqual(object?["group_alerts"] as? Bool, true)
+        let quietHours = object?["quiet_hours"] as? [String: Any]
+        XCTAssertEqual(quietHours?["enabled"] as? Bool, true)
+        XCTAssertEqual(quietHours?["starts_at"] as? String, "21:00")
+        XCTAssertEqual(quietHours?["ends_at"] as? String, "08:00")
+        XCTAssertEqual(quietHours?["channels"] as? [String], ["email"])
+    }
+
+    func testQuietHoursMissingOrNotFoundIsUnsupportedAndUpdateDoesNotPatch() async throws {
+        for status in [200, 404] {
+            URLProtocolStub.reset()
+            URLProtocolStub.install { request in
+                let response = HTTPURLResponse(url: request.url!, statusCode: status, httpVersion: nil, headerFields: ["Content-Type": "application/json"])!
+                return (response, status == 200 ? Data(#"{"data":{"notification_channels":{}}}"#.utf8) : Data())
+            }
+            let configuration = URLSessionConfiguration.ephemeral
+            configuration.protocolClasses = [URLProtocolStub.self]
+            let client = WebGuardAPIClient(serverURL: URL(string: "https://example.test")!, urlSession: URLSession(configuration: configuration))
+            let loaded = try await client.quietHours()
+            XCTAssertNil(loaded)
+            do {
+                _ = try await client.updateQuietHours(QuietHours(enabled: true, startsAt: "22:00", endsAt: "07:00", timezone: "UTC", channels: []))
+                XCTFail("Expected update to fail without quiet_hours")
+            } catch {}
+            XCTAssertEqual(URLProtocolStub.recordedRequests().filter { $0.httpMethod == "PATCH" }.count, 0)
+        }
+        URLProtocolStub.reset()
+    }
+
     func testProductionConfigurationUsesCanonicalCoreDomain() throws {
         let repositoryRoot = URL(fileURLWithPath: #filePath)
             .deletingLastPathComponent()
@@ -738,6 +794,65 @@ private final class URLProtocolStub: URLProtocol {
 
 @MainActor
 final class AppStateTests: XCTestCase {
+    func testQuietHoursAppStateLoadSaveFailuresAndLateResult() async {
+        let api = MockAPIClient()
+        let value = QuietHours(enabled: false, startsAt: "22:00", endsAt: "07:00", timezone: "UTC", channels: [])
+        api.quietHoursResult = .success(value)
+        api.updateQuietHoursResult = .success(QuietHours(enabled: true, startsAt: "22:00", endsAt: "07:00", timezone: "UTC", channels: []))
+        let keychain = InMemorySessionStore(session: Fixtures.session())
+        let state = AppState(keychain: keychain, cache: InMemoryCacheStore(), apnsService: .shared, clientFactory: { _ in api })
+        await state.loadQuietHours()
+        XCTAssertEqual(state.quietHours, value)
+        let saved = await state.saveQuietHours(QuietHours(enabled: true, startsAt: "22:00", endsAt: "07:00", timezone: "UTC", channels: []))
+        XCTAssertTrue(saved)
+        XCTAssertEqual(state.quietHours?.enabled, true)
+        api.updateQuietHoursResult = .failure(TestError.requestFailed)
+        let failedSave = await state.saveQuietHours(value)
+        XCTAssertFalse(failedSave)
+        XCTAssertEqual(state.quietHours?.enabled, true)
+
+        let lateAPI = MockAPIClient()
+        lateAPI.quietHoursResult = .success(value)
+        let gate = AsyncTestGate()
+        lateAPI.quietHoursGate = gate
+        let started = expectation(description: "quiet hours request started")
+        lateAPI.onQuietHoursStarted = { started.fulfill() }
+        let lateState = AppState(keychain: keychain, cache: InMemoryCacheStore(), apnsService: .shared, clientFactory: { _ in lateAPI })
+        let load = Task { await lateState.loadQuietHours() }
+        await fulfillment(of: [started], timeout: 2)
+        await lateState.signOut()
+        await gate.open()
+        await load.value
+        XCTAssertNil(lateState.quietHours)
+    }
+
+    func testQuietHoursLoadUnsupportedFailureAndAuthorizationHandling() async {
+        let unsupportedAPI = MockAPIClient()
+        let unsupportedState = AppState(keychain: InMemorySessionStore(session: Fixtures.session()), cache: InMemoryCacheStore(), apnsService: .shared, clientFactory: { _ in unsupportedAPI })
+        await unsupportedState.loadQuietHours()
+        XCTAssertEqual(unsupportedState.quietHoursLoadState, .unsupported)
+
+        let failedAPI = MockAPIClient()
+        failedAPI.quietHoursResult = .failure(TestError.requestFailed)
+        let failedState = AppState(keychain: InMemorySessionStore(session: Fixtures.session()), cache: InMemoryCacheStore(), apnsService: .shared, clientFactory: { _ in failedAPI })
+        await failedState.loadQuietHours()
+        XCTAssertEqual(failedState.quietHoursLoadState, .failed)
+
+        let forbiddenAPI = MockAPIClient()
+        forbiddenAPI.updateQuietHoursResult = .failure(WebGuardAPIError.forbidden)
+        let forbiddenState = AppState(keychain: InMemorySessionStore(session: Fixtures.session()), cache: InMemoryCacheStore(), apnsService: .shared, clientFactory: { _ in forbiddenAPI })
+        let value = QuietHours(enabled: true, startsAt: "22:00", endsAt: "07:00", timezone: "UTC", channels: [])
+        let forbiddenSave = await forbiddenState.saveQuietHours(value)
+        XCTAssertFalse(forbiddenSave)
+        XCTAssertNotNil(forbiddenState.session)
+
+        let unauthorizedAPI = MockAPIClient()
+        unauthorizedAPI.quietHoursResult = .failure(WebGuardAPIError.unauthorized)
+        let unauthorizedState = AppState(keychain: InMemorySessionStore(session: Fixtures.session()), cache: InMemoryCacheStore(), apnsService: .shared, clientFactory: { _ in unauthorizedAPI })
+        await unauthorizedState.loadQuietHours()
+        XCTAssertNil(unauthorizedState.session)
+    }
+
     func testAppStateLoadsCachedOverviewAndFreshnessState() {
         let monitor = Fixtures.monitor(status: "up")
         let overview = Fixtures.overview(for: monitor, recommendedAction: "notifications")
@@ -1621,6 +1736,10 @@ private final class MockAPIClient: WebGuardAPIClientProtocol {
     var markNotificationReadResult: Result<Void, Error> = .success(())
     var registerDeviceResult: Result<MobilePushDevice, Error> = .failure(TestError.unexpectedCall)
     var markAllNotificationReadResult: Result<Int, Error> = .success(0)
+    var quietHoursResult: Result<QuietHours?, Error> = .success(nil)
+    var updateQuietHoursResult: Result<QuietHours, Error> = .failure(TestError.unexpectedCall)
+    var quietHoursGate: AsyncTestGate?
+    var onQuietHoursStarted: (() -> Void)?
     var preferenceHandler: ((String) async throws -> MonitoringNotificationPreference)?
     var logoutCount = 0
     let monitoringRequestCounter = TestRequestCounter()
@@ -1739,6 +1858,13 @@ private final class MockAPIClient: WebGuardAPIClientProtocol {
     ) async throws -> MonitoringNotificationPreference {
         throw TestError.unexpectedCall
     }
+
+    func quietHours() async throws -> QuietHours? {
+        onQuietHoursStarted?()
+        await quietHoursGate?.wait()
+        return try quietHoursResult.get()
+    }
+    func updateQuietHours(_ quietHours: QuietHours) async throws -> QuietHours { try updateQuietHoursResult.get() }
 }
 
 private actor AsyncTestGate {

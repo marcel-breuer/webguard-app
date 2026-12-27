@@ -17,6 +17,77 @@ struct AuthenticatedUser: Codable, Identifiable, Equatable {
     var email: String
 }
 
+enum JSONValue: Codable, Equatable {
+    case null
+    case bool(Bool)
+    case integer(Int64)
+    case number(Double)
+    case string(String)
+    case array([JSONValue])
+    case object([String: JSONValue])
+
+    init(from decoder: Decoder) throws {
+        let container = try decoder.singleValueContainer()
+        if container.decodeNil() { self = .null }
+        else if let value = try? container.decode(Bool.self) { self = .bool(value) }
+        else if let value = try? container.decode(Int64.self) { self = .integer(value) }
+        else if let value = try? container.decode(Double.self) { self = .number(value) }
+        else if let value = try? container.decode(String.self) { self = .string(value) }
+        else if let value = try? container.decode([JSONValue].self) { self = .array(value) }
+        else if let value = try? container.decode([String: JSONValue].self) { self = .object(value) }
+        else { throw DecodingError.dataCorruptedError(in: container, debugDescription: "Unsupported JSON value") }
+    }
+
+    func encode(to encoder: Encoder) throws {
+        var container = encoder.singleValueContainer()
+        switch self {
+        case .null: try container.encodeNil()
+        case let .bool(value): try container.encode(value)
+        case let .integer(value): try container.encode(value)
+        case let .number(value): try container.encode(value)
+        case let .string(value): try container.encode(value)
+        case let .array(value): try container.encode(value)
+        case let .object(value): try container.encode(value)
+        }
+    }
+}
+
+struct QuietHours: Codable, Equatable {
+    var enabled: Bool
+    var startsAt: String
+    var endsAt: String
+    var timezone: String
+    var channels: [String]
+
+    enum CodingKeys: String, CodingKey {
+        case enabled, timezone, channels
+        case startsAt = "starts_at"
+        case endsAt = "ends_at"
+    }
+}
+
+enum QuietHoursTime {
+    private static var calendar: Calendar {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = TimeZone(secondsFromGMT: 0) ?? .gmt
+        return calendar
+    }
+
+    static func date(from value: String) -> Date {
+        let parts = value.split(separator: ":").compactMap { Int($0) }
+        let hour = parts.count == 2 ? min(max(parts[0], 0), 23) : 0
+        let minute = parts.count == 2 ? min(max(parts[1], 0), 59) : 0
+        return calendar.date(from: DateComponents(year: 2001, month: 1, day: 1, hour: hour, minute: minute)) ?? Date(timeIntervalSince1970: 0)
+    }
+
+    static func string(from date: Date) -> String {
+        let components = calendar.dateComponents([.hour, .minute], from: date)
+        return String(format: "%02d:%02d", components.hour ?? 0, components.minute ?? 0)
+    }
+
+    static var pickerCalendar: Calendar { calendar }
+}
+
 struct MobilePushDevice: Codable, Identifiable, Equatable {
     var id: String
     var platform: String
@@ -127,6 +198,7 @@ struct PushEvent: Codable, Identifiable, Equatable {
     var notificationID: String
     var incidentID: String? = nil
     var receivedAt: Date
+    var isFlapping: Bool? = nil
 
     enum CodingKeys: String, CodingKey {
         case id
@@ -139,6 +211,7 @@ struct PushEvent: Codable, Identifiable, Equatable {
         case notificationID = "notification_id"
         case incidentID = "incident_id"
         case receivedAt = "received_at"
+        case isFlapping = "is_flapping"
     }
 }
 
@@ -1266,6 +1339,10 @@ struct MobileNotificationBoardEntry: Codable, Identifiable, Equatable, Hashable 
     var deliveryStatus: String
     var monitoring: MobileNotificationBoardMonitoring
     var cursor: String
+
+    var isFlapping: Bool {
+        message.trimmingCharacters(in: .whitespacesAndNewlines).caseInsensitiveCompare("FLAPPING") == .orderedSame
+    }
 
     enum CodingKeys: String, CodingKey {
         case id, message, read, monitoring, cursor, severity

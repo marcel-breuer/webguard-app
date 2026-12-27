@@ -66,6 +66,12 @@ enum WebGuardAccessibilityID {
     static let notifications = "webguard.notifications"
     static let settings = "webguard.settings"
     static let pushToggle = "webguard.settings.push-toggle"
+    static let quietHoursEnabled = "webguard.settings.quiet-hours.enabled"
+    static let quietHoursStart = "webguard.settings.quiet-hours.start"
+    static let quietHoursEnd = "webguard.settings.quiet-hours.end"
+    static let quietHoursTimezone = "webguard.settings.quiet-hours.timezone"
+    static func quietHoursChannel(_ channel: String) -> String { "webguard.settings.quiet-hours.channel.\(channel)" }
+    static let quietHoursSave = "webguard.settings.quiet-hours.save"
     static let signOut = "webguard.settings.sign-out"
 
     static func attention(_ id: String) -> String {

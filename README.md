@@ -66,10 +66,14 @@ GET  /api/monitorings/{id}/status
 GET  /api/mobile/overview?service_page={page}
 GET  /api/mobile/monitorings/{id}/notification-preferences
 PATCH /api/mobile/monitorings/{id}/notification-preferences
+GET  /api/profile/notification-settings
+PATCH /api/profile/notification-settings
 POST /api/mobile/push-devices
 PATCH /api/mobile/push-devices/{id}
 DELETE /api/mobile/push-devices/{id}
 ```
+
+Notification-settings PATCH replaces the complete settings object. The iOS app fetches current settings before saving quiet hours and preserves all other known and unknown fields. Servers without quiet-hours support remain compatible.
 
 APNs must be configured in the WebGuard Core deployment:
 

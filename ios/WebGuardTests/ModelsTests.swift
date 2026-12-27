@@ -2,6 +2,33 @@ import XCTest
 @testable import WebGuard
 
 final class ModelsTests: XCTestCase {
+    func testFlappingBoardEntryAndPushPayloadCompatibility() throws {
+        let entry = MobileNotificationBoardEntry(
+            id: "notice-1", eventType: "status_change", severity: "info", message: " flapping ",
+            occurredAt: Date(timeIntervalSince1970: 1), read: false, deliveryStatus: "sent",
+            monitoring: MobileNotificationBoardMonitoring(id: "monitor-1", name: "API", target: "https://example.test"), cursor: "c1"
+        )
+        XCTAssertTrue(entry.isFlapping)
+
+        let event = try XCTUnwrap(PushEvent(userInfo: [
+            "monitoring_id": "monitor-1", "monitoring_name": "API", "event_type": "performance_degraded",
+            "severity": "warning", "aps": ["alert": ["title": "Monitoring flapping"]]
+        ]))
+        XCTAssertEqual(event.isFlapping, true)
+        XCTAssertNil(PushEvent(userInfo: ["monitoring_id": "", "monitoring_name": "Summary"]))
+
+        let legacy = #"{"id":"notice","event_type":"incident","severity":"critical","monitoring_id":"monitor-1","monitoring_name":"API","monitoring_target":"https://example.test","occurred_at":"2026-01-01T00:00:00Z","notification_id":"notice","received_at":"2026-01-01T00:00:00Z"}"#
+        let decoder = JSONDecoder()
+        decoder.dateDecodingStrategy = .iso8601
+        XCTAssertNil(try decoder.decode(PushEvent.self, from: Data(legacy.utf8)).isFlapping)
+    }
+
+    func testQuietHoursWallClockConversionRoundTrips() {
+        for value in ["00:00", "23:59", "07:05", "12:30"] {
+            XCTAssertEqual(QuietHoursTime.string(from: QuietHoursTime.date(from: value)), value)
+        }
+    }
+
     func testMonitoringTagFilterRequiresEverySelectedTagAndAcceptsEmptySelection() {
         let production = MonitoringTag(id: "tag-production", name: "Production", color: "#7E22CE")
         let critical = MonitoringTag(id: "tag-critical", name: "Critical", color: nil)
