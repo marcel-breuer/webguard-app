@@ -66,6 +66,8 @@ struct SettingsView: View {
                     }
                     .webGuardCard()
 
+                    QuietHoursSettingsCard()
+
                     VStack(alignment: .leading, spacing: 0) {
                         Text("Monitoring-Benachrichtigungen")
                             .font(.system(size: 20, weight: .black, design: .rounded))
@@ -124,7 +126,149 @@ struct SettingsView: View {
             .task {
                 await appState.loadNotificationPreferences()
             }
+            .task {
+                await appState.loadQuietHours()
+            }
         }
+    }
+}
+
+private struct QuietHoursSettingsCard: View {
+    @EnvironmentObject private var appState: AppState
+    @State private var draft: QuietHours?
+    private let channelNames = [
+        ("mobile_push", "App-Push"), ("email", "E-Mail"), ("slack", "Slack"), ("telegram", "Telegram"),
+        ("discord", "Discord"), ("teams", "Microsoft Teams"), ("webhook", "Webhook")
+    ]
+
+    private var timeZoneOptions: [String] {
+        var values: [String] = []
+        for value in [appState.quietHours?.timezone, TimeZone.current.identifier, "UTC"].compactMap({ $0 }) where !values.contains(value) {
+            values.append(value)
+        }
+        return values
+    }
+
+    var body: some View {
+        Group {
+            switch appState.quietHoursLoadState {
+            case .loading:
+                VStack(alignment: .leading, spacing: 12) {
+                    title
+                    ProgressView("Ruhezeiten werden geladen")
+                }
+                .webGuardCard()
+            case .unsupported:
+                EmptyView()
+            case .failed:
+                VStack(alignment: .leading, spacing: 12) {
+                    title
+                    Text("Ruhezeiten konnten nicht geladen werden.")
+                        .font(.system(size: 15, design: .rounded)).foregroundStyle(Brand.mutedText)
+                    Button("Erneut versuchen") { Task { await appState.loadQuietHours() } }
+                        .buttonStyle(.bordered).tint(Brand.accent)
+                }
+                .webGuardCard()
+            case .loaded:
+                if let draft {
+                    editor(draft)
+                }
+            }
+        }
+        .onChange(of: appState.quietHours, initial: true) { old, value in
+            // Keep unsaved edits, but follow the server when there are none.
+            if draft == nil || draft == old || value == nil { draft = value }
+        }
+    }
+
+    private var title: some View {
+        HStack(spacing: 12) {
+            SettingsIcon(systemName: "moon.zzz", color: Brand.accent)
+            Text("Ruhezeiten").font(.system(size: 20, weight: .black, design: .rounded)).foregroundStyle(Brand.text)
+        }
+    }
+
+    private func editor(_ value: QuietHours) -> some View {
+        VStack(alignment: .leading, spacing: 14) {
+            title
+            Toggle("Ruhezeiten aktivieren", isOn: binding(value, \.enabled))
+                .tint(Brand.accent).accessibilityIdentifier(WebGuardAccessibilityID.quietHoursEnabled)
+
+            DatePicker("Beginn", selection: timeBinding(value, \.startsAt), displayedComponents: .hourAndMinute)
+                .environment(\.calendar, QuietHoursTime.pickerCalendar)
+                .environment(\.timeZone, TimeZone(secondsFromGMT: 0) ?? TimeZone.current)
+                .accessibilityIdentifier(WebGuardAccessibilityID.quietHoursStart)
+            DatePicker("Ende", selection: timeBinding(value, \.endsAt), displayedComponents: .hourAndMinute)
+                .environment(\.calendar, QuietHoursTime.pickerCalendar)
+                .environment(\.timeZone, TimeZone(secondsFromGMT: 0) ?? TimeZone.current)
+                .accessibilityIdentifier(WebGuardAccessibilityID.quietHoursEnd)
+            if value.startsAt == value.endsAt {
+                Text("Bei gleicher Start- und Endzeit gelten Ruhezeiten den ganzen Tag.")
+                    .font(.system(size: 14, design: .rounded)).foregroundStyle(Brand.mutedText)
+            }
+
+            LabeledContent("Zeitzone") {
+                Picker("Zeitzone", selection: binding(value, \.timezone)) {
+                    ForEach(timeZoneOptions, id: \.self) { Text($0).tag($0) }
+                }
+                .labelsHidden()
+                .tint(Brand.accent)
+            }
+            .accessibilityIdentifier(WebGuardAccessibilityID.quietHoursTimezone)
+
+            Text("Kanäle (ohne Auswahl gelten alle)")
+                .font(.system(size: 14, weight: .bold, design: .rounded)).foregroundStyle(Brand.text)
+            ForEach(channelNames, id: \.0) { channel, name in
+                Toggle(name, isOn: channelBinding(channel))
+                    .tint(Brand.accent)
+                    .accessibilityIdentifier(WebGuardAccessibilityID.quietHoursChannel(channel))
+            }
+
+            Text("Kritische Vorfälle und Eskalationen kommen trotzdem sofort an. Zurückgestellte Meldungen folgen nach Ende der Ruhezeit.")
+                .font(.system(size: 14, design: .rounded)).foregroundStyle(Brand.mutedText)
+
+            Button {
+                Task {
+                    if await appState.saveQuietHours(value) { draft = appState.quietHours }
+                }
+            } label: {
+                Text(appState.isSavingQuietHours ? "Wird gespeichert" : "Speichern")
+                    .font(.system(size: 15, weight: .bold, design: .rounded))
+                    .frame(maxWidth: .infinity)
+            }
+            .buttonStyle(PrimaryButtonStyle())
+            .disabled(value == appState.quietHours)
+            .accessibilityIdentifier(WebGuardAccessibilityID.quietHoursSave)
+        }
+        .disabled(appState.isSavingQuietHours)
+        .webGuardCard()
+    }
+
+    private func binding<Value>(_ value: QuietHours, _ keyPath: WritableKeyPath<QuietHours, Value>) -> Binding<Value> {
+        Binding(get: { (draft ?? value)[keyPath: keyPath] }, set: { draft?[keyPath: keyPath] = $0 })
+    }
+
+    private func timeBinding(_ value: QuietHours, _ keyPath: WritableKeyPath<QuietHours, String>) -> Binding<Date> {
+        Binding(
+            get: { QuietHoursTime.date(from: (draft ?? value)[keyPath: keyPath]) },
+            set: { draft?[keyPath: keyPath] = QuietHoursTime.string(from: $0) }
+        )
+    }
+
+    private func channelBinding(_ channel: String) -> Binding<Bool> {
+        Binding(
+            get: { draft?.channels.contains(channel) == true },
+            set: { enabled in
+                guard var current = draft else { return }
+                if enabled { current.channels.append(channel) }
+                else { current.channels.removeAll { $0 == channel } }
+                // Same order as the server value, so switching a channel off and on again is no change.
+                let original = appState.quietHours?.channels ?? []
+                current.channels = original.filter(current.channels.contains)
+                    + current.channels.filter { !original.contains($0) }
+                draft = current
+            }
+        )
     }
 }
 

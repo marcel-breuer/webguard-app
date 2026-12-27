@@ -29,6 +29,7 @@ The app reads its base URL from `WEBGUARD_BASE_URL`. Mobile resources use `/api/
 | `GET` | `/api/monitorings/{id}/status` |
 | `GET` | `/api/mobile/monitorings/{id}?days={1..90}&incident_limit=20&incident_offset={offset}` |
 | `GET`, `PATCH` | `/api/mobile/monitorings/{id}/notification-preferences` |
+| `GET`, `PATCH` | `/api/profile/notification-settings` |
 | `GET` | `/api/mobile/overview?service_page={page}` |
 | `GET` | `/api/mobile/monitoring-groups?per_page=100` |
 | `POST`, `PATCH`, `DELETE` | `/api/mobile/monitoring-groups` and `/api/mobile/monitoring-groups/{id}` |
@@ -51,6 +52,8 @@ The app reads its base URL from `WEBGUARD_BASE_URL`. Mobile resources use `/api/
 Monitoring tags are read-only in the iOS app and filtered locally from the fully loaded monitoring list. Bulk actions remain in the web app: multi-select with destructive actions fits a phone poorly, and maintenance for groups is already available in the app. Although Core exposes `POST /api/monitorings/bulk`, the iOS app does not use it.
 
 Incident update, follow-up, and timeline creation requests include an `Idempotency-Key`. A `204` response is accepted only for calls that expect no response body. HTTP `401` is treated as an expired or unauthorized session. HTTP `403` only rejects the action and keeps the session. Other HTTP failures use localized messages that do not expose response bodies.
+
+Quiet hours use `GET /api/profile/notification-settings` and `PATCH /api/profile/notification-settings`. The PATCH replaces the complete notification-settings object, so the client fetches the latest settings immediately before each save, replaces only `quiet_hours`, and preserves unrecognized fields. If the GET response does not include `quiet_hours`, or the endpoint returns `404`, the app hides quiet-hours controls for compatibility with older servers. Core contract follow-up: https://github.com/marcel-breuer/webguard/issues/1410.
 
 ## Refresh and offline behavior
 

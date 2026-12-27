@@ -1367,16 +1367,21 @@ private struct IncidentTimelineRow: View {
 
     var body: some View {
         HStack(alignment: .top, spacing: 12) {
-            Image(systemName: isRecovery ? "checkmark.circle.fill" : "exclamationmark.triangle.fill")
-                .foregroundStyle(isRecovery ? Brand.successText : Brand.dangerText)
+            Image(systemName: event.isFlapping == true ? "waveform.path.ecg" : (isRecovery ? "checkmark.circle.fill" : "exclamationmark.triangle.fill"))
+                .foregroundStyle(event.isFlapping == true ? Brand.degradedText : (isRecovery ? Brand.successText : Brand.dangerText))
 
             VStack(alignment: .leading, spacing: 4) {
-                Text(isRecovery ? "Wiederhergestellt" : "Vorfall")
+                Text(event.isFlapping == true ? "Instabil" : (isRecovery ? "Wiederhergestellt" : "Vorfall"))
                     .font(.system(size: 16, weight: .bold, design: .rounded))
                     .foregroundStyle(Brand.text)
                 Text(event.occurredAt.formatted(date: .abbreviated, time: .shortened))
                     .font(.system(size: 14, design: .rounded))
                     .foregroundStyle(Brand.mutedText)
+                if event.isFlapping == true {
+                    Text("Status wechselt häufig. Weitere Meldungen werden zusammengefasst, bis der Status stabil bleibt.")
+                        .font(.system(size: 13, design: .rounded))
+                        .foregroundStyle(Brand.mutedText)
+                }
             }
 
             Spacer()

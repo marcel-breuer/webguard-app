@@ -75,6 +75,12 @@ protocol WebGuardAPIClientProtocol {
         notificationChannels: [String],
         sslExpiryWarningDays: Int
     ) async throws -> MonitoringNotificationPreference
+    func quietHours() async throws -> QuietHours?
+    func updateQuietHours(_ quietHours: QuietHours) async throws -> QuietHours
+}
+
+private struct NotificationSettingsResponse: Decodable {
+    var data: JSONValue
 }
 
 final class WebGuardAPIClient: WebGuardAPIClientProtocol {
@@ -461,6 +467,38 @@ final class WebGuardAPIClient: WebGuardAPIClientProtocol {
             body: payload
         )
         return response.data
+    }
+
+    func quietHours() async throws -> QuietHours? {
+        do {
+            let response: NotificationSettingsResponse = try await request("/profile/notification-settings", method: "GET")
+            guard case let .object(settings) = response.data,
+                  let value = settings["quiet_hours"] else { return nil }
+            return try decoder.decode(QuietHours.self, from: encoder.encode(value))
+        } catch WebGuardAPIError.requestFailed(404) {
+            return nil
+        }
+    }
+
+    func updateQuietHours(_ quietHours: QuietHours) async throws -> QuietHours {
+        // The PATCH resets every field it does not receive, so send the current settings back in full.
+        let current: NotificationSettingsResponse = try await request("/profile/notification-settings", method: "GET")
+        guard case var .object(settings) = current.data,
+              settings["quiet_hours"] != nil else {
+            throw WebGuardAPIError.invalidResponse
+        }
+        let encodedQuietHours = try encoder.encode(quietHours)
+        settings["quiet_hours"] = try decoder.decode(JSONValue.self, from: encodedQuietHours)
+        let response: NotificationSettingsResponse = try await request(
+            "/profile/notification-settings",
+            method: "PATCH",
+            body: JSONValue.object(settings)
+        )
+        guard case let .object(updatedSettings) = response.data,
+              let value = updatedSettings["quiet_hours"] else {
+            throw WebGuardAPIError.invalidResponse
+        }
+        return try decoder.decode(QuietHours.self, from: encoder.encode(value))
     }
 
     private func request<Response: Decodable>(

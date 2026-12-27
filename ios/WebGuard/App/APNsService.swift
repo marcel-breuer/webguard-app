@@ -187,9 +187,10 @@ final class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCent
     }
 }
 
-private extension PushEvent {
+extension PushEvent {
     init?(userInfo: [AnyHashable: Any]) {
         guard let monitoringID = userInfo["monitoring_id"] as? String,
+              !monitoringID.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty,
               let monitoringName = userInfo["monitoring_name"] as? String else {
             return nil
         }
@@ -197,6 +198,10 @@ private extension PushEvent {
         let occurredAtString = userInfo["occurred_at"] as? String
         let occurredAt = occurredAtString.flatMap(WebGuardJSONCoding.date(from:)) ?? Date()
         let notificationID = userInfo["notification_id"] as? String ?? UUID().uuidString
+        let aps = userInfo["aps"] as? [String: Any]
+        let alert = aps?["alert"] as? [String: Any]
+        let isFlapping = (userInfo["is_flapping"] as? Bool)
+            ?? ((alert?["title"] as? String) == "Monitoring flapping" ? true : nil)
 
         self.init(
             id: notificationID,
@@ -208,7 +213,8 @@ private extension PushEvent {
             occurredAt: occurredAt,
             notificationID: notificationID,
             incidentID: userInfo["incident_id"] as? String,
-            receivedAt: Date()
+            receivedAt: Date(),
+            isFlapping: isFlapping
         )
     }
 }
