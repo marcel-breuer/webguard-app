@@ -1345,9 +1345,11 @@ struct MobileNotificationBoardEntry: Codable, Identifiable, Equatable, Hashable 
     var deliveryStatus: String
     var monitoring: MobileNotificationBoardMonitoring
     var cursor: String
+    var isFlappingValue: Bool? = nil
 
     var isFlapping: Bool {
-        message.trimmingCharacters(in: .whitespacesAndNewlines).caseInsensitiveCompare("FLAPPING") == .orderedSame
+        if let isFlappingValue { return isFlappingValue }
+        return message.trimmingCharacters(in: .whitespacesAndNewlines).caseInsensitiveCompare("FLAPPING") == .orderedSame
     }
 
     enum CodingKeys: String, CodingKey {
@@ -1355,6 +1357,13 @@ struct MobileNotificationBoardEntry: Codable, Identifiable, Equatable, Hashable 
         case eventType = "event_type"
         case occurredAt = "occurred_at"
         case deliveryStatus = "delivery_status"
+        case isFlappingValue = "is_flapping"
+    }
+}
+
+extension MobileNotificationBoardResponse {
+    var supportsPartialNotificationSettingsUpdates: Bool {
+        data.contains { $0.isFlappingValue != nil }
     }
 }
 

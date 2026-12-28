@@ -4,12 +4,14 @@ import XCTest
 @testable import WebGuard
 
 final class WebGuardTests: XCTestCase {
-    func testQuietHoursUpdateGetsAndPreservesAllNotificationSettings() async throws {
+    func testQuietHoursUpdateSendsOnlyQuietHoursWhenServerSupportsPartialUpdates() async throws {
         URLProtocolStub.reset()
         URLProtocolStub.install { request in
-            let current = #"{"data":{"notification_channels":{"slack":{"enabled":true,"webhook_url":"secret"}},"quiet_hours":{"enabled":false,"starts_at":"22:00","ends_at":"07:00","timezone":"UTC","channels":[]},"group_alerts":true,"monitoring_digest_enabled":true,"monitoring_digest_frequency":"daily","unread_notifications_reminder_enabled":true,"unread_notifications_reminder_frequency":"weekly","future_setting":{"count":7}}}"#
             let response = HTTPURLResponse(url: request.url!, statusCode: 200, httpVersion: nil, headerFields: ["Content-Type": "application/json"])!
-            if request.httpMethod == "GET" { return (response, Data(current.utf8)) }
+            if request.url?.path.hasSuffix("/notification-board") == true {
+                let board = #"{"data":[{"id":"notification-1","event_type":"down","severity":"critical","is_flapping":false,"message":"DOWN","occurred_at":"2026-08-15T10:00:00Z","read":false,"delivery_status":"sent","monitoring":{"id":"monitor-1","name":"Example","target":"https://example.test"},"cursor":"cursor"}],"meta":{"has_more":false,"unread_count":0}}"#
+                return (response, Data(board.utf8))
+            }
             let patched = #"{"data":{"quiet_hours":{"enabled":true,"starts_at":"21:00","ends_at":"08:00","timezone":"UTC","channels":["email"]}}}"#
             return (response, Data(patched.utf8))
         }
@@ -23,20 +25,43 @@ final class WebGuardTests: XCTestCase {
         XCTAssertEqual(requests.map(\.httpMethod), ["GET", "PATCH"])
         let patchBody = try XCTUnwrap(requests.last?.httpBody)
         let object = try JSONSerialization.jsonObject(with: patchBody) as? [String: Any]
-        let slack = (object?["notification_channels"] as? [String: Any])?["slack"] as? [String: Any]
-        XCTAssertEqual(slack?["enabled"] as? Bool, true)
-        XCTAssertEqual(slack?["webhook_url"] as? String, "secret")
-        XCTAssertEqual(object?["monitoring_digest_enabled"] as? Bool, true)
-        XCTAssertEqual(object?["monitoring_digest_frequency"] as? String, "daily")
-        XCTAssertEqual(object?["unread_notifications_reminder_enabled"] as? Bool, true)
-        XCTAssertEqual(object?["unread_notifications_reminder_frequency"] as? String, "weekly")
-        XCTAssertEqual((object?["future_setting"] as? [String: Any])?["count"] as? Int, 7)
-        XCTAssertEqual(object?["group_alerts"] as? Bool, true)
+        XCTAssertEqual(Set(object?.keys.map { $0 } ?? []), ["quiet_hours"])
         let quietHours = object?["quiet_hours"] as? [String: Any]
         XCTAssertEqual(quietHours?["enabled"] as? Bool, true)
         XCTAssertEqual(quietHours?["starts_at"] as? String, "21:00")
         XCTAssertEqual(quietHours?["ends_at"] as? String, "08:00")
         XCTAssertEqual(quietHours?["channels"] as? [String], ["email"])
+    }
+
+    func testQuietHoursUpdateKeepsFullSettingsForServersWithoutPartialUpdateSupport() async throws {
+        URLProtocolStub.reset()
+        URLProtocolStub.install { request in
+            let response = HTTPURLResponse(url: request.url!, statusCode: 200, httpVersion: nil, headerFields: ["Content-Type": "application/json"])!
+            if request.url?.path.hasSuffix("/notification-board") == true {
+                let board = #"{"data":[{"id":"notification-1","event_type":"down","severity":"critical","message":"DOWN","occurred_at":"2026-08-15T10:00:00Z","read":false,"delivery_status":"sent","monitoring":{"id":"monitor-1","name":"Example","target":"https://example.test"},"cursor":"cursor"}],"meta":{"has_more":false,"unread_count":0}}"#
+                return (response, Data(board.utf8))
+            }
+            if request.httpMethod == "GET" {
+                let current = #"{"data":{"notification_channels":{"slack":{"enabled":true,"webhook_url":"secret"}},"quiet_hours":{"enabled":false,"starts_at":"22:00","ends_at":"07:00","timezone":"UTC","channels":[]},"group_alerts":true,"monitoring_digest_enabled":true,"monitoring_digest_frequency":"daily","unread_notifications_reminder_enabled":true,"unread_notifications_reminder_frequency":"weekly","future_setting":{"count":7}}}"#
+                return (response, Data(current.utf8))
+            }
+            let patched = #"{"data":{"quiet_hours":{"enabled":true,"starts_at":"21:00","ends_at":"08:00","timezone":"UTC","channels":["email"]}}}"#
+            return (response, Data(patched.utf8))
+        }
+        defer { URLProtocolStub.reset() }
+        let configuration = URLSessionConfiguration.ephemeral
+        configuration.protocolClasses = [URLProtocolStub.self]
+        let client = WebGuardAPIClient(serverURL: URL(string: "https://example.test")!, urlSession: URLSession(configuration: configuration))
+
+        _ = try await client.updateQuietHours(QuietHours(enabled: true, startsAt: "21:00", endsAt: "08:00", timezone: "UTC", channels: ["email"]))
+
+        let requests = URLProtocolStub.recordedRequests()
+        XCTAssertEqual(requests.map(\.httpMethod), ["GET", "GET", "PATCH"])
+        let object = try XCTUnwrap(try JSONSerialization.jsonObject(with: XCTUnwrap(requests.last?.httpBody)) as? [String: Any])
+        XCTAssertEqual((object["notification_channels"] as? [String: [String: Any]])?["slack"]?["webhook_url"] as? String, "secret")
+        XCTAssertEqual(object["monitoring_digest_enabled"] as? Bool, true)
+        XCTAssertEqual(object["future_setting"] as? [String: Int], ["count": 7])
+        XCTAssertNotNil(object["quiet_hours"])
     }
 
     func testQuietHoursMissingOrNotFoundIsUnsupportedAndUpdateDoesNotPatch() async throws {
@@ -634,6 +659,20 @@ final class WebGuardTests: XCTestCase {
         XCTAssertEqual(decodedPreference.data.source, "team_member")
         XCTAssertFalse(decodedPreference.data.canUpdate)
         XCTAssertEqual(decodedPreference.data.sslExpiryWarningDays, 14)
+    }
+
+    func testNotificationBoardFlappingFieldOverridesMessageAndFallsBackWhenMissing() throws {
+        let decoder = WebGuardJSONCoding.makeDecoder()
+        let prefix = #"{"id":"notification-1","event_type":"down","severity":"critical","message":"FLAPPING","occurred_at":"2026-08-15T10:00:00Z","read":false,"delivery_status":"sent","monitoring":{"id":"monitor-1","name":"Example","target":"https://example.test"},"cursor":"cursor""#
+        let trueEntry = try decoder.decode(MobileNotificationBoardEntry.self, from: Data((prefix + #","is_flapping":true}"#).utf8))
+        let falseEntry = try decoder.decode(MobileNotificationBoardEntry.self, from: Data((prefix + #","is_flapping":false}"#).utf8))
+        let missingEntry = try decoder.decode(MobileNotificationBoardEntry.self, from: Data((prefix + "}").utf8))
+
+        XCTAssertTrue(trueEntry.isFlapping)
+        XCTAssertTrue(trueEntry.isFlappingValue != nil)
+        XCTAssertFalse(falseEntry.isFlapping)
+        XCTAssertFalse(missingEntry.isFlappingValue != nil)
+        XCTAssertTrue(missingEntry.isFlapping)
     }
 
     func testWidgetSnapshotRoundTripsStatusData() throws {
