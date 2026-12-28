@@ -135,7 +135,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$@: disponibilité %2$@"
+            "value" : "%1$@ : disponibilité %2$@"
           }
         },
         "es" : {
@@ -164,7 +164,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$@: %2$@, seuil %3$@%4$@"
+            "value" : "%1$@ : %2$@, seuil %3$@%4$@"
           }
         },
         "es" : {
@@ -193,7 +193,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$@: %2$lld millisecondes"
+            "value" : "%1$@ : %2$lld millisecondes"
           }
         },
         "es" : {
@@ -222,7 +222,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@: aucune donnée"
+            "value" : "%@ : aucune donnée"
           }
         },
         "es" : {
@@ -442,13 +442,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%lld livraison échouée"
+                  "value" : "%lld envoi en échec"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%lld livraisons échouées"
+                  "value" : "%lld envois en échec"
                 }
               }
             }
@@ -1226,7 +1226,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Vérification actuelle"
+            "value" : "Contrôle actuel"
           }
         },
         "es" : {
@@ -1371,13 +1371,13 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tout lire"
+            "value" : "Tout marquer comme lu"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Leer todo"
+            "value" : "Marcar todo como leído"
           }
         }
       }
@@ -1951,7 +1951,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Livraison des notifications"
+            "value" : "Envoi des notifications"
           }
         },
         "es" : {
@@ -1980,7 +1980,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Vérifier la livraison des notifications"
+            "value" : "Vérifier l’envoi des notifications"
           }
         },
         "es" : {
@@ -2067,7 +2067,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Confirmer"
+            "value" : "Prendre en charge"
           }
         },
         "es" : {
@@ -2096,7 +2096,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Confirmé par %@"
+            "value" : "Pris en charge par %@"
           }
         },
         "es" : {
@@ -2125,7 +2125,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Confirmé · %@"
+            "value" : "Pris en charge · %@"
           }
         },
         "es" : {
@@ -3668,7 +3668,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Escalación · paso %1$lld de %2$lld"
+            "value" : "Escalado · paso %1$lld de %2$lld"
           }
         }
       }
@@ -3958,7 +3958,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pendiente"
+            "value" : "Vencimiento"
           }
         }
       }
@@ -5344,7 +5344,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Aucun échec de livraison"
+            "value" : "Aucun échec d’envoi"
           }
         },
         "es" : {
@@ -5553,7 +5553,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Los incidentes críticos y las escalaciones llegan de inmediato. Los avisos aplazados se envían al terminar las horas de silencio."
+            "value" : "Los incidentes críticos y los escalados llegan de inmediato. Los avisos aplazados se envían al terminar las horas de silencio."
           }
         }
       }
@@ -5576,13 +5576,13 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Impact client"
+            "value" : "Impact sur les clients"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Impacto en el cliente"
+            "value" : "Impacto en los clientes"
           }
         }
       }
@@ -5634,13 +5634,13 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lire"
+            "value" : "Marquer comme lu"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Leer"
+            "value" : "Marcar como leída"
           }
         }
       }
@@ -5808,7 +5808,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Dernière vérification"
+            "value" : "Dernier contrôle"
           }
         },
         "es" : {
@@ -6017,7 +6017,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Revisar el horario de mantenimiento"
+            "value" : "Revisar la planificación del mantenimiento"
           }
         }
       }
@@ -6040,7 +6040,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mes prochains quarts"
+            "value" : "Mes prochaines astreintes"
           }
         },
         "es" : {
@@ -7032,7 +7032,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Próxima escalación %@"
+            "value" : "Próximo escalado %@"
           }
         }
       }
@@ -7548,7 +7548,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Performance"
+            "value" : "Performances"
           }
         },
         "es" : {
@@ -7577,7 +7577,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Performance dégradée"
+            "value" : "Performances dégradées"
           }
         },
         "es" : {
@@ -7606,7 +7606,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Performance normale"
+            "value" : "Performances normales"
           }
         },
         "es" : {
@@ -7925,7 +7925,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Intervalle de vérification"
+            "value" : "Intervalle de contrôle"
           }
         },
         "es" : {
@@ -7954,7 +7954,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Vérification recommandée"
+            "value" : "Contrôle recommandé"
           }
         },
         "es" : {
@@ -9056,7 +9056,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Événements synchronisés et informations de livraison"
+            "value" : "Événements synchronisés et informations d’envoi"
           }
         },
         "es" : {
@@ -9984,7 +9984,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Confirmer l’incident"
+            "value" : "Prendre en charge l’incident"
           }
         },
         "es" : {
@@ -11202,7 +11202,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Échecs de livraison"
+            "value" : "Échecs d’envoi"
           }
         },
         "es" : {
@@ -11231,7 +11231,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Qualité de livraison"
+            "value" : "Qualité des envois"
           }
         },
         "es" : {
@@ -11260,7 +11260,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Livraison"
+            "value" : "Envoi"
           }
         },
         "es" : {
@@ -11347,7 +11347,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Échec de livraison"
+            "value" : "échec d’envoi"
           }
         },
         "es" : {
@@ -11376,7 +11376,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Échecs de livraison"
+            "value" : "échecs d’envoi"
           }
         },
         "es" : {
@@ -11405,7 +11405,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "En bon état"
+            "value" : "en bon état"
           }
         },
         "es" : {
@@ -11434,7 +11434,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Aucune donnée"
+            "value" : "aucune donnée"
           }
         },
         "es" : {
@@ -11463,7 +11463,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Aucun canal"
+            "value" : "aucun canal"
           }
         },
         "es" : {
@@ -11492,7 +11492,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Indisponible"
+            "value" : "indisponible"
           }
         },
         "es" : {
