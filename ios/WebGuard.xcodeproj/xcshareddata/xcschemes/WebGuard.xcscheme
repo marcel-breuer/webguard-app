@@ -39,8 +39,8 @@
    </BuildAction>
    <TestAction
       buildConfiguration = "Debug"
-      language = "de"
-      region = "DE"
+      language = "en"
+      region = "US"
       selectedDebuggerIdentifier = "Xcode.DebuggerFoundation.Debugger.LLDB"
       selectedLauncherIdentifier = "Xcode.DebuggerFoundation.Launcher.LLDB"
       shouldUseLaunchSchemeArgsEnv = "NO">
