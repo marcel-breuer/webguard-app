@@ -27,6 +27,18 @@
             "state" : "translated",
             "value" : "%@ disponible"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ disponibile"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ disponível"
+          }
         }
       }
     },
@@ -55,6 +67,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%1$@ · %2$@ · %3$@ · aviso SSL en %4$lld días"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ · %2$@ · %3$@ · Giorni di preavviso SSL: %4$lld"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ · %2$@ · %3$@ · Dias de aviso de SSL: %4$lld"
           }
         }
       }
@@ -85,6 +109,18 @@
             "state" : "translated",
             "value" : "%1$@, %2$lld sin leer"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@, %2$lld non lette"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@, %2$lld não lidas"
+          }
         }
       }
     },
@@ -113,6 +149,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%1$@. A fecha de %2$@"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@. Aggiornato: %2$@"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@. Atualizado: %2$@"
           }
         }
       }
@@ -143,6 +191,18 @@
             "state" : "translated",
             "value" : "%1$@: disponibilidad %2$@"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@: disponibilità %2$@"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@: disponibilidade de %2$@"
+          }
         }
       }
     },
@@ -171,6 +231,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%1$@: %2$@, umbral %3$@%4$@"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@: %2$@, soglia %3$@%4$@"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@: %2$@, limite %3$@%4$@"
           }
         }
       }
@@ -201,6 +273,18 @@
             "state" : "translated",
             "value" : "%1$@: %2$lld milisegundos"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@: %2$lld millisecondi"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@: %2$lld milissegundos"
+          }
         }
       }
     },
@@ -230,6 +314,18 @@
             "state" : "translated",
             "value" : "%@: sin datos"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@: nessun dato"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@: sem dados"
+          }
         }
       }
     },
@@ -258,6 +354,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%lld caídos"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld non raggiungibili"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld fora do ar"
           }
         }
       }
@@ -336,6 +444,42 @@
               }
             }
           }
+        },
+        "it" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld minuto"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld minuti"
+                }
+              }
+            }
+          }
+        },
+        "pt-BR" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld minuto"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld minutos"
+                }
+              }
+            }
+          }
         }
       }
     },
@@ -365,6 +509,18 @@
             "state" : "translated",
             "value" : "%lld en mantenimiento"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld in manutenzione"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld em manutenção"
+          }
         }
       }
     },
@@ -393,6 +549,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%1$lld activos · %2$lld programados"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Attive: %1$lld · In programma: %2$lld"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ativas: %1$lld · Agendadas: %2$lld"
           }
         }
       }
@@ -471,6 +639,42 @@
               }
             }
           }
+        },
+        "it" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld invio non riuscito"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld invii non riusciti"
+                }
+              }
+            }
+          }
+        },
+        "pt-BR" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld falha de envio"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld falhas de envio"
+                }
+              }
+            }
+          }
         }
       }
     },
@@ -496,6 +700,18 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld ms"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld ms"
+          }
+        },
+        "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "%lld ms"
@@ -528,6 +744,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%1$lld incidentes abiertos · %2$@"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Incidenti aperti: %1$lld · %2$@"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Incidentes abertos: %1$lld · %2$@"
           }
         }
       }
@@ -606,6 +834,42 @@
               }
             }
           }
+        },
+        "it" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld monitor visibile"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld monitor visibili"
+                }
+              }
+            }
+          }
+        },
+        "pt-BR" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld monitor visível"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld monitores visíveis"
+                }
+              }
+            }
+          }
         }
       }
     },
@@ -634,6 +898,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%lld sin leer"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld non lette"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld não lidas"
           }
         }
       }
@@ -712,6 +988,42 @@
               }
             }
           }
+        },
+        "it" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld monitor assegnabile"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld monitor assegnabili"
+                }
+              }
+            }
+          }
+        },
+        "pt-BR" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld monitor atribuível"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld monitores atribuíveis"
+                }
+              }
+            }
+          }
         }
       }
     },
@@ -737,6 +1049,18 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : ", aviso"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : ", avviso"
+          }
+        },
+        "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : ", aviso"
@@ -770,6 +1094,18 @@
             "state" : "translated",
             "value" : "CONSOLA DE CUENTA"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CONSOLE DELL’ACCOUNT"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CONSOLE DA CONTA"
+          }
         }
       }
     },
@@ -798,6 +1134,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Registro de APNs"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Registrazione APNs"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Registro no APNs"
           }
         }
       }
@@ -828,6 +1176,18 @@
             "state" : "translated",
             "value" : "APNs aún no ha proporcionado un token del dispositivo."
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "APNs non ha ancora fornito un token del dispositivo."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O APNs ainda não forneceu um token do dispositivo."
+          }
         }
       }
     },
@@ -853,6 +1213,18 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A partir de %@"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Da %@"
+          }
+        },
+        "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "A partir de %@"
@@ -886,6 +1258,18 @@
             "state" : "translated",
             "value" : "Cancelar"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Annulla"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cancelar"
+          }
         }
       }
     },
@@ -914,6 +1298,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Completado"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Completato"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Concluído"
           }
         }
       }
@@ -944,6 +1340,18 @@
             "state" : "translated",
             "value" : "Crear cuenta"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Crea account"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Criar conta"
+          }
         }
       }
     },
@@ -972,6 +1380,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Desconectar cuenta"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scollega account"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Desconectar conta"
           }
         }
       }
@@ -1002,6 +1422,18 @@
             "state" : "translated",
             "value" : "Activo"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Attivo"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ativo"
+          }
         }
       }
     },
@@ -1030,6 +1462,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Activo y próximo"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In corso e in programma"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Em andamento e futuras"
           }
         }
       }
@@ -1060,6 +1504,18 @@
             "state" : "translated",
             "value" : "Ventanas de mantenimiento activas y programadas"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Finestre di manutenzione attive e in programma"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Janelas de manutenção ativas e agendadas"
+          }
         }
       }
     },
@@ -1088,6 +1544,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Incidente activo"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Incidente attivo"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Incidente ativo"
           }
         }
       }
@@ -1118,6 +1586,18 @@
             "state" : "translated",
             "value" : "Actualizar"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aggiorna"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Atualizar"
+          }
         }
       }
     },
@@ -1146,6 +1626,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Actual"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Attuale"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Atual"
           }
         }
       }
@@ -1176,6 +1668,18 @@
             "state" : "translated",
             "value" : "Ahora y después"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adesso e dopo"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Agora e depois"
+          }
         }
       }
     },
@@ -1204,6 +1708,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Incidentes y recuperaciones actuales"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Incidenti e ripristini attuali"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Incidentes e recuperações atuais"
           }
         }
       }
@@ -1234,6 +1750,18 @@
             "state" : "translated",
             "value" : "Comprobación actual"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Controllo attuale"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verificação atual"
+          }
         }
       }
     },
@@ -1262,6 +1790,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Todos los eventos"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tutti gli eventi"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Todos os eventos"
           }
         }
       }
@@ -1292,6 +1832,18 @@
             "state" : "translated",
             "value" : "Todos los monitores"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tutti i monitor"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Todos os monitores"
+          }
         }
       }
     },
@@ -1320,6 +1872,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Todos los sistemas"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tutti i sistemi"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Todos os sistemas"
           }
         }
       }
@@ -1350,6 +1914,18 @@
             "state" : "translated",
             "value" : "Todos los sistemas estables"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tutti i sistemi sono stabili"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Todos os sistemas estáveis"
+          }
         }
       }
     },
@@ -1378,6 +1954,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Marcar todo como leído"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Segna tutte come lette"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Marcar todas como lidas"
           }
         }
       }
@@ -1408,6 +1996,18 @@
             "state" : "translated",
             "value" : "Todos los servicios importantes están bajo control."
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tutti i servizi importanti sono sotto controllo."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Todos os serviços importantes estão sob controle."
+          }
         }
       }
     },
@@ -1436,6 +2036,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Todo está bien"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tutto a posto"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tudo certo"
           }
         }
       }
@@ -1466,6 +2078,18 @@
             "state" : "translated",
             "value" : "Tiempo de respuesta"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tempo di risposta"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tempo de resposta"
+          }
         }
       }
     },
@@ -1494,6 +2118,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tiempos de respuesta"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tempi di risposta"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tempos de resposta"
           }
         }
       }
@@ -1524,6 +2160,18 @@
             "state" : "translated",
             "value" : "Push de la aplicación"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Push dell’app"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Push do app"
+          }
         }
       }
     },
@@ -1549,6 +2197,18 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tipo"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tipo"
+          }
+        },
+        "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tipo"
@@ -1582,6 +2242,18 @@
             "state" : "translated",
             "value" : "Incumplimientos consecutivos"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Superamenti consecutivi"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Violações consecutivas"
+          }
         }
       }
     },
@@ -1610,6 +2282,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Atención"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Attenzione"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Atenção"
           }
         }
       }
@@ -1640,6 +2324,18 @@
             "state" : "translated",
             "value" : "Se requiere atención"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Richiede attenzione"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Requer atenção"
+          }
         }
       }
     },
@@ -1668,6 +2364,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tiempo de inactividad"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inattività"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inatividade"
           }
         }
       }
@@ -1698,6 +2406,18 @@
             "state" : "translated",
             "value" : "En riesgo"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A rischio"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Em risco"
+          }
         }
       }
     },
@@ -1727,6 +2447,18 @@
             "state" : "translated",
             "value" : "ACTIVAR NOTIFICACIONES"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ATTIVA LE NOTIFICHE"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ATIVAR NOTIFICAÇÕES"
+          }
         }
       }
     },
@@ -1752,6 +2484,18 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Editar"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modifica"
+          }
+        },
+        "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Editar"
@@ -1785,6 +2529,18 @@
             "state" : "translated",
             "value" : "Inicio"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inizio"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Início"
+          }
         }
       }
     },
@@ -1813,6 +2569,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Iniciado %@"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inizio: %@"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Início: %@"
           }
         }
       }
@@ -1843,6 +2611,18 @@
             "state" : "translated",
             "value" : "Si la hora de inicio y la de fin coinciden, las horas de silencio se aplican todo el día."
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se inizio e fine coincidono, le ore di silenzio valgono per tutto il giorno."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se o início e o fim forem iguais, o horário silencioso vale o dia inteiro."
+          }
         }
       }
     },
@@ -1871,6 +2651,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Categoría implicada"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Categoria coinvolta"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Categoria envolvida"
           }
         }
       }
@@ -1901,6 +2693,18 @@
             "state" : "translated",
             "value" : "Notificaciones"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notifiche"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notificações"
+          }
         }
       }
     },
@@ -1929,6 +2733,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Filtrar notificaciones"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Filtra notifiche"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Filtrar notificações"
           }
         }
       }
@@ -1959,6 +2775,18 @@
             "state" : "translated",
             "value" : "Entrega de notificaciones"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Invio delle notifiche"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Envio de notificações"
+          }
         }
       }
     },
@@ -1987,6 +2815,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Revisar la entrega de notificaciones"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verifica l’invio delle notifiche"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verificar o envio de notificações"
           }
         }
       }
@@ -2017,6 +2857,18 @@
             "state" : "translated",
             "value" : "Guardia"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reperibilità"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sobreaviso"
+          }
         }
       }
     },
@@ -2046,6 +2898,18 @@
             "state" : "translated",
             "value" : "Descripción"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Descrizione"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Descrição"
+          }
         }
       }
     },
@@ -2071,6 +2935,18 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Confirmar"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conferma"
+          }
+        },
+        "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Confirmar"
@@ -2104,6 +2980,18 @@
             "state" : "translated",
             "value" : "Confirmado por %@"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Confermato da %@"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Confirmado por %@"
+          }
         }
       }
     },
@@ -2129,6 +3017,18 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Confirmado · %@"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Confermato · %@"
+          }
+        },
+        "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Confirmado · %@"
@@ -2162,6 +3062,18 @@
             "state" : "translated",
             "value" : "Servicio afectado"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Servizio interessato"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Serviço afetado"
+          }
         }
       }
     },
@@ -2191,6 +3103,18 @@
             "state" : "translated",
             "value" : "Próximo"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In programma"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Futuras"
+          }
         }
       }
     },
@@ -2216,6 +3140,18 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CPU"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CPU"
+          }
+        },
+        "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "CPU"
@@ -2249,6 +3185,18 @@
             "state" : "translated",
             "value" : "El monitor de la notificación ya no está disponible."
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il monitor della notifica non è più disponibile."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O monitor da notificação não está mais disponível."
+          }
         }
       }
     },
@@ -2277,6 +3225,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "El monitor se eliminará del servidor. Esta acción no se puede deshacer."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il monitor verrà eliminato dal server. Questa azione non può essere annullata."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O monitor será excluído do servidor. Esta ação não pode ser desfeita."
           }
         }
       }
@@ -2307,6 +3267,18 @@
             "state" : "translated",
             "value" : "Datos actualizados"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dati aggiornati"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dados atualizados"
+          }
         }
       }
     },
@@ -2335,6 +3307,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Los datos pueden estar desactualizados"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "I dati potrebbero non essere aggiornati"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Os dados podem estar desatualizados"
           }
         }
       }
@@ -2365,6 +3349,18 @@
             "state" : "translated",
             "value" : "Estado de los datos: %@"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stato dei dati: %@"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Status dos dados: %@"
+          }
         }
       }
     },
@@ -2390,6 +3386,18 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Degradado"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rallentato"
+          }
+        },
+        "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Degradado"
@@ -2423,6 +3431,18 @@
             "state" : "translated",
             "value" : "Degradado desde"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rallentato da"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Degradado desde"
+          }
         }
       }
     },
@@ -2451,6 +3471,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "El servidor no ha proporcionado un estado válido."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il server non ha restituito uno stato utilizzabile."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O servidor não retornou um status utilizável."
           }
         }
       }
@@ -2481,6 +3513,18 @@
             "state" : "translated",
             "value" : "Durante la ventana de mantenimiento, el estado se muestra como mantenimiento."
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Durante la finestra di manutenzione lo stato indicato è manutenzione."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Durante a janela de manutenção, o status exibido é manutenção."
+          }
         }
       }
     },
@@ -2509,6 +3553,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "El servicio WebGuard no está disponible en este momento. Inténtalo de nuevo más tarde."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il servizio WebGuard al momento non è disponibile. Riprova più tardi."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O serviço WebGuard está indisponível no momento. Tente novamente mais tarde."
           }
         }
       }
@@ -2539,6 +3595,18 @@
             "state" : "translated",
             "value" : "ID del dispositivo"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ID del dispositivo"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ID do dispositivo"
+          }
         }
       }
     },
@@ -2567,6 +3635,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Actualizar diagnósticos"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aggiorna diagnostica"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Atualizar diagnóstico"
           }
         }
       }
@@ -2597,6 +3677,18 @@
             "state" : "translated",
             "value" : "Diagnósticos actualizados"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La diagnostica è aggiornata"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O diagnóstico está atualizado"
+          }
         }
       }
     },
@@ -2625,6 +3717,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "No se ha podido procesar la solicitud. Comprueba los datos e inténtalo de nuevo."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impossibile elaborare la richiesta. Controlla i dati inseriti e riprova."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não foi possível processar a solicitação. Verifique os dados informados e tente novamente."
           }
         }
       }
@@ -2655,6 +3759,18 @@
             "state" : "translated",
             "value" : "Tu sesión ha caducado. Inicia sesión de nuevo."
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La sessione è scaduta. Accedi di nuovo."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sua sessão expirou. Entre novamente."
+          }
         }
       }
     },
@@ -2683,6 +3799,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "La aplicación guarda tus credenciales de forma segura en el llavero de iOS."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L’app salva i dati di accesso in modo sicuro nel portachiavi di iOS."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O app guarda seus dados de acesso com segurança nas Chaves do iOS."
           }
         }
       }
@@ -2713,6 +3841,18 @@
             "state" : "translated",
             "value" : "La API de WebGuard no ha proporcionado una respuesta válida."
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L’API di WebGuard non ha restituito una risposta valida."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A API do WebGuard não retornou uma resposta válida."
+          }
         }
       }
     },
@@ -2741,6 +3881,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Falta la dirección del servidor WebGuard en la configuración de la aplicación."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nella configurazione dell’app manca l’indirizzo del server WebGuard."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O endereço do servidor WebGuard não consta na configuração do app."
           }
         }
       }
@@ -2771,6 +3923,18 @@
             "state" : "translated",
             "value" : "La dirección del servidor WebGuard debe ser una URL HTTPS válida."
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L’indirizzo del server WebGuard deve essere un URL HTTPS valido."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O endereço do servidor WebGuard deve ser uma URL HTTPS válida."
+          }
         }
       }
     },
@@ -2799,6 +3963,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Es posible que las notificaciones mostradas no estén actualizadas."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le notifiche mostrate potrebbero non essere aggiornate."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "As notificações exibidas podem estar desatualizadas."
           }
         }
       }
@@ -2829,6 +4005,18 @@
             "state" : "translated",
             "value" : "Tras guardar, el servidor calcula la próxima ejecución teniendo en cuenta la zona horaria y el horario de verano."
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dopo il salvataggio, il server calcola la prossima esecuzione in base al fuso orario e all’ora legale."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Depois de salvar, o servidor calcula a próxima execução com base no fuso horário e no horário de verão."
+          }
         }
       }
     },
@@ -2858,6 +4046,18 @@
             "state" : "translated",
             "value" : "Esta acción no está permitida para tu cuenta."
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Questa azione non è consentita per il tuo account."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Esta ação não é permitida para a sua conta."
+          }
         }
       }
     },
@@ -2883,6 +4083,18 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Este dispositivo está conectado"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Questo dispositivo è collegato"
+          }
+        },
+        "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Este dispositivo está conectado"
@@ -2916,6 +4128,18 @@
             "state" : "translated",
             "value" : "Este monitor está en una ventana de mantenimiento activa."
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Questo monitor è in una finestra di manutenzione attiva."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Este monitor está em uma janela de manutenção ativa."
+          }
         }
       }
     },
@@ -2944,6 +4168,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dominio"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dominio"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Domínio"
           }
         }
       }
@@ -2974,6 +4210,18 @@
             "state" : "translated",
             "value" : "El dominio vence"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scadenza del dominio"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Expiração do domínio"
+          }
         }
       }
     },
@@ -3002,6 +4250,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Datos del dominio no disponibles."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dati del dominio non disponibili."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dados do domínio não disponíveis."
           }
         }
       }
@@ -3032,6 +4292,18 @@
             "state" : "translated",
             "value" : "Caído"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Non raggiungibile"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fora do ar"
+          }
         }
       }
     },
@@ -3060,6 +4332,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Media"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Media"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Média"
           }
         }
       }
@@ -3090,6 +4374,18 @@
             "state" : "translated",
             "value" : "Correo electrónico"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Email"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "E-mail"
+          }
         }
       }
     },
@@ -3118,6 +4414,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "El correo electrónico y la contraseña son obligatorios."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Email e password sono obbligatorie."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "E-mail e senha são obrigatórios."
           }
         }
       }
@@ -3148,6 +4456,18 @@
             "state" : "translated",
             "value" : "Ajuste propio"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impostazione personale"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Configuração própria"
+          }
         }
       }
     },
@@ -3176,6 +4496,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Si se desconoce el resultado de una creación, no se repite automáticamente. Los cambios y eliminaciones usan los métodos idempotentes definidos por el servidor."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se l’esito di una richiesta di creazione è sconosciuto, la richiesta non viene ripetuta automaticamente. Modifiche ed eliminazioni usano i metodi idempotenti definiti dal server."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se o resultado de uma solicitação de criação for desconhecido, ela não será repetida automaticamente. Alterações e exclusões usam os métodos idempotentes definidos pelo servidor."
           }
         }
       }
@@ -3206,6 +4538,18 @@
             "state" : "translated",
             "value" : "Se ha configurado una ventana de mantenimiento recurrente."
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "È configurata una finestra di manutenzione ricorrente."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Há uma janela de manutenção recorrente configurada."
+          }
         }
       }
     },
@@ -3231,6 +4575,18 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Degradado"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rallentato"
+          }
+        },
+        "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Degradado"
@@ -3264,6 +4620,18 @@
             "state" : "translated",
             "value" : "Algunos servicios requieren tu atención."
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alcuni servizi richiedono la tua attenzione."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alguns serviços precisam da sua atenção."
+          }
         }
       }
     },
@@ -3292,6 +4660,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Único"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Una tantum"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Única"
           }
         }
       }
@@ -3322,6 +4702,18 @@
             "state" : "translated",
             "value" : "Mantenimiento puntual"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Manutenzione una tantum"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Manutenção única"
+          }
         }
       }
     },
@@ -3347,6 +4739,18 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ajustes"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impostazioni"
+          }
+        },
+        "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ajustes"
@@ -3380,6 +4784,18 @@
             "state" : "translated",
             "value" : "Fin"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fine"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fim"
+          }
         }
       }
     },
@@ -3408,6 +4824,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Finalizado %@"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fine: %@"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fim: %@"
           }
         }
       }
@@ -3438,6 +4866,18 @@
             "state" : "translated",
             "value" : "Eliminar definitivamente"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elimina definitivamente"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Excluir permanentemente"
+          }
         }
       }
     },
@@ -3467,6 +4907,18 @@
             "state" : "translated",
             "value" : "Borrador"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bozza"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rascunho"
+          }
         }
       }
     },
@@ -3492,6 +4944,18 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Evento"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Evento"
+          }
+        },
+        "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Evento"
@@ -3525,6 +4989,18 @@
             "state" : "translated",
             "value" : "Crear evento"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Crea evento"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Criar evento"
+          }
         }
       }
     },
@@ -3550,6 +5026,18 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Editar evento"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modifica evento"
+          }
+        },
+        "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Editar evento"
@@ -3583,6 +5071,18 @@
             "state" : "translated",
             "value" : "Palabra clave obligatoria"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Parola chiave obbligatoria"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Palavra-chave obrigatória"
+          }
         }
       }
     },
@@ -3611,6 +5111,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Volver a intentarlo"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Riprova"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tentar novamente"
           }
         }
       }
@@ -3641,6 +5153,18 @@
             "state" : "translated",
             "value" : "Crea tu primer monitor"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Crea il tuo primo monitor"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Crie seu primeiro monitor"
+          }
         }
       }
     },
@@ -3670,6 +5194,18 @@
             "state" : "translated",
             "value" : "Escalado · paso %1$lld de %2$lld"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Escalation · passaggio %1$lld di %2$lld"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Escalonamento · etapa %1$lld de %2$lld"
+          }
         }
       }
     },
@@ -3695,6 +5231,18 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "URL externa"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "URL esterno"
+          }
+        },
+        "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "URL externa"
@@ -3728,6 +5276,18 @@
             "state" : "translated",
             "value" : "Listo"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fine"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Concluído"
+          }
         }
       }
     },
@@ -3753,6 +5313,18 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Filtro"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Filtro"
+          }
+        },
+        "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Filtro"
@@ -3786,6 +5358,18 @@
             "state" : "translated",
             "value" : "Restablecer filtros"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reimposta filtri"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Redefinir filtros"
+          }
         }
       }
     },
@@ -3814,6 +5398,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Seguimiento"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Azione successiva"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ação de acompanhamento"
           }
         }
       }
@@ -3844,6 +5440,18 @@
             "state" : "translated",
             "value" : "Crear seguimiento"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Crea azione successiva"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Criar ação de acompanhamento"
+          }
         }
       }
     },
@@ -3872,6 +5480,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Editar seguimiento"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modifica azione successiva"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Editar ação de acompanhamento"
           }
         }
       }
@@ -3902,6 +5522,18 @@
             "state" : "translated",
             "value" : "¿Eliminar el seguimiento?"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eliminare l’azione successiva?"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Excluir a ação de acompanhamento?"
+          }
         }
       }
     },
@@ -3930,6 +5562,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Seguimientos"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Azioni successive"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ações de acompanhamento"
           }
         }
       }
@@ -3960,6 +5604,18 @@
             "state" : "translated",
             "value" : "Vencimiento"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scadenza"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vencimento"
+          }
         }
       }
     },
@@ -3988,6 +5644,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Fecha límite (AAAA-MM-DD)"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scadenza (AAAA-MM-GG)"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Data de vencimento (AAAA-MM-DD)"
           }
         }
       }
@@ -4018,6 +5686,18 @@
             "state" : "translated",
             "value" : "No hay mediciones del tiempo de respuesta para el periodo seleccionado."
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Non ci sono misurazioni del tempo di risposta per il periodo selezionato."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não há medições de tempo de resposta para o período selecionado."
+          }
         }
       }
     },
@@ -4046,6 +5726,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "No hay incidentes en el periodo seleccionado."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Non ci sono incidenti nel periodo selezionato."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não há incidentes no período selecionado."
           }
         }
       }
@@ -4076,6 +5768,18 @@
             "state" : "translated",
             "value" : "Aún no hay datos de disponibilidad para el periodo seleccionado."
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Non ci sono ancora dati di disponibilità per il periodo selezionato."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ainda não há dados de disponibilidade para o período selecionado."
+          }
         }
       }
     },
@@ -4104,6 +5808,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Aún no hay datos de tendencias para este periodo."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Non ci sono ancora dati di andamento per questo periodo."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ainda não há dados de tendência para este período."
           }
         }
       }
@@ -4134,6 +5850,18 @@
             "state" : "translated",
             "value" : "Activado en este dispositivo"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Attivate per questo dispositivo"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ativadas para este dispositivo"
+          }
         }
       }
     },
@@ -4162,6 +5890,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Desactivado en este dispositivo"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Disattivate per questo dispositivo"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Desativadas para este dispositivo"
           }
         }
       }
@@ -4192,6 +5932,18 @@
             "state" : "translated",
             "value" : "Aún no hay eventos push para este monitor."
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Non ci sono ancora eventi push per questo monitor."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ainda não há eventos push para este monitor."
+          }
         }
       }
     },
@@ -4220,6 +5972,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "No hay datos de certificados o dominios para este monitor."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Non sono disponibili dati su certificato o dominio per questo monitor."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não há dados de certificado ou domínio disponíveis para este monitor."
           }
         }
       }
@@ -4250,6 +6014,18 @@
             "state" : "translated",
             "value" : "No hay mediciones de salud para este monitor de servidor."
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Non ci sono misurazioni dello stato di salute per questo monitor del server."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não há medições de integridade para este monitor de servidor."
+          }
         }
       }
     },
@@ -4275,6 +6051,18 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "TOTAL · %lld"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "TOTALE · %lld"
+          }
+        },
+        "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "TOTAL · %lld"
@@ -4308,6 +6096,18 @@
             "state" : "translated",
             "value" : "Leído"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Letta"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lida"
+          }
         }
       }
     },
@@ -4336,6 +6136,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Notificación leída"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notifica letta"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notificação lida"
           }
         }
       }
@@ -4366,6 +6178,18 @@
             "state" : "translated",
             "value" : "Programado"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In programma"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Agendada"
+          }
         }
       }
     },
@@ -4394,6 +6218,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Registro del dispositivo"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Registrazione del dispositivo"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Registro do dispositivo"
           }
         }
       }
@@ -4424,6 +6260,18 @@
             "state" : "translated",
             "value" : "Estado del dispositivo"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stato del dispositivo"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Status do dispositivo"
+          }
         }
       }
     },
@@ -4449,6 +6297,18 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Total"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Totale"
+          }
+        },
+        "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Total"
@@ -4482,6 +6342,18 @@
             "state" : "translated",
             "value" : "Estado general o monitor seleccionado en la pantalla de inicio."
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stato generale o un monitor selezionato nella schermata Home."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Status geral ou um monitor selecionado na Tela de Início."
+          }
         }
       }
     },
@@ -4510,6 +6382,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Se están superando los umbrales."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alcune soglie sono attualmente superate."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Há limites ultrapassados no momento."
           }
         }
       }
@@ -4540,6 +6424,18 @@
             "state" : "translated",
             "value" : "Datos básicos"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dati di base"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dados básicos"
+          }
         }
       }
     },
@@ -4565,6 +6461,18 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Grupo"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gruppo"
+          }
+        },
+        "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Grupo"
@@ -4598,6 +6506,18 @@
             "state" : "translated",
             "value" : "Editar grupo"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modifica gruppo"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Editar grupo"
+          }
         }
       }
     },
@@ -4627,6 +6547,18 @@
             "state" : "translated",
             "value" : "Crear grupo"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Crea gruppo"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Criar grupo"
+          }
         }
       }
     },
@@ -4652,6 +6584,18 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Válido"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Valido"
+          }
+        },
+        "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Válido"
@@ -4685,6 +6629,18 @@
             "state" : "translated",
             "value" : "HTTP"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "HTTP"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "HTTP"
+          }
         }
       }
     },
@@ -4714,6 +6670,18 @@
             "state" : "translated",
             "value" : "En curso"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In corso"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Em andamento"
+          }
         }
       }
     },
@@ -4739,6 +6707,18 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Editar incidente"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modifica incidente"
+          }
+        },
+        "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Editar incidente"
@@ -4772,6 +6752,18 @@
             "state" : "translated",
             "value" : "Inestable"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Instabile"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Instável"
+          }
         }
       }
     },
@@ -4801,6 +6793,18 @@
             "state" : "translated",
             "value" : "Revisión interna"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Revisione interna"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Revisão interna"
+          }
         }
       }
     },
@@ -4826,6 +6830,18 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Intervalo"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Intervallo"
+          }
+        },
+        "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Intervalo"
@@ -4859,6 +6875,18 @@
             "state" : "translated",
             "value" : "Ahora"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adesso"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Agora"
+          }
         }
       }
     },
@@ -4887,6 +6915,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Calendario"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Calendario"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Calendário"
           }
         }
       }
@@ -4917,6 +6957,18 @@
             "state" : "translated",
             "value" : "Canales (todos si no se selecciona ninguno)"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Canali (senza selezione valgono tutti)"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Canais (sem seleção, valem todos)"
+          }
         }
       }
     },
@@ -4945,6 +6997,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "No se ha seleccionado ninguna etiqueta"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nessun tag selezionato"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nenhuma tag selecionada"
           }
         }
       }
@@ -4975,6 +7039,18 @@
             "state" : "translated",
             "value" : "No hay ninguna ventana de mantenimiento activa."
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nessuna finestra di manutenzione attiva."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nenhuma janela de manutenção ativa."
+          }
         }
       }
     },
@@ -5003,6 +7079,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sin datos"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nessun dato"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sem dados"
           }
         }
       }
@@ -5033,6 +7121,18 @@
             "state" : "translated",
             "value" : "No hay datos para este día"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nessun dato per questo giorno"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sem dados para este dia"
+          }
         }
       }
     },
@@ -5061,6 +7161,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "No se ha creado ningún seguimiento."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nessuna azione successiva creata."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nenhuma ação de acompanhamento criada."
           }
         }
       }
@@ -5091,6 +7203,18 @@
             "state" : "translated",
             "value" : "No se han encontrado monitores."
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nessun monitor trovato."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nenhum monitor encontrado."
+          }
         }
       }
     },
@@ -5119,6 +7243,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "No se han cargado monitores."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nessun monitor caricato."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nenhum monitor carregado."
           }
         }
       }
@@ -5149,6 +7285,18 @@
             "state" : "translated",
             "value" : "No hay páginas de estado"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nessuna pagina di stato"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nenhuma página de status"
+          }
         }
       }
     },
@@ -5177,6 +7325,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "No hay equipos visibles."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nessun team visibile."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nenhuma equipe visível."
           }
         }
       }
@@ -5207,6 +7367,18 @@
             "state" : "translated",
             "value" : "No hay conexión ni datos de diagnóstico en caché para este monitor."
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nessuna connessione e nessuna diagnostica salvata per questo monitor."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sem conexão e sem diagnóstico salvo para este monitor."
+          }
         }
       }
     },
@@ -5235,6 +7407,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sin conexión. Aún no hay monitores en caché disponibles."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nessuna connessione. Non ci sono ancora monitor salvati."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sem conexão. Ainda não há monitores salvos."
           }
         }
       }
@@ -5265,6 +7449,18 @@
             "state" : "translated",
             "value" : "No se ha detectado ninguna degradación actual."
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nessun rallentamento rilevato al momento."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nenhuma degradação detectada no momento."
+          }
         }
       }
     },
@@ -5293,6 +7489,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "No hay ningún panel actualizado disponible"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nessuna panoramica aggiornata disponibile"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nenhuma visão geral atual disponível"
           }
         }
       }
@@ -5323,6 +7531,18 @@
             "state" : "translated",
             "value" : "No hay páginas de estado autorizadas disponibles."
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nessuna pagina di stato autorizzata disponibile."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nenhuma página de status autorizada disponível."
+          }
         }
       }
     },
@@ -5351,6 +7571,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "No hay errores de entrega"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nessun invio non riuscito"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nenhuma falha de envio"
           }
         }
       }
@@ -5381,6 +7613,18 @@
             "state" : "translated",
             "value" : "No se han detectado problemas de estado abiertos."
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nessun problema di stato aperto rilevato."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nenhum problema de status aberto detectado."
+          }
         }
       }
     },
@@ -5409,6 +7653,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "No hay incidentes abiertos."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nessun incidente aperto."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nenhum incidente aberto."
           }
         }
       }
@@ -5439,6 +7695,18 @@
             "state" : "translated",
             "value" : "No hay notificaciones coincidentes"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nessuna notifica corrispondente"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nenhuma notificação correspondente"
+          }
         }
       }
     },
@@ -5467,6 +7735,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Palabra clave"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Parola chiave"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Palavra-chave"
           }
         }
       }
@@ -5497,6 +7777,18 @@
             "state" : "translated",
             "value" : "Configuración de palabras clave"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Configurazione della parola chiave"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Configuração da palavra-chave"
+          }
         }
       }
     },
@@ -5525,6 +7817,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Clasificación"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Classificazione"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Classificação"
           }
         }
       }
@@ -5555,6 +7859,18 @@
             "state" : "translated",
             "value" : "Los incidentes críticos y los escalados llegan de inmediato. Los avisos aplazados se envían al terminar las horas de silencio."
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gli incidenti critici e le escalation arrivano comunque subito. Le notifiche trattenute arrivano al termine delle ore di silenzio."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Incidentes críticos e escalonamentos continuam chegando na hora. As notificações retidas chegam quando o horário silencioso termina."
+          }
         }
       }
     },
@@ -5583,6 +7899,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Impacto en los clientes"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impatto sui clienti"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impacto nos clientes"
           }
         }
       }
@@ -5613,6 +7941,18 @@
             "state" : "translated",
             "value" : "Crea un monitor para ver el estado del sistema."
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Crea un monitor per vedere lo stato del sistema."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Crie um monitor para ver o status do sistema."
+          }
         }
       }
     },
@@ -5641,6 +7981,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Marcar como leída"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Segna come letta"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Marcar como lida"
           }
         }
       }
@@ -5671,6 +8023,18 @@
             "state" : "translated",
             "value" : "Últimos %lld puntos de medición"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ultime %lld misurazioni"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Últimas %lld medições"
+          }
         }
       }
     },
@@ -5699,6 +8063,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Últimos 7 días"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ultimi 7 giorni"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Últimos 7 dias"
           }
         }
       }
@@ -5729,6 +8105,18 @@
             "state" : "translated",
             "value" : "Eventos recientes"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eventi recenti"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eventos recentes"
+          }
         }
       }
     },
@@ -5757,6 +8145,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Incidentes recientes"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Incidenti recenti"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Incidentes recentes"
           }
         }
       }
@@ -5787,6 +8187,18 @@
             "state" : "translated",
             "value" : "Última medición"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ultima misurazione"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Última medição"
+          }
         }
       }
     },
@@ -5815,6 +8227,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Última comprobación"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ultimo controllo"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Última verificação"
           }
         }
       }
@@ -5845,6 +8269,18 @@
             "state" : "translated",
             "value" : "Tendencia de disponibilidad en directo"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Andamento della disponibilità in tempo reale"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tendência de disponibilidade ao vivo"
+          }
         }
       }
     },
@@ -5870,6 +8306,18 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Carga / CPU"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Carico / CPU"
+          }
+        },
+        "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Carga / CPU"
@@ -5903,6 +8351,18 @@
             "state" : "translated",
             "value" : "Eliminar"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elimina"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Excluir"
+          }
         }
       }
     },
@@ -5931,6 +8391,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Resolución"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Risoluzione"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Resolução"
           }
         }
       }
@@ -5961,6 +8433,18 @@
             "state" : "translated",
             "value" : "Descripción de la resolución"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Descrizione della risoluzione"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Descrição da resolução"
+          }
         }
       }
     },
@@ -5989,6 +8473,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Mantenimiento"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Manutenzione"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Manutenção"
           }
         }
       }
@@ -6019,6 +8515,18 @@
             "state" : "translated",
             "value" : "Revisar la planificación del mantenimiento"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verifica il piano di manutenzione"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verificar a programação de manutenção"
+          }
         }
       }
     },
@@ -6047,6 +8555,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Mis próximos turnos"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "I miei prossimi turni"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Meus próximos plantões"
           }
         }
       }
@@ -6077,6 +8597,18 @@
             "state" : "translated",
             "value" : "Inicia sesión en tu cuenta de WebGuard para recibir alertas de monitorización en este dispositivo."
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Accedi con il tuo account WebGuard per ricevere gli avvisi dei monitor su questo dispositivo."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Entre com sua conta WebGuard para receber os alertas dos monitores neste dispositivo."
+          }
         }
       }
     },
@@ -6105,6 +8637,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Metadatos y revisión"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Metadati e revisione"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Metadados e revisão"
           }
         }
       }
@@ -6135,6 +8679,18 @@
             "state" : "translated",
             "value" : "Al menos un monitor está caído."
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Almeno un monitor al momento non è raggiungibile."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pelo menos um monitor está fora do ar no momento."
+          }
         }
       }
     },
@@ -6163,6 +8719,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Al menos un monitor no envía una señal actualizada."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Almeno un monitor non invia un segnale aggiornato."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pelo menos um monitor não está enviando um sinal atual."
           }
         }
       }
@@ -6193,6 +8761,18 @@
             "state" : "translated",
             "value" : "Mensual"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mensile"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mensal"
+          }
         }
       }
     },
@@ -6218,6 +8798,18 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Monitor"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Monitor"
+          }
+        },
+        "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Monitor"
@@ -6251,6 +8843,18 @@
             "state" : "translated",
             "value" : "Mostrar monitor"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mostra monitor"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mostrar monitor"
+          }
         }
       }
     },
@@ -6276,6 +8880,18 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Editar monitor"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modifica monitor"
+          }
+        },
+        "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Editar monitor"
@@ -6309,6 +8925,18 @@
             "state" : "translated",
             "value" : "Crear monitor"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Crea monitor"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Criar monitor"
+          }
         }
       }
     },
@@ -6337,6 +8965,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Eliminar monitor"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elimina monitor"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Excluir monitor"
           }
         }
       }
@@ -6367,6 +9007,18 @@
             "state" : "translated",
             "value" : "¿Eliminar el monitor?"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eliminare il monitor?"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Excluir o monitor?"
+          }
         }
       }
     },
@@ -6395,6 +9047,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Notificaciones del monitor"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notifiche del monitor"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notificações do monitor"
           }
         }
       }
@@ -6425,6 +9089,18 @@
             "state" : "translated",
             "value" : "Datos del monitor actualizados"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "I dati dei monitor sono aggiornati"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Os dados dos monitores estão atualizados"
+          }
         }
       }
     },
@@ -6450,6 +9126,18 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Monitores"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Monitor"
+          }
+        },
+        "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Monitores"
@@ -6483,6 +9171,18 @@
             "state" : "translated",
             "value" : "Supervisar monitores"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tieni d’occhio i monitor"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Acompanhar monitores"
+          }
         }
       }
     },
@@ -6511,6 +9211,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "CENTRO DE NOTIFICACIONES"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CENTRO NOTIFICHE"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CENTRAL DE NOTIFICAÇÕES"
           }
         }
       }
@@ -6541,6 +9253,18 @@
             "state" : "translated",
             "value" : "Historial por meses. Selecciona un día para ver sus detalles."
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Storico per mese. Seleziona un giorno per vedere i dettagli."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Histórico por mês. Selecione um dia para ver os detalhes."
+          }
         }
       }
     },
@@ -6569,6 +9293,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Filtrar por etiquetas"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Filtra per tag"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Filtrar por tags"
           }
         }
       }
@@ -6599,6 +9335,18 @@
             "state" : "translated",
             "value" : "Nombre"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nome"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nome"
+          }
         }
       }
     },
@@ -6627,6 +9375,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Los eventos nuevos se sincronizan automáticamente con el servidor WebGuard."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "I nuovi eventi si sincronizzano automaticamente con il server WebGuard."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Novos eventos são sincronizados automaticamente com o servidor WebGuard."
           }
         }
       }
@@ -6657,6 +9417,18 @@
             "state" : "translated",
             "value" : "Sin configurar"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Non impostato"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não definido"
+          }
         }
       }
     },
@@ -6685,6 +9457,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "No registrado"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Non registrato"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não registrado"
           }
         }
       }
@@ -6715,6 +9499,18 @@
             "state" : "translated",
             "value" : "Sin conexión"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Non connesso"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não conectado"
+          }
         }
       }
     },
@@ -6743,6 +9539,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "No disponible"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Non disponibile"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não disponível"
           }
         }
       }
@@ -6773,6 +9581,18 @@
             "state" : "translated",
             "value" : "Aún no hay datos"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ancora nessun dato"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ainda não há dados"
+          }
         }
       }
     },
@@ -6801,6 +9621,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Aún no hay meses del calendario con entradas disponibles."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Non ci sono ancora mesi con dati nel calendario."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ainda não há meses com registros no calendário."
           }
         }
       }
@@ -6831,6 +9663,18 @@
             "state" : "translated",
             "value" : "Aún no hay monitores"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ancora nessun monitor"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ainda não há monitores"
+          }
         }
       }
     },
@@ -6859,6 +9703,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Aún no hay eventos en la cronología."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ancora nessun evento nella cronologia."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ainda não há eventos na linha do tempo."
           }
         }
       }
@@ -6889,6 +9745,18 @@
             "state" : "translated",
             "value" : "Aún no se ha sincronizado correctamente."
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ancora nessuna sincronizzazione riuscita."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ainda não houve sincronização bem-sucedida."
+          }
         }
       }
     },
@@ -6917,6 +9785,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "¿Aún no tienes cuenta?"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Non hai ancora un account?"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ainda não tem uma conta?"
           }
         }
       }
@@ -6947,6 +9827,18 @@
             "state" : "translated",
             "value" : "Solo los administradores de equipo autorizados por el servidor pueden cambiar la propiedad. Los monitores del equipo se quitan de los grupos privados."
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Solo gli amministratori del team autorizzati dal server possono cambiare la proprietà. I monitor del team vengono rimossi dai gruppi privati."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Somente administradores da equipe autorizados pelo servidor podem alterar a propriedade. Os monitores da equipe são removidos dos grupos privados."
+          }
         }
       }
     },
@@ -6975,6 +9867,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Usa el panel para evaluar rápidamente el estado operativo de tu cuenta."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Usa la panoramica per valutare rapidamente lo stato operativo del tuo account."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Use a visão geral para avaliar rapidamente o estado operacional da sua conta."
           }
         }
       }
@@ -7005,6 +9909,18 @@
             "state" : "translated",
             "value" : "PRÓXIMA ACCIÓN"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PROSSIMA AZIONE"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PRÓXIMA AÇÃO"
+          }
         }
       }
     },
@@ -7033,6 +9949,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Próximo escalado %@"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prossima escalation: %@"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Próximo escalonamento: %@"
           }
         }
       }
@@ -7063,6 +9991,18 @@
             "state" : "translated",
             "value" : "Siguiente acción sugerida"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prossima azione consigliata"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Próxima ação sugerida"
+          }
         }
       }
     },
@@ -7092,6 +10032,18 @@
             "state" : "translated",
             "value" : "Mes siguiente"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mese successivo"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Próximo mês"
+          }
         }
       }
     },
@@ -7117,6 +10069,18 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OK"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OK"
+          }
+        },
+        "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "OK"
@@ -7150,6 +10114,18 @@
             "state" : "translated",
             "value" : "Abierto"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aperto"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aberto"
+          }
         }
       }
     },
@@ -7178,6 +10154,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Revisar incidentes abiertos"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verifica gli incidenti aperti"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verificar incidentes abertos"
           }
         }
       }
@@ -7208,6 +10196,18 @@
             "state" : "translated",
             "value" : "Incidentes abiertos"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Incidenti aperti"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Incidentes abertos"
+          }
         }
       }
     },
@@ -7236,6 +10236,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Incidente abierto"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Incidente aperto"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Incidente aberto"
           }
         }
       }
@@ -7266,6 +10278,18 @@
             "state" : "translated",
             "value" : "Sin conexión"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Offline"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Offline"
+          }
         }
       }
     },
@@ -7294,6 +10318,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sin conexión – diagnósticos guardados"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Offline – diagnostica salvata"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Offline – diagnóstico salvo"
           }
         }
       }
@@ -7324,6 +10360,18 @@
             "state" : "translated",
             "value" : "Sin conexión – último estado conocido"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Offline – ultimo stato noto"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Offline – último status conhecido"
+          }
         }
       }
     },
@@ -7352,6 +10400,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sin conexión: los datos pueden estar desactualizados."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Offline: i dati potrebbero non essere aggiornati."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Offline: os dados podem estar desatualizados."
           }
         }
       }
@@ -7382,6 +10442,18 @@
             "state" : "translated",
             "value" : "Sin conexión: se muestran las últimas notificaciones sincronizadas."
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Offline: vengono mostrate le ultime notifiche sincronizzate."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Offline: exibindo as últimas notificações sincronizadas."
+          }
         }
       }
     },
@@ -7410,6 +10482,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sin conexión: últimos valores de tendencia sincronizados"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Offline: ultimi valori di andamento sincronizzati"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Offline: últimos valores de tendência sincronizados"
           }
         }
       }
@@ -7440,6 +10524,18 @@
             "state" : "translated",
             "value" : "Cargando el panel operativo"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Caricamento della panoramica operativa"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Carregando a visão geral das operações"
+          }
         }
       }
     },
@@ -7468,6 +10564,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Propiedad"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Proprietà"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Propriedade"
           }
         }
       }
@@ -7498,6 +10606,18 @@
             "state" : "translated",
             "value" : "Contraseña"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Password"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Senha"
+          }
         }
       }
     },
@@ -7526,6 +10646,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "En pausa"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In pausa"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pausado"
           }
         }
       }
@@ -7556,6 +10688,18 @@
             "state" : "translated",
             "value" : "Rendimiento"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prestazioni"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Desempenho"
+          }
         }
       }
     },
@@ -7584,6 +10728,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Rendimiento degradado"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prestazioni ridotte"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Desempenho degradado"
           }
         }
       }
@@ -7614,6 +10770,18 @@
             "state" : "translated",
             "value" : "Rendimiento normal"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prestazioni normali"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Desempenho normal"
+          }
         }
       }
     },
@@ -7643,6 +10811,18 @@
             "state" : "translated",
             "value" : "Estado del rendimiento desconocido"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stato delle prestazioni sconosciuto"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Status de desempenho desconhecido"
+          }
         }
       }
     },
@@ -7668,6 +10848,18 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ping"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ping"
+          }
+        },
+        "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ping"
@@ -7701,6 +10893,18 @@
             "state" : "translated",
             "value" : "Programar"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pianifica"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Agendar"
+          }
         }
       }
     },
@@ -7729,6 +10933,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Puerto"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Porta"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Porta"
           }
         }
       }
@@ -7759,6 +10975,18 @@
             "state" : "translated",
             "value" : "Configuración del puerto"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Configurazione della porta"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Configuração da porta"
+          }
         }
       }
     },
@@ -7788,6 +11016,18 @@
             "state" : "translated",
             "value" : "Gestionar en privado"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gestisci come privato"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gerenciar como privado"
+          }
         }
       }
     },
@@ -7813,6 +11053,18 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Grupos de monitores privados"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gruppi di monitor privati"
+          }
+        },
+        "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Grupos de monitores privados"
@@ -7846,6 +11098,18 @@
             "state" : "translated",
             "value" : "Monitores privados"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Monitor privati"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Monitores privados"
+          }
         }
       }
     },
@@ -7871,6 +11135,18 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Problema"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Problema"
+          }
+        },
+        "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Problema"
@@ -7904,6 +11180,18 @@
             "state" : "translated",
             "value" : "Descripción del problema"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Descrizione del problema"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Descrição do problema"
+          }
         }
       }
     },
@@ -7932,6 +11220,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Intervalo de comprobación"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Intervallo di controllo"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Intervalo de verificação"
           }
         }
       }
@@ -7962,6 +11262,18 @@
             "state" : "translated",
             "value" : "Se recomienda comprobar"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Controllo consigliato"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verificação recomendada"
+          }
         }
       }
     },
@@ -7990,6 +11302,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Configuración push"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Configurazione push"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Configuração de push"
           }
         }
       }
@@ -8020,6 +11344,18 @@
             "state" : "translated",
             "value" : "Push activado"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Push attivo"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Push ativado"
+          }
         }
       }
     },
@@ -8048,6 +11384,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Notificación push recibida"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notifica push ricevuta"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notificação push recebida"
           }
         }
       }
@@ -8078,6 +11426,18 @@
             "state" : "translated",
             "value" : "Notificaciones push"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notifiche push"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notificações push"
+          }
         }
       }
     },
@@ -8106,6 +11466,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Las notificaciones push no están disponibles para esta cuenta. Puedes usar WebGuard sin push."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le notifiche push non sono disponibili per questo account. Puoi usare WebGuard senza push."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "As notificações push não estão disponíveis para esta conta. Você pode usar o WebGuard sem push."
           }
         }
       }
@@ -8136,6 +11508,18 @@
             "state" : "translated",
             "value" : "Permiso de push no activado"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Autorizzazione push non attiva"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Permissão de push não ativada"
+          }
         }
       }
     },
@@ -8165,6 +11549,18 @@
             "state" : "translated",
             "value" : "No se ha concedido el permiso de push."
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L’autorizzazione push non è stata concessa."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A permissão de push não foi concedida."
+          }
         }
       }
     },
@@ -8190,6 +11586,18 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dispositivo push"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dispositivo push"
+          }
+        },
+        "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dispositivo push"
@@ -8223,6 +11631,18 @@
             "state" : "translated",
             "value" : "RAM"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "RAM"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "RAM"
+          }
         }
       }
     },
@@ -8248,6 +11668,18 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Registrado"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Registrato"
+          }
+        },
+        "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Registrado"
@@ -8281,6 +11713,18 @@
             "state" : "translated",
             "value" : "Horas de silencio"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ore di silenzio"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Horário silencioso"
+          }
         }
       }
     },
@@ -8309,6 +11753,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Activar las horas de silencio"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Attiva le ore di silenzio"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ativar horário silencioso"
           }
         }
       }
@@ -8339,6 +11795,18 @@
             "state" : "translated",
             "value" : "No se pudieron cargar las horas de silencio."
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impossibile caricare le ore di silenzio."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não foi possível carregar o horário silencioso."
+          }
         }
       }
     },
@@ -8367,6 +11835,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Cargando las horas de silencio"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Caricamento delle ore di silenzio"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Carregando o horário silencioso"
           }
         }
       }
@@ -8397,6 +11877,18 @@
             "state" : "translated",
             "value" : "SSL y dominios"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SSL e domini"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SSL e domínios"
+          }
         }
       }
     },
@@ -8425,6 +11917,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "SEÑAL DEL SISTEMA"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SEGNALE DEL SISTEMA"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SINAL DO SISTEMA"
           }
         }
       }
@@ -8455,6 +11959,18 @@
             "state" : "translated",
             "value" : "Umbral %@"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Soglia %@"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Limite %@"
+          }
         }
       }
     },
@@ -8483,6 +11999,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Umbral no disponible"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Soglia non disponibile"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Limite não disponível"
           }
         }
       }
@@ -8513,6 +12041,18 @@
             "state" : "translated",
             "value" : "Gravedad"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gravità"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gravidade"
+          }
         }
       }
     },
@@ -8541,6 +12081,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Estado del servidor"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stato di salute del server"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Integridade do servidor"
           }
         }
       }
@@ -8571,6 +12123,18 @@
             "state" : "translated",
             "value" : "Mapa de servicios"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mappa dei servizi"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mapa de serviços"
+          }
         }
       }
     },
@@ -8596,6 +12160,18 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Signal Room"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Signal Room"
+          }
+        },
+        "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Signal Room"
@@ -8629,6 +12205,18 @@
             "state" : "translated",
             "value" : "Cuando WebGuard proporcione datos actualizados, aquí aparecerán el estado y las próximas acciones."
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lo stato e le prossime azioni compaiono qui appena WebGuard fornisce dati aggiornati."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O status e as próximas ações aparecem aqui assim que o WebGuard fornecer dados atuais."
+          }
         }
       }
     },
@@ -8657,6 +12245,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Cuando tu cuenta tenga monitores, aquí aparecerá el panel operativo."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La panoramica operativa compare qui quando il tuo account ha dei monitor."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A visão geral das operações aparece aqui quando sua conta tiver monitores."
           }
         }
       }
@@ -8687,6 +12287,18 @@
             "state" : "translated",
             "value" : "Guardar"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Salva"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Salvar"
+          }
         }
       }
     },
@@ -8715,6 +12327,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Guardando…"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Salvataggio…"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Salvando…"
           }
         }
       }
@@ -8745,6 +12369,18 @@
             "state" : "translated",
             "value" : "Configurar más tarde"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Configura più tardi"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Configurar mais tarde"
+          }
         }
       }
     },
@@ -8773,6 +12409,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Estable"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stabile"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Estável"
           }
         }
       }
@@ -8803,6 +12451,18 @@
             "state" : "translated",
             "value" : "Estado"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stato"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Status"
+          }
         }
       }
     },
@@ -8831,6 +12491,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Actualizar el estado"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aggiorna stato"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Atualizar status"
           }
         }
       }
@@ -8861,6 +12533,18 @@
             "state" : "translated",
             "value" : "Comprobar el estado"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Controlla lo stato"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verificar status"
+          }
         }
       }
     },
@@ -8889,6 +12573,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "El estado cambia con frecuencia. Los demás avisos se agrupan hasta que se estabilice."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lo stato cambia spesso. Gli altri messaggi vengono raggruppati finché lo stato non resta stabile."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O status muda com frequência. As próximas mensagens são agrupadas até que o status fique estável."
           }
         }
       }
@@ -8919,6 +12615,18 @@
             "state" : "translated",
             "value" : "Páginas de estado"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pagine di stato"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Páginas de status"
+          }
         }
       }
     },
@@ -8947,6 +12655,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Recibir cambios de estado en este dispositivo"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ricevi i cambi di stato su questo dispositivo"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Receber mudanças de status neste dispositivo"
           }
         }
       }
@@ -8977,6 +12697,18 @@
             "state" : "translated",
             "value" : "Almacenamiento"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Spazio di archiviazione"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Armazenamento"
+          }
         }
       }
     },
@@ -9002,6 +12734,18 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Buscar"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cerca"
+          }
+        },
+        "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Buscar"
@@ -9035,6 +12779,18 @@
             "state" : "translated",
             "value" : "Sincronización %@"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sincronizzazione %@"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sincronização %@"
+          }
         }
       }
     },
@@ -9063,6 +12819,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Eventos sincronizados e información de entrega"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eventi sincronizzati e informazioni sull’invio"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eventos sincronizados e informações de envio"
           }
         }
       }
@@ -9093,6 +12861,18 @@
             "state" : "translated",
             "value" : "Señal del sistema degradada"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Segnale del sistema compromesso"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sinal do sistema degradado"
+          }
         }
       }
     },
@@ -9121,6 +12901,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Etiquetas"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tag"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tags"
           }
         }
       }
@@ -9151,6 +12943,18 @@
             "state" : "translated",
             "value" : "Etiquetas: %@"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tag: %@"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tags: %@"
+          }
         }
       }
     },
@@ -9179,6 +12983,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ajuste del equipo"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impostazione del team"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Configuração da equipe"
           }
         }
       }
@@ -9209,6 +13025,18 @@
             "state" : "translated",
             "value" : "Equipo: %@"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Team: %@"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Equipe: %@"
+          }
         }
       }
     },
@@ -9237,6 +13065,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Equipos"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Team"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Equipes"
           }
         }
       }
@@ -9267,6 +13107,18 @@
             "state" : "translated",
             "value" : "Equipos y grupos de monitores"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Team e gruppi di monitor"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Equipes e grupos de monitores"
+          }
         }
       }
     },
@@ -9295,6 +13147,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Algunos datos de diagnóstico están desactualizados"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Una parte della diagnostica non è aggiornata"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Parte do diagnóstico está desatualizada"
           }
         }
       }
@@ -9325,6 +13189,18 @@
             "state" : "translated",
             "value" : "Cronología"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cronologia"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Linha do tempo"
+          }
         }
       }
     },
@@ -9354,6 +13230,18 @@
             "state" : "translated",
             "value" : "¿Eliminar el evento de la cronología?"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eliminare l’evento della cronologia?"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Excluir o evento da linha do tempo?"
+          }
         }
       }
     },
@@ -9379,6 +13267,18 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Título"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Titolo"
+          }
+        },
+        "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Título"
@@ -9412,6 +13312,18 @@
             "state" : "translated",
             "value" : "Los valores de tendencia pueden estar desactualizados"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "I valori di andamento potrebbero non essere aggiornati"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Os valores de tendência podem estar desatualizados"
+          }
         }
       }
     },
@@ -9437,6 +13349,18 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tipo"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tipo"
+          }
+        },
+        "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tipo"
@@ -9470,6 +13394,18 @@
             "state" : "translated",
             "value" : "Desconocido"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sconosciuto"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Desconhecido"
+          }
         }
       }
     },
@@ -9498,6 +13434,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Monitor desconocido"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Monitor sconosciuto"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Monitor desconhecido"
           }
         }
       }
@@ -9528,6 +13476,18 @@
             "state" : "translated",
             "value" : "Sin leer"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Non lette"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não lidas"
+          }
         }
       }
     },
@@ -9556,6 +13516,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Notificación sin leer"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notifica non letta"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notificação não lida"
           }
         }
       }
@@ -9586,6 +13558,18 @@
             "state" : "translated",
             "value" : "No válido"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Non valido"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inválido"
+          }
         }
       }
     },
@@ -9614,6 +13598,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Revisar los monitores dudosos"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verifica i monitor con stato incerto"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verificar monitores com status incerto"
           }
         }
       }
@@ -9644,6 +13640,18 @@
             "state" : "translated",
             "value" : "Desconocido"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sconosciuto"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Desconhecido"
+          }
         }
       }
     },
@@ -9672,6 +13680,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Disponible"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Raggiungibile"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No ar"
           }
         }
       }
@@ -9702,6 +13722,18 @@
             "state" : "translated",
             "value" : "Publicar actualización"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pubblica aggiornamento"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Publicar atualização"
+          }
         }
       }
     },
@@ -9730,6 +13762,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "¿Publicar la actualización?"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pubblicare l’aggiornamento?"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Publicar a atualização?"
           }
         }
       }
@@ -9760,6 +13804,18 @@
             "state" : "translated",
             "value" : "Calendario de disponibilidad"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Calendario della disponibilità"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Calendário de disponibilidade"
+          }
         }
       }
     },
@@ -9785,6 +13841,18 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CONECTAR"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CONNETTI"
+          }
+        },
+        "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "CONECTAR"
@@ -9818,6 +13886,18 @@
             "state" : "translated",
             "value" : "Desactualizado"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Non aggiornato"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Desatualizado"
+          }
         }
       }
     },
@@ -9846,6 +13926,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Disponible"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Disponibile"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Disponível"
           }
         }
       }
@@ -9876,6 +13968,18 @@
             "state" : "translated",
             "value" : "Disponibilidad (30 días)"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Disponibilità (30 giorni)"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Disponibilidade (30 dias)"
+          }
         }
       }
     },
@@ -9901,6 +14005,18 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Publicar"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pubblica"
+          }
+        },
+        "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Publicar"
@@ -9934,6 +14050,18 @@
             "state" : "translated",
             "value" : "Publicación"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pubblicazione"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Publicação"
+          }
         }
       }
     },
@@ -9959,6 +14087,18 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Incidente"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Incidente"
+          }
+        },
+        "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Incidente"
@@ -9992,6 +14132,18 @@
             "state" : "translated",
             "value" : "Confirmar el incidente"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conferma incidente"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Confirmar incidente"
+          }
         }
       }
     },
@@ -10017,6 +14169,18 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Incidentes"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Incidenti"
+          }
+        },
+        "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Incidentes"
@@ -10050,6 +14214,18 @@
             "state" : "translated",
             "value" : "Incidentes activados"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Incidenti attivati"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Incidentes ativados"
+          }
         }
       }
     },
@@ -10075,6 +14251,18 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Incidentes silenciados"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Incidenti silenziati"
+          }
+        },
+        "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Incidentes silenciados"
@@ -10108,6 +14296,18 @@
             "state" : "translated",
             "value" : "Mes anterior"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mese precedente"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mês anterior"
+          }
         }
       }
     },
@@ -10133,6 +14333,18 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "REGISTRANDO"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "REGISTRAZIONE IN CORSO"
+          }
+        },
+        "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "REGISTRANDO"
@@ -10166,6 +14378,18 @@
             "state" : "translated",
             "value" : "Mantenimiento"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Manutenzione"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Manutenção"
+          }
         }
       }
     },
@@ -10194,6 +14418,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Cancelar el mantenimiento"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Annulla manutenzione"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cancelar manutenção"
           }
         }
       }
@@ -10224,6 +14460,18 @@
             "state" : "translated",
             "value" : "Programar mantenimiento"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pianifica manutenzione"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Agendar manutenção"
+          }
         }
       }
     },
@@ -10252,6 +14500,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Gestionar el mantenimiento"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gestisci manutenzione"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gerenciar manutenção"
           }
         }
       }
@@ -10282,6 +14542,18 @@
             "state" : "translated",
             "value" : "Ventanas de mantenimiento"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Finestre di manutenzione"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Janelas de manutenção"
+          }
         }
       }
     },
@@ -10311,6 +14583,18 @@
             "state" : "translated",
             "value" : "Ventana de mantenimiento %@"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Finestra di manutenzione %@"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Janela de manutenção %@"
+          }
         }
       }
     },
@@ -10336,6 +14620,18 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "WebGuard"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "WebGuard"
+          }
+        },
+        "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "WebGuard"
@@ -10369,6 +14665,18 @@
             "state" : "translated",
             "value" : "Estado de WebGuard"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stato di WebGuard"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Status do WebGuard"
+          }
         }
       }
     },
@@ -10397,6 +14705,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "WebGuard puede enviar a este dispositivo cambios de estado, recuperaciones y avisos de vencimiento."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "WebGuard può inviare cambi di stato, ripristini e avvisi di scadenza direttamente a questo dispositivo."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O WebGuard pode enviar mudanças de status, recuperações e avisos de expiração diretamente para este dispositivo."
           }
         }
       }
@@ -10427,6 +14747,18 @@
             "state" : "translated",
             "value" : "WebGuard, monitores: %1$lld, caídos: %2$lld, en mantenimiento: %3$lld"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "WebGuard, monitor: %1$lld, non raggiungibili: %2$lld, in manutenzione: %3$lld"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "WebGuard, monitores: %1$lld, fora do ar: %2$lld, em manutenção: %3$lld"
+          }
         }
       }
     },
@@ -10455,6 +14787,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "WebGuard, sin conexión"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "WebGuard, non connesso"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "WebGuard, não conectado"
           }
         }
       }
@@ -10485,6 +14829,18 @@
             "state" : "translated",
             "value" : "Cargar más incidentes"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Carica altri incidenti"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Carregar mais incidentes"
+          }
         }
       }
     },
@@ -10513,6 +14869,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Cargando más incidentes"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Caricamento di altri incidenti"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Carregando mais incidentes"
           }
         }
       }
@@ -10543,6 +14911,18 @@
             "state" : "translated",
             "value" : "Cargar más"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Carica altro"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Carregar mais"
+          }
         }
       }
     },
@@ -10568,6 +14948,18 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recuperado"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ripristinato"
+          }
+        },
+        "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Recuperado"
@@ -10601,6 +14993,18 @@
             "state" : "translated",
             "value" : "Recuperaciones"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ripristini"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recuperações"
+          }
         }
       }
     },
@@ -10629,6 +15033,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Repetir"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ripetizione"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Repetição"
           }
         }
       }
@@ -10659,6 +15075,18 @@
             "state" : "translated",
             "value" : "Recurrente"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ricorrente"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recorrente"
+          }
         }
       }
     },
@@ -10687,6 +15115,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Mantenimiento recurrente"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Manutenzione ricorrente"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Manutenção recorrente"
           }
         }
       }
@@ -10717,6 +15157,18 @@
             "state" : "translated",
             "value" : "Actualizando"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aggiornamento in corso"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Atualizando"
+          }
         }
       }
     },
@@ -10745,6 +15197,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Cargando"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Caricamento in corso"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Carregando"
           }
         }
       }
@@ -10775,6 +15239,18 @@
             "state" : "translated",
             "value" : "Cargando…"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Caricamento…"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Carregando…"
+          }
         }
       }
     },
@@ -10803,6 +15279,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Guardando"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Salvataggio in corso"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Salvando"
           }
         }
       }
@@ -10833,6 +15321,18 @@
             "state" : "translated",
             "value" : "La configuración efectiva procede del servidor. La del equipo puede ser visible, pero no editable."
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le impostazioni effettive provengono dal server. Le impostazioni del team possono essere visibili ma non modificabili."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "As configurações efetivas vêm do servidor. As configurações da equipe podem estar visíveis, mas não editáveis."
+          }
         }
       }
     },
@@ -10858,6 +15358,18 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Semanal"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Settimanale"
+          }
+        },
+        "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Semanal"
@@ -10891,6 +15403,18 @@
             "state" : "translated",
             "value" : "Muestra el estado actual de WebGuard."
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mostra lo stato attuale di WebGuard."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mostra o status atual do WebGuard."
+          }
         }
       }
     },
@@ -10919,6 +15443,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Horario no disponible"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pianificazione non disponibile"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Programação não disponível"
           }
         }
       }
@@ -10949,6 +15485,18 @@
             "state" : "translated",
             "value" : "Fecha y hora (ISO 8601)"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Data e ora (ISO 8601)"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Data e hora (ISO 8601)"
+          }
         }
       }
     },
@@ -10977,6 +15525,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Periodo"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Periodo"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Período"
           }
         }
       }
@@ -11007,6 +15567,18 @@
             "state" : "translated",
             "value" : "Zona horaria"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fuso orario"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fuso horário"
+          }
         }
       }
     },
@@ -11032,6 +15604,18 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Certificado"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Certificato"
+          }
+        },
+        "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Certificado"
@@ -11065,6 +15649,18 @@
             "state" : "translated",
             "value" : "El certificado vence"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scadenza del certificato"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Expiração do certificado"
+          }
         }
       }
     },
@@ -11094,6 +15690,18 @@
             "state" : "translated",
             "value" : "Certificado y dominio"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Certificato e dominio"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Certificado e domínio"
+          }
         }
       }
     },
@@ -11119,6 +15727,18 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Destino"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Destinazione"
+          }
+        },
+        "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Destino"
@@ -11152,6 +15772,18 @@
             "state" : "translated",
             "value" : "Última sincronización %@"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ultima sincronizzazione %@"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Última sincronização %@"
+          }
         }
       }
     },
@@ -11180,6 +15812,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Colaboración"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Collaborazione"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Colaboração"
           }
         }
       }
@@ -11210,6 +15854,18 @@
             "state" : "translated",
             "value" : "Errores de entrega"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Errori di invio"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Falhas de envio"
+          }
         }
       }
     },
@@ -11238,6 +15894,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Calidad de entrega"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Qualità dell’invio"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Qualidade do envio"
           }
         }
       }
@@ -11268,6 +15936,18 @@
             "state" : "translated",
             "value" : "Entrega"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Invio"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Envio"
+          }
         }
       }
     },
@@ -11296,6 +15976,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Responsable"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Responsabile"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Responsável"
           }
         }
       }
@@ -11326,6 +16018,18 @@
             "state" : "translated",
             "value" : "ID de usuario responsable"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ID utente del responsabile"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ID do usuário responsável"
+          }
         }
       }
     },
@@ -11354,6 +16058,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "fallo de entrega"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "invio non riuscito"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "falha de envio"
           }
         }
       }
@@ -11384,6 +16100,18 @@
             "state" : "translated",
             "value" : "fallos de entrega"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "invii non riusciti"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "falhas de envio"
+          }
         }
       }
     },
@@ -11412,6 +16140,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "en buen estado"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "in salute"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "saudável"
           }
         }
       }
@@ -11442,6 +16182,18 @@
             "state" : "translated",
             "value" : "sin datos"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "nessun dato"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "sem dados"
+          }
         }
       }
     },
@@ -11470,6 +16222,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "sin canales"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "nessun canale"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "nenhum canal"
           }
         }
       }
@@ -11500,6 +16264,18 @@
             "state" : "translated",
             "value" : "no disponible"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "non disponibile"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "não disponível"
+          }
         }
       }
     },
@@ -11525,6 +16301,18 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Público"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pubblico"
+          }
+        },
+        "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Público"
@@ -11558,6 +16346,18 @@
             "state" : "translated",
             "value" : "Mensaje público"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Messaggio pubblico"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mensagem pública"
+          }
         }
       }
     },
@@ -11586,6 +16386,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Actualizaciones públicas"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aggiornamenti pubblici"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Atualizações públicas"
           }
         }
       }
@@ -11616,6 +16428,18 @@
             "state" : "translated",
             "value" : "Abre el centro de notificaciones"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apre il centro notifiche"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abre a central de notificações"
+          }
         }
       }
     },
@@ -11644,6 +16468,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Panel"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dashboard"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Painel"
           }
         }
       }
@@ -11674,6 +16510,18 @@
             "state" : "translated",
             "value" : "Actualizando el panel"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aggiornamento della dashboard"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Atualizando o painel"
+          }
         }
       }
     },
@@ -11702,6 +16550,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Preparando el panel"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Preparazione della dashboard"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Preparando o painel"
           }
         }
       }
@@ -11732,6 +16592,18 @@
             "state" : "translated",
             "value" : "Certificado caducado"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Certificato scaduto"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Certificado expirado"
+          }
         }
       }
     },
@@ -11760,6 +16632,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dominio caducado"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dominio scaduto"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Domínio expirado"
           }
         }
       }

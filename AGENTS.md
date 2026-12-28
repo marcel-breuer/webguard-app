@@ -76,7 +76,7 @@ Final output SHOULD normally include only what changed, files changed, validatio
 - Use `Codable` models and repository-established ISO 8601 JSON date strategies for API and local persistence.
 - Use typed `Error` or `LocalizedError` values for user-facing failures where practical.
 - Keep public interfaces explicitly typed. Avoid force unwraps except for static constants that are guaranteed by construction and already follow project convention.
-- UI text is localized in German, English, French, and Spanish through `ios/WebGuard/Localizable.xcstrings`. The German source text is the key. Add every new string to the catalog in all languages; `LocalizationTests` fails otherwise. Use `String(localized:)` wherever a view or model takes a `String`; SwiftUI literals such as `Text("…")` are localized automatically. English is the fallback for other device languages.
+- UI text is localized in German, English, French, Spanish, Italian, and Brazilian Portuguese through `ios/WebGuard/Localizable.xcstrings`. The German source text is the key. Add every new string to the catalog in all languages; `LocalizationTests` fails otherwise. Use `String(localized:)` wherever a view or model takes a `String`; SwiftUI literals such as `Text("…")` are localized automatically. English is the fallback for other device languages.
 - Use SF Symbols and existing `Brand` colors/helpers for SwiftUI UI changes.
 
 ## Architecture Rules

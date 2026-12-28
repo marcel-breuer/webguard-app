@@ -1,7 +1,7 @@
 import XCTest
 
 final class LocalizationTests: XCTestCase {
-    private static let languages = ["de", "en", "es", "fr"]
+    private static let languages = ["de", "en", "es", "fr", "it", "pt-BR"]
     private static let placeholder = #"%(?:\d+\$)?(lld|lf|@)"#
 
     func testEveryStringIsTranslatedWithMatchingPlaceholders() throws {
@@ -55,7 +55,7 @@ final class LocalizationTests: XCTestCase {
         let widget = try XCTUnwrap(Bundle(url: plugIns.appendingPathComponent("WebGuardWidget.appex")))
 
         for bundle in [Bundle.main, widget] {
-            for (language, expected) in [("de", "Einstellungen"), ("en", "Settings"), ("fr", "Paramètres"), ("es", "Ajustes")] {
+            for (language, expected) in [("de", "Einstellungen"), ("en", "Settings"), ("fr", "Paramètres"), ("es", "Ajustes"), ("it", "Impostazioni"), ("pt-BR", "Ajustes")] {
                 let path = try XCTUnwrap(bundle.path(forResource: language, ofType: "lproj"))
                 let localized = try XCTUnwrap(Bundle(path: path))
                 XCTAssertEqual(localized.localizedString(forKey: "Einstellungen", value: nil, table: nil), expected)
