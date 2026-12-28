@@ -143,7 +143,7 @@ private struct NotificationBoardRow: View {
             NavigationLink { MonitoringDetailView(monitor: monitor) } label: {
                 VStack(alignment: .leading, spacing: 4) {
                     Text(entry.monitoring.name).font(.system(size: 15, weight: .bold, design: .rounded)).foregroundStyle(Brand.text).lineLimit(2)
-                    Text(entry.isFlapping ? String(localized: "Status wechselt häufig. Weitere Meldungen werden zusammengefasst, bis der Status stabil bleibt.") : entry.message).font(.system(size: 13, design: .rounded)).foregroundStyle(Brand.mutedText).lineLimit(3)
+                    Text(entry.isFlapping ? String(localized: "Status wechselt häufig. Weitere Meldungen werden zusammengefasst, bis der Status stabil bleibt.") : messageLabel).font(.system(size: 13, design: .rounded)).foregroundStyle(Brand.mutedText).lineLimit(3)
                     Text(entry.monitoring.target).font(.system(size: 12, design: .rounded)).foregroundStyle(Brand.mutedText).lineLimit(1)
                 }
             }
@@ -174,6 +174,26 @@ private struct NotificationBoardRow: View {
     }
 
     private var statusLabel: String {
-        entry.isFlapping ? String(localized: "Instabil") : entry.eventType.replacingOccurrences(of: "_", with: " ").capitalized
+        if entry.isFlapping { return String(localized: "Instabil") }
+        switch entry.eventType {
+        case "incident": return String(localized: "Vorfall")
+        case "recovery", "performance_recovered": return String(localized: "Wiederhergestellt")
+        case "performance_degraded": return String(localized: "Performance beeinträchtigt")
+        case "maintenance": return String(localized: "Wartung")
+        case "ssl_expiring": return String(localized: "Zertifikat läuft ab")
+        case "ssl_expired": return String(localized: "Zertifikat abgelaufen")
+        case "domain_expiring": return String(localized: "Domain läuft ab")
+        case "domain_expired": return String(localized: "Domain abgelaufen")
+        case "delivery_failure": return String(localized: "Zustellfehler")
+        default: return entry.eventType.replacingOccurrences(of: "_", with: " ").capitalized
+        }
+    }
+
+    private var messageLabel: String {
+        switch entry.message.trimmingCharacters(in: .whitespacesAndNewlines).uppercased() {
+        case "UP": return String(localized: "Up")
+        case "DOWN": return String(localized: "Down")
+        default: return entry.message
+        }
     }
 }

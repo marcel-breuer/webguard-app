@@ -21,7 +21,7 @@ Details of the iPhone app with sample data.
 - Recent events stored on the device
 - Home Screen widget
 - Layouts for iPhone and iPad
-- German and English, following the device language
+- German, English, French, and Spanish, following the device language
 
 The app requires an account on a WebGuard server.
 
