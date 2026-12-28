@@ -50,7 +50,7 @@ struct NotificationsView: View {
             HStack(alignment: .top) {
                 VStack(alignment: .leading, spacing: 5) {
                     Text("NOTIFICATION CENTER").font(.system(size: 11, weight: .bold, design: .rounded)).tracking(1.3).foregroundStyle(Brand.mutedText)
-                    Text("Benachrichtigungen").font(.system(size: 31, weight: .black, design: .rounded)).foregroundStyle(Brand.text)
+                    Text("Benachrichtigungen").font(.system(size: 31, weight: .black, design: .rounded)).foregroundStyle(Brand.text).lineLimit(1).minimumScaleFactor(0.75)
                     Text("Synchronisierte Ereignisse und Zustellinformationen").font(.system(size: 15, design: .rounded)).foregroundStyle(Brand.mutedText)
                 }
                 Spacer()

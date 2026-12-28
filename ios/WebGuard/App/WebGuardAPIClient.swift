@@ -481,18 +481,29 @@ final class WebGuardAPIClient: WebGuardAPIClientProtocol {
     }
 
     func updateQuietHours(_ quietHours: QuietHours) async throws -> QuietHours {
-        // The PATCH resets every field it does not receive, so send the current settings back in full.
-        let current: NotificationSettingsResponse = try await request("/profile/notification-settings", method: "GET")
-        guard case var .object(settings) = current.data,
-              settings["quiet_hours"] != nil else {
-            throw WebGuardAPIError.invalidResponse
-        }
         let encodedQuietHours = try encoder.encode(quietHours)
-        settings["quiet_hours"] = try decoder.decode(JSONValue.self, from: encodedQuietHours)
+        let quietHoursValue = try decoder.decode(JSONValue.self, from: encodedQuietHours)
+
+        // A structured flapping field identifies servers that preserve omitted notification settings.
+        let supportsPartialUpdates = (try? await notificationBoard(showRead: true))?
+            .supportsPartialNotificationSettingsUpdates == true
+        let body: JSONValue
+        if supportsPartialUpdates {
+            body = .object(["quiet_hours": quietHoursValue])
+        } else {
+            let current: NotificationSettingsResponse = try await request("/profile/notification-settings", method: "GET")
+            guard case var .object(settings) = current.data,
+                  settings["quiet_hours"] != nil else {
+                throw WebGuardAPIError.invalidResponse
+            }
+            settings["quiet_hours"] = quietHoursValue
+            body = .object(settings)
+        }
+
         let response: NotificationSettingsResponse = try await request(
             "/profile/notification-settings",
             method: "PATCH",
-            body: JSONValue.object(settings)
+            body: body
         )
         guard case let .object(updatedSettings) = response.data,
               let value = updatedSettings["quiet_hours"] else {
