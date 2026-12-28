@@ -1371,13 +1371,13 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tout marquer comme lu"
+            "value" : "Tout lire"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Marcar todo como leído"
+            "value" : "Leer todo"
           }
         }
       }
@@ -5634,13 +5634,13 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Marquer comme lu"
+            "value" : "Lire"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Marcar como leído"
+            "value" : "Leer"
           }
         }
       }
