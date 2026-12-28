@@ -1864,13 +1864,13 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Catégorie contributrice"
+            "value" : "Catégorie impliquée"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Categoría contribuyente"
+            "value" : "Categoría implicada"
           }
         }
       }
@@ -3952,7 +3952,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Échu"
+            "value" : "Échéance"
           }
         },
         "es" : {
@@ -11730,7 +11730,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Certificado vencido"
+            "value" : "Certificado caducado"
           }
         }
       }
@@ -11759,7 +11759,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Dominio vencido"
+            "value" : "Dominio caducado"
           }
         }
       }
