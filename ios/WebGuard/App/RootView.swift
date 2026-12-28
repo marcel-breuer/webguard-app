@@ -116,7 +116,7 @@ struct MainTabsView: View {
         guard unreadCount > 0 else {
             return MainDestination.notifications.title
         }
-        return "\(MainDestination.notifications.title), \(unreadCount) ungelesen"
+        return String(localized: "\(MainDestination.notifications.title), \(unreadCount) ungelesen")
     }
 
     @ViewBuilder
@@ -142,11 +142,11 @@ private enum MainDestination: String, CaseIterable, Identifiable, Hashable {
 
     var title: String {
         switch self {
-        case .overview: return "Übersicht"
-        case .monitorings: return "Monitorings"
-        case .notifications: return "Benachrichtigungen"
-        case .statusPages: return "Statusseiten"
-        case .settings: return "Einstellungen"
+        case .overview: return String(localized: "Übersicht")
+        case .monitorings: return String(localized: "Monitorings")
+        case .notifications: return String(localized: "Benachrichtigungen")
+        case .statusPages: return String(localized: "Statusseiten")
+        case .settings: return String(localized: "Einstellungen")
         }
     }
 
@@ -173,7 +173,7 @@ struct StatusPageWorkspaceView: View {
                         Button { selectedPage = page; Task { await appState.refreshStatusPageIncidents(page.id) } } label: {
                             VStack(alignment: .leading) {
                                 Text(page.name).font(.headline)
-                                Text("\(page.openIncidentCount) offene Vorfälle · \(page.publication.isPublic ? "Öffentlich" : "Entwurf")").foregroundStyle(Brand.mutedText)
+                                Text("\(page.openIncidentCount) offene Vorfälle · \(page.publication.isPublic ? String(localized: "Öffentlich") : String(localized: "Entwurf"))").foregroundStyle(Brand.mutedText)
                             }
                         }.buttonStyle(.plain)
                     }
@@ -249,7 +249,7 @@ private struct StatusPageIncidentWorkspaceCard: View {
                 Text(incident.monitoring.name)
                     .font(.system(size: 19, weight: .black, design: .rounded))
                     .foregroundStyle(Brand.text)
-                Text(incident.lifecycle.state == "resolved" ? "Wiederhergestellt" : "Offener Incident")
+                Text(incident.lifecycle.state == "resolved" ? String(localized: "Wiederhergestellt") : String(localized: "Offener Incident"))
                     .font(.system(size: 13, weight: .bold, design: .rounded))
                     .foregroundStyle(incident.lifecycle.state == "resolved" ? Brand.successText : Brand.dangerText)
             }
@@ -358,13 +358,13 @@ private struct StatusPageIncidentWorkspaceCard: View {
                 Spacer()
                 Button("Bearbeiten") { showingMetadataEditor = true }
             }
-            WorkspaceValueRow(label: "Typ", value: incident.metadata?.incidentType)
-            WorkspaceValueRow(label: "Schweregrad", value: incident.metadata?.severity)
-            WorkspaceValueRow(label: "Betroffener Service", value: incident.metadata?.affectedService)
-            WorkspaceValueRow(label: "Kundenauswirkung", value: incident.metadata?.customerImpact)
-            WorkspaceValueRow(label: "Beitragende Kategorie", value: incident.metadata?.contributingCategory)
-            WorkspaceValueRow(label: "Problem", value: incident.metadata?.problemDescription)
-            WorkspaceValueRow(label: "Lösung", value: incident.metadata?.resolutionDescription)
+            WorkspaceValueRow(label: String(localized: "Typ"), value: incident.metadata?.incidentType)
+            WorkspaceValueRow(label: String(localized: "Schweregrad"), value: incident.metadata?.severity)
+            WorkspaceValueRow(label: String(localized: "Betroffener Service"), value: incident.metadata?.affectedService)
+            WorkspaceValueRow(label: String(localized: "Kundenauswirkung"), value: incident.metadata?.customerImpact)
+            WorkspaceValueRow(label: String(localized: "Beitragende Kategorie"), value: incident.metadata?.contributingCategory)
+            WorkspaceValueRow(label: String(localized: "Problem"), value: incident.metadata?.problemDescription)
+            WorkspaceValueRow(label: String(localized: "Lösung"), value: incident.metadata?.resolutionDescription)
         }
         .accessibilityIdentifier(WebGuardAccessibilityID.statusPageIncidentMetadata)
     }
@@ -428,9 +428,9 @@ private struct StatusPageIncidentWorkspaceCard: View {
                             .font(.caption.bold())
                             .foregroundStyle(followUp.status == "completed" ? Brand.successText : Brand.degradedText)
                     }
-                    WorkspaceValueRow(label: "Zuständig", value: followUp.assignedUser?.name ?? followUp.assignedUser?.id)
-                    WorkspaceValueRow(label: "Fällig", value: followUp.dueAt)
-                    WorkspaceValueRow(label: "Abgeschlossen", value: followUp.completedAt?.formatted(date: .abbreviated, time: .shortened))
+                    WorkspaceValueRow(label: String(localized: "Zuständig"), value: followUp.assignedUser?.name ?? followUp.assignedUser?.id)
+                    WorkspaceValueRow(label: String(localized: "Fällig"), value: followUp.dueAt)
+                    WorkspaceValueRow(label: String(localized: "Abgeschlossen"), value: followUp.completedAt?.formatted(date: .abbreviated, time: .shortened))
                     if let description = followUp.description, !description.isEmpty {
                         Text(description).font(.system(size: 13, design: .rounded)).foregroundStyle(Brand.mutedText)
                     }
@@ -526,11 +526,11 @@ private struct IncidentMetadataEditor: View {
             Form {
                 Group {
                     Section("Klassifizierung") {
-                        workspacePicker("Typ", selection: $incidentType, values: ["availability", "performance", "security", "dependency", "configuration", "other"])
-                        workspacePicker("Schweregrad", selection: $severity, values: ["low", "medium", "high", "critical"])
+                        workspacePicker(String(localized: "Typ"), selection: $incidentType, values: ["availability", "performance", "security", "dependency", "configuration", "other"])
+                        workspacePicker(String(localized: "Schweregrad"), selection: $severity, values: ["low", "medium", "high", "critical"])
                         TextField("Betroffener Service", text: $affectedService)
-                        workspacePicker("Kundenauswirkung", selection: $customerImpact, values: ["none", "degraded", "outage", "unknown"])
-                        workspacePicker("Beitragende Kategorie", selection: $contributingCategory, values: ["code", "infrastructure", "dependency", "configuration", "process", "unknown"])
+                        workspacePicker(String(localized: "Kundenauswirkung"), selection: $customerImpact, values: ["none", "degraded", "outage", "unknown"])
+                        workspacePicker(String(localized: "Beitragende Kategorie"), selection: $contributingCategory, values: ["code", "infrastructure", "dependency", "configuration", "process", "unknown"])
                     }
                     Section("Interner Review") {
                         TextField("Problembeschreibung", text: $problemDescription, axis: .vertical).lineLimit(3...8)
@@ -607,7 +607,7 @@ private struct IncidentFollowUpEditor: View {
                 .listRowBackground(WebGuardPanelSurface(cornerRadius: Brand.insetRadius))
             }
             .webGuardScreen()
-            .navigationTitle(followUp == nil ? "Follow-up anlegen" : "Follow-up bearbeiten")
+            .navigationTitle(followUp == nil ? String(localized: "Follow-up anlegen") : String(localized: "Follow-up bearbeiten"))
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) { Button("Abbrechen") { dismiss() } }
                 ToolbarItem(placement: .confirmationAction) {
@@ -649,7 +649,7 @@ private struct IncidentTimelineEditor: View {
                 .listRowBackground(WebGuardPanelSurface(cornerRadius: Brand.insetRadius))
             }
             .webGuardScreen()
-            .navigationTitle(event == nil ? "Ereignis anlegen" : "Ereignis bearbeiten")
+            .navigationTitle(event == nil ? String(localized: "Ereignis anlegen") : String(localized: "Ereignis bearbeiten"))
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) { Button("Abbrechen") { dismiss() } }
                 ToolbarItem(placement: .confirmationAction) {

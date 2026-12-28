@@ -137,11 +137,11 @@ private enum OverviewDataState: Equatable {
 
     var title: String {
         switch self {
-        case .current: return "Daten aktuell"
-        case .loading: return "Übersicht wird aktualisiert"
-        case .stale: return "Daten möglicherweise veraltet"
-        case .offline: return "Offline – letzter bekannter Stand"
-        case .failed: return "Keine aktuelle Übersicht verfügbar"
+        case .current: return String(localized: "Daten aktuell")
+        case .loading: return String(localized: "Übersicht wird aktualisiert")
+        case .stale: return String(localized: "Daten möglicherweise veraltet")
+        case .offline: return String(localized: "Offline – letzter bekannter Stand")
+        case .failed: return String(localized: "Keine aktuelle Übersicht verfügbar")
         }
     }
 
@@ -173,10 +173,10 @@ private enum OverviewDataState: Equatable {
 
     func message(lastRefreshAt: Date?) -> String {
         guard let lastRefreshAt else {
-            return "Noch keine erfolgreiche Synchronisierung."
+            return String(localized: "Noch keine erfolgreiche Synchronisierung.")
         }
 
-        return "Zuletzt synchronisiert \(lastRefreshAt.formatted(date: .abbreviated, time: .shortened))"
+        return String(localized: "Zuletzt synchronisiert \(lastRefreshAt.formatted(date: .abbreviated, time: .shortened))")
     }
 }
 
@@ -218,8 +218,8 @@ private struct OverviewIntro: View {
                 .foregroundStyle(Brand.text)
 
             Text(overview.summary.down + overview.summary.unknown > 0
-                ? "Einige Dienste benötigen deine Aufmerksamkeit."
-                : "Alle wichtigen Dienste sind unter Kontrolle.")
+                ? String(localized: "Einige Dienste benötigen deine Aufmerksamkeit.")
+                : String(localized: "Alle wichtigen Dienste sind unter Kontrolle."))
                 .font(.system(size: 16, design: .rounded))
                 .foregroundStyle(Brand.mutedText)
         }
@@ -305,11 +305,11 @@ private struct HealthSummaryCard: View {
             }
 
             LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible()), GridItem(.flexible())], spacing: 12) {
-                SummaryMetric(label: "Up", value: summary.healthy, tone: .up)
-                SummaryMetric(label: "Down", value: summary.down, tone: .down)
-                SummaryMetric(label: "Unknown", value: summary.unknown, tone: .unknown)
-                SummaryMetric(label: "Wartung", value: summary.maintenance, tone: .maintenance)
-                SummaryMetric(label: "Pausiert", value: summary.paused, tone: .unknown)
+                SummaryMetric(label: String(localized: "Up"), value: summary.healthy, tone: .up)
+                SummaryMetric(label: String(localized: "Down"), value: summary.down, tone: .down)
+                SummaryMetric(label: String(localized: "Unknown"), value: summary.unknown, tone: .unknown)
+                SummaryMetric(label: String(localized: "Wartung"), value: summary.maintenance, tone: .maintenance)
+                SummaryMetric(label: String(localized: "Pausiert"), value: summary.paused, tone: .unknown)
             }
         }
         .webGuardCard()
@@ -327,19 +327,19 @@ private struct HealthSummaryCard: View {
 
     private var stateTitle: String {
         switch state {
-        case .healthy: return "Alles im grünen Bereich"
-        case .degraded: return "Systemsignal beeinträchtigt"
-        case .attention: return "Prüfung empfohlen"
-        case .new: return "Übersicht wird vorbereitet"
+        case .healthy: return String(localized: "Alles im grünen Bereich")
+        case .degraded: return String(localized: "Systemsignal beeinträchtigt")
+        case .attention: return String(localized: "Prüfung empfohlen")
+        case .new: return String(localized: "Übersicht wird vorbereitet")
         }
     }
 
     private var stateDescription: String {
         switch state {
-        case .healthy: return "Keine offenen Statusprobleme erkannt."
-        case .degraded: return "Mindestens ein Monitoring ist derzeit ausgefallen."
-        case .attention: return "Mindestens ein Monitoring liefert kein aktuelles Signal."
-        case .new: return "Lege ein Monitoring an, um den Systemzustand zu sehen."
+        case .healthy: return String(localized: "Keine offenen Statusprobleme erkannt.")
+        case .degraded: return String(localized: "Mindestens ein Monitoring ist derzeit ausgefallen.")
+        case .attention: return String(localized: "Mindestens ein Monitoring liefert kein aktuelles Signal.")
+        case .new: return String(localized: "Lege ein Monitoring an, um den Systemzustand zu sehen.")
         }
     }
 }
@@ -371,7 +371,7 @@ private struct OverviewTrendCard: View {
     }
 
     var body: some View {
-        DashboardSection(title: "Live-Uptime-Trend", subtitle: "Letzte 7 Tage") {
+        DashboardSection(title: String(localized: "Live-Uptime-Trend"), subtitle: String(localized: "Letzte 7 Tage")) {
             if points.isEmpty {
                 Text("Für diesen Zeitraum liegen noch keine Trenddaten vor.")
                     .font(.system(size: 14, design: .rounded))
@@ -423,11 +423,11 @@ private struct OverviewTrendCard: View {
 
     private var freshnessMessage: String? {
         if appState.isOffline {
-            return "Offline: zuletzt synchronisierte Trendwerte"
+            return String(localized: "Offline: zuletzt synchronisierte Trendwerte")
         }
 
         if appState.isMonitoringDataStale {
-            return "Trendwerte möglicherweise veraltet"
+            return String(localized: "Trendwerte möglicherweise veraltet")
         }
 
         return nil
@@ -463,10 +463,10 @@ private struct OverviewTrendCard: View {
 
     private func accessibilityLabel(for point: OverviewTrendPoint) -> String {
         guard point.hasData, let percentage = point.uptimePercentage else {
-            return "\(point.label): keine Daten"
+            return String(localized: "\(point.label): keine Daten")
         }
 
-        return "\(point.label): \(uptimeLabel(percentage)) Uptime"
+        return String(localized: "\(point.label): \(uptimeLabel(percentage)) Uptime")
     }
 }
 
@@ -475,8 +475,8 @@ private struct DeliveryFailureCard: View {
 
     var body: some View {
         DashboardSection(
-            title: "Zustellqualität",
-            subtitle: count > 0 ? "Aufmerksamkeit erforderlich" : "Keine fehlgeschlagenen Zustellungen"
+            title: String(localized: "Zustellqualität"),
+            subtitle: count > 0 ? String(localized: "Aufmerksamkeit erforderlich") : String(localized: "Keine fehlgeschlagenen Zustellungen")
         ) {
             if count > 0 {
                 NavigationLink {
@@ -505,7 +505,7 @@ private struct DeliveryFailureCard: View {
                 Text("\(count)")
                     .font(.system(size: 24, weight: .black, design: .rounded))
                     .foregroundStyle(count > 0 ? Brand.dangerText : Brand.successText)
-                Text(count == 1 ? "fehlgeschlagene Zustellung" : "fehlgeschlagene Zustellungen")
+                Text(count == 1 ? String(localized: "fehlgeschlagene Zustellung") : String(localized: "fehlgeschlagene Zustellungen"))
                     .font(.system(size: 13, weight: .medium, design: .rounded))
                     .foregroundStyle(Brand.mutedText)
             }
@@ -520,7 +520,7 @@ private struct DeliveryFailureCard: View {
         }
         .contentShape(Rectangle())
         .accessibilityElement(children: .combine)
-        .accessibilityLabel(count == 0 ? "Keine fehlgeschlagenen Zustellungen" : "\(count) fehlgeschlagene Zustellungen")
+        .accessibilityLabel(count == 0 ? String(localized: "Keine fehlgeschlagenen Zustellungen") : String(localized: "\(count) fehlgeschlagene Zustellungen"))
     }
 }
 
@@ -529,7 +529,7 @@ private struct AttentionCard: View {
     let monitors: [KnownMonitor]
 
     var body: some View {
-        DashboardSection(title: "Aufmerksamkeit", subtitle: "Nächste sinnvolle Aktion") {
+        DashboardSection(title: String(localized: "Aufmerksamkeit"), subtitle: String(localized: "Nächste sinnvolle Aktion")) {
             ForEach(items) { item in
                 if let monitor = monitor(for: item) {
                     NavigationLink {
@@ -566,10 +566,10 @@ private struct AttentionRow: View {
                 .clipShape(RoundedRectangle(cornerRadius: Brand.controlRadius, style: .continuous))
 
             VStack(alignment: .leading, spacing: 3) {
-                Text(item.monitoringName ?? "Benachrichtigungszustellung")
+                Text(item.monitoringName ?? String(localized: "Benachrichtigungszustellung"))
                     .font(.system(size: 15, weight: .bold, design: .rounded))
                     .foregroundStyle(Brand.text)
-                Text(item.monitoringTarget ?? (item.count.map { "\($0) fehlgeschlagene Zustellungen" } ?? "Status prüfen"))
+                Text(item.monitoringTarget ?? (item.count.map { String(localized: "\($0) fehlgeschlagene Zustellungen") } ?? String(localized: "Status prüfen")))
                     .font(.system(size: 12, design: .rounded))
                     .foregroundStyle(Brand.mutedText)
                     .lineLimit(1)
@@ -589,7 +589,7 @@ private struct ServiceLandscapeCard: View {
     let services: [OverviewService]
 
     var body: some View {
-        DashboardSection(title: "Service-Landkarte", subtitle: "\(services.count) sichtbare Monitorings") {
+        DashboardSection(title: String(localized: "Service-Landkarte"), subtitle: String(localized: "\(services.count) sichtbare Monitorings")) {
             ForEach(groupedServices, id: \.key) { group in
                 VStack(alignment: .leading, spacing: 8) {
                     Text(group.key)
@@ -666,7 +666,7 @@ private struct MaintenanceContextCard: View {
     let monitors: [KnownMonitor]
 
     var body: some View {
-        DashboardSection(title: "Maintenance", subtitle: "Aktiv und bevorstehend") {
+        DashboardSection(title: String(localized: "Maintenance"), subtitle: String(localized: "Aktiv und bevorstehend")) {
             ForEach(items) { item in
                 NavigationLink {
                     MonitoringDetailView(monitor: monitor(for: item))
@@ -678,12 +678,12 @@ private struct MaintenanceContextCard: View {
                             Text(item.monitoringName)
                                 .font(.system(size: 15, weight: .bold, design: .rounded))
                                 .foregroundStyle(Brand.text)
-                            Text(item.startsAt?.formatted(date: .abbreviated, time: .shortened) ?? "Zeitplan nicht verfügbar")
+                            Text(item.startsAt?.formatted(date: .abbreviated, time: .shortened) ?? String(localized: "Zeitplan nicht verfügbar"))
                                 .font(.system(size: 12, design: .rounded))
                                 .foregroundStyle(Brand.mutedText)
                         }
                         Spacer()
-                        Text(item.status == "active" ? "Aktiv" : "Bevorstehend")
+                        Text(item.status == "active" ? String(localized: "Aktiv") : String(localized: "Bevorstehend"))
                             .font(.system(size: 11, weight: .bold, design: .rounded))
                             .foregroundStyle(Brand.maintenanceText)
                     }
@@ -704,7 +704,7 @@ private struct OnCallCard: View {
     let summary: OnCallSummary
 
     var body: some View {
-        DashboardSection(title: "Bereitschaft", subtitle: "Aktuell und als Nächstes") {
+        DashboardSection(title: String(localized: "Bereitschaft"), subtitle: String(localized: "Aktuell und als Nächstes")) {
             ForEach(summary.onCallNow) { assignment in
                 HStack(spacing: 12) {
                     Image(systemName: "person.fill")
@@ -761,7 +761,7 @@ private struct RecentIncidentsCard: View {
     let monitors: [KnownMonitor]
 
     var body: some View {
-        DashboardSection(title: "Letzte Incidents", subtitle: "Aktuelle Vorfälle und Recoveries") {
+        DashboardSection(title: String(localized: "Letzte Incidents"), subtitle: String(localized: "Aktuelle Vorfälle und Recoveries")) {
             ForEach(items) { item in
                 if let monitor = monitors.first(where: { $0.id == item.monitoringID }) {
                     NavigationLink {
@@ -782,10 +782,10 @@ private struct RecentIncidentsCard: View {
             Image(systemName: item.resolved ? "checkmark.circle.fill" : "xmark.octagon.fill")
                 .foregroundStyle(item.resolved ? Brand.successText : Brand.dangerText)
             VStack(alignment: .leading, spacing: 3) {
-                Text(item.monitoringName ?? "Unbekanntes Monitoring")
+                Text(item.monitoringName ?? String(localized: "Unbekanntes Monitoring"))
                     .font(.system(size: 15, weight: .bold, design: .rounded))
                     .foregroundStyle(Brand.text)
-                Text(item.resolved ? "Wiederhergestellt" : "Offener Incident")
+                Text(item.resolved ? String(localized: "Wiederhergestellt") : String(localized: "Offener Incident"))
                     .font(.system(size: 12, design: .rounded))
                     .foregroundStyle(Brand.mutedText)
             }
@@ -846,12 +846,12 @@ private struct NextActionCard: View {
 
     private var actionTitle: String {
         switch overview.recommendedAction {
-        case "incidents": return "Offene Incidents prüfen"
-        case "unknown": return "Unklare Monitorings prüfen"
-        case "notifications": return "Benachrichtigungszustellung prüfen"
-        case "maintenance": return "Maintenance-Zeitplan prüfen"
-        case "create": return "Erstes Monitoring anlegen"
-        default: return "Monitorings beobachten"
+        case "incidents": return String(localized: "Offene Incidents prüfen")
+        case "unknown": return String(localized: "Unklare Monitorings prüfen")
+        case "notifications": return String(localized: "Benachrichtigungszustellung prüfen")
+        case "maintenance": return String(localized: "Maintenance-Zeitplan prüfen")
+        case "create": return String(localized: "Erstes Monitoring anlegen")
+        default: return String(localized: "Monitorings beobachten")
         }
     }
 }

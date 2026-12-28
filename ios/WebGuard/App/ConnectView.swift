@@ -30,8 +30,8 @@ struct ConnectView: View {
                     .padding(.top, 32)
 
                     VStack(alignment: .leading, spacing: 16) {
-                        FormTextField(title: "E-Mail", text: $email, keyboardType: .emailAddress)
-                        FormTextField(title: "Passwort", text: $password, secure: true)
+                        FormTextField(title: String(localized: "E-Mail"), text: $email, keyboardType: .emailAddress)
+                        FormTextField(title: String(localized: "Passwort"), text: $password, secure: true)
 
                         Button {
                             Task {

@@ -26,6 +26,10 @@ xcodebuild \
   test
 ```
 
+The scheme runs the tests in German because several assertions check German text.
+
+`LocalizationTests` fails when a string lacks a translation, when placeholders differ, or when the catalog and the strings the compiler found in the sources do not match.
+
 The suite covers the healthy, down, unknown, maintenance, empty, offline, error, unauthorized, cached, notification, device, monitoring-detail, and deep-link states. The app exposes stable accessibility identifiers for the overview, service rows, attention actions, monitoring rows/details, notification rows, settings controls, and push preference controls.
 
 The reliability checks also verify that API credentials stay in the bearer header, requests use the configured HTTPS and timeout budgets, Keychain sessions are device-only, parallel sign-in requests remain concurrent, and overlapping monitoring refreshes issue only one request.

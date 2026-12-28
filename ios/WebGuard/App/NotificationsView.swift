@@ -67,7 +67,7 @@ struct NotificationsView: View {
 
     private var freshnessNotice: some View {
         Label(
-            appState.isOffline ? "Offline: Es werden zuletzt synchronisierte Benachrichtigungen angezeigt." : "Die angezeigten Benachrichtigungen sind möglicherweise nicht aktuell.",
+            appState.isOffline ? String(localized: "Offline: Es werden zuletzt synchronisierte Benachrichtigungen angezeigt.") : String(localized: "Die angezeigten Benachrichtigungen sind möglicherweise nicht aktuell."),
             systemImage: appState.isOffline ? "wifi.slash" : "clock.arrow.circlepath"
         )
         .font(.system(size: 14, weight: .medium, design: .rounded))
@@ -93,7 +93,7 @@ struct NotificationsView: View {
             }
             if appState.notificationBoardMeta.hasMore {
                 Divider().background(Brand.border)
-                Button(appState.isNotificationBoardRefreshing ? "Wird geladen …" : "Weitere laden") { Task { await appState.loadMoreNotificationBoard() } }
+                Button(appState.isNotificationBoardRefreshing ? String(localized: "Wird geladen …") : String(localized: "Weitere laden")) { Task { await appState.loadMoreNotificationBoard() } }
                     .disabled(appState.isNotificationBoardRefreshing).font(.system(size: 15, weight: .bold, design: .rounded)).frame(maxWidth: .infinity).padding(.top, 16)
             }
         }
@@ -110,13 +110,13 @@ private enum NotificationFilter: String, CaseIterable, Identifiable {
     var id: String { rawValue }
     var title: String {
         switch self {
-        case .all: "Alle Ereignisse"
-        case .unread: "Ungelesen"
-        case .incidents: "Vorfälle"
-        case .recoveries: "Wiederherstellungen"
-        case .maintenance: "Wartung"
-        case .expiry: "SSL & Domains"
-        case .deliveryFailures: "Zustellfehler"
+        case .all: String(localized: "Alle Ereignisse")
+        case .unread: String(localized: "Ungelesen")
+        case .incidents: String(localized: "Vorfälle")
+        case .recoveries: String(localized: "Wiederherstellungen")
+        case .maintenance: String(localized: "Wartung")
+        case .expiry: String(localized: "SSL & Domains")
+        case .deliveryFailures: String(localized: "Zustellfehler")
         }
     }
 }
@@ -143,7 +143,7 @@ private struct NotificationBoardRow: View {
             NavigationLink { MonitoringDetailView(monitor: monitor) } label: {
                 VStack(alignment: .leading, spacing: 4) {
                     Text(entry.monitoring.name).font(.system(size: 15, weight: .bold, design: .rounded)).foregroundStyle(Brand.text).lineLimit(2)
-                    Text(entry.isFlapping ? "Status wechselt häufig. Weitere Meldungen werden zusammengefasst, bis der Status stabil bleibt." : entry.message).font(.system(size: 13, design: .rounded)).foregroundStyle(Brand.mutedText).lineLimit(3)
+                    Text(entry.isFlapping ? String(localized: "Status wechselt häufig. Weitere Meldungen werden zusammengefasst, bis der Status stabil bleibt.") : entry.message).font(.system(size: 13, design: .rounded)).foregroundStyle(Brand.mutedText).lineLimit(3)
                     Text(entry.monitoring.target).font(.system(size: 12, design: .rounded)).foregroundStyle(Brand.mutedText).lineLimit(1)
                 }
             }
@@ -151,7 +151,7 @@ private struct NotificationBoardRow: View {
             Spacer(minLength: 4)
             VStack(alignment: .trailing, spacing: 7) {
                 Text(entry.occurredAt.formatted(date: .numeric, time: .shortened)).font(.system(size: 11, design: .rounded)).foregroundStyle(Brand.mutedText)
-                Text(entry.read ? "Gelesen" : statusLabel).font(.system(size: 11, weight: .bold, design: .rounded)).foregroundStyle(entry.read ? Brand.mutedText : tone.textColor)
+                Text(entry.read ? String(localized: "Gelesen") : statusLabel).font(.system(size: 11, weight: .bold, design: .rounded)).foregroundStyle(entry.read ? Brand.mutedText : tone.textColor)
                 if !entry.read && !entry.id.hasPrefix("local-") {
                     Button("Lesen", action: markRead).font(.system(size: 12, weight: .bold, design: .rounded)).buttonStyle(.borderless).tint(Brand.accent)
                 }
@@ -159,7 +159,7 @@ private struct NotificationBoardRow: View {
         }
         .frame(minHeight: 82).padding(.vertical, 8).contentShape(Rectangle())
         .accessibilityElement(children: .combine)
-        .accessibilityHint(entry.read ? "Gelesene Benachrichtigung" : "Ungelesene Benachrichtigung")
+        .accessibilityHint(entry.read ? String(localized: "Gelesene Benachrichtigung") : String(localized: "Ungelesene Benachrichtigung"))
     }
 
     private var icon: String {
@@ -174,6 +174,6 @@ private struct NotificationBoardRow: View {
     }
 
     private var statusLabel: String {
-        entry.isFlapping ? "Instabil" : entry.eventType.replacingOccurrences(of: "_", with: " ").capitalized
+        entry.isFlapping ? String(localized: "Instabil") : entry.eventType.replacingOccurrences(of: "_", with: " ").capitalized
     }
 }

@@ -227,11 +227,11 @@ extension MonitorTone {
 
     var displayName: String {
         switch self {
-        case .up: return "Up"
-        case .down: return "Down"
-        case .degraded: return "Degraded"
-        case .maintenance: return "Maintenance"
-        case .unknown: return "Unknown"
+        case .up: return String(localized: "Up")
+        case .down: return String(localized: "Down")
+        case .degraded: return String(localized: "Degraded")
+        case .maintenance: return String(localized: "Maintenance")
+        case .unknown: return String(localized: "Unknown")
         }
     }
 }

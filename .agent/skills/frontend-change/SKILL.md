@@ -26,7 +26,7 @@ Read root `AGENTS.md`, affected views, `Brand.swift`, `RootView.swift` or tab st
 2. Keep side effects in `AppState` or services rather than view bodies.
 3. Preserve iPhone and iPad usability, including iPad landscape.
 4. Include clear loading, empty, disabled, and error behavior where the flow needs it.
-5. Keep German UI copy consistent unless explicitly changed.
+5. Keep UI copy consistent in every language and add new strings to `ios/WebGuard/Localizable.xcstrings`.
 
 ## Validation
 

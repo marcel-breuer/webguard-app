@@ -9,15 +9,15 @@ enum WebGuardAPIError: LocalizedError {
     var errorDescription: String? {
         switch self {
         case .invalidResponse:
-            return "Die WebGuard API hat keine gueltige Antwort geliefert."
+            return String(localized: "Die WebGuard API hat keine gueltige Antwort geliefert.")
         case let .requestFailed(status) where (400..<500).contains(status):
-            return "Die Anfrage konnte nicht verarbeitet werden. Bitte pruefe deine Eingaben und versuche es erneut."
+            return String(localized: "Die Anfrage konnte nicht verarbeitet werden. Bitte pruefe deine Eingaben und versuche es erneut.")
         case .requestFailed:
-            return "Der WebGuard-Dienst ist derzeit nicht erreichbar. Bitte versuche es spaeter erneut."
+            return String(localized: "Der WebGuard-Dienst ist derzeit nicht erreichbar. Bitte versuche es spaeter erneut.")
         case .unauthorized:
-            return "Die Anmeldung ist abgelaufen. Bitte melde dich erneut an."
+            return String(localized: "Die Anmeldung ist abgelaufen. Bitte melde dich erneut an.")
         case .forbidden:
-            return "Diese Aktion ist für dein Konto nicht erlaubt."
+            return String(localized: "Diese Aktion ist für dein Konto nicht erlaubt.")
         }
     }
 }
