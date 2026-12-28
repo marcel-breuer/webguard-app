@@ -7,6 +7,12 @@ The native iPhone and iPad app for [WebGuard](https://github.com/marcel-breuer/w
 
 The app is written in SwiftUI. It uses the Apple Push Notification service (APNs) directly, without Firebase or paid third-party SDKs.
 
+| Overview | Monitorings | Notifications |
+| --- | --- | --- |
+| <img src="docs/images/overview.webp" width="260" alt="Overview with a 100% health ring and counts of services that are up, down, unknown, in maintenance, or paused"> | <img src="docs/images/monitorings.webp" width="260" alt="Monitoring list with search, tags, and an up status for each service"> | <img src="docs/images/notifications.webp" width="260" alt="Notification center with recovery, incident, and unstable events"> |
+
+Details of the iPhone app with sample data.
+
 ## Features
 
 - Monitoring list with status, search, tag filters, and an operations overview
