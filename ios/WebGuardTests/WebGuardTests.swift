@@ -1,5 +1,6 @@
 import Foundation
 import Security
+import SwiftUI
 import XCTest
 @testable import WebGuard
 
@@ -1909,5 +1910,112 @@ private final class FakePushService: PushAuthorizing {
 private final class FakeDeviceContextProvider: DeviceContextProviding {
     func currentDeviceContext() -> DeviceContext {
         DeviceContext(name: "Test iPhone", appVersion: "1.0", locale: "en_US", timezone: "UTC")
+    }
+}
+
+/// Throwaway: renders the real screens with synthetic data and prints them as base64 PNG.
+final class SimulatorScreenshotTests: XCTestCase {
+    @MainActor
+    func testRenderScreens() async throws {
+        let now = Date()
+        let production = MonitoringTag(id: "t1", name: "Production", color: "#0ea5e9")
+        let payments = MonitoringTag(id: "t2", name: "Payments", color: "#22c55e")
+        let rows: [(String, String, String, String, [MonitoringTag])] = [
+            ("campaign-hub", "Campaign Hub", "https://campaign.example.test/health", "http", [production]),
+            ("payment-api", "Payment API", "https://payments.example.test/health", "http", [production, payments]),
+            ("identity-gateway", "Identity Gateway", "https://identity.example.test/ready", "keyword", [production]),
+            ("billing-worker", "Billing Worker", "billing-worker.example.test", "heartbeat", [payments]),
+            ("message-queue", "Message Queue", "queue.example.test", "port", [production]),
+            ("edge-dns", "Edge DNS", "dns.example.test", "dns_record", [])
+        ]
+        let monitors = rows.map {
+            KnownMonitor(id: $0.0, name: $0.1, target: $0.2, status: "up", type: $0.3, lastSeenAt: now.addingTimeInterval(-60), lifecycleStatus: "active", tags: $0.4)
+        }
+        var overview = MobileOverviewPayload.fallback(monitors: monitors, events: [])
+        let language = Bundle.main.preferredLocalizations.first ?? "en"
+        let weekday = DateFormatter()
+        weekday.locale = Locale(identifier: language)
+        weekday.dateFormat = "EEE"
+        let uptimes = [100, 100, 99.6, 100, 100, 99.9, 100]
+        overview.trend = uptimes.enumerated().map { index, value in
+            let date = now.addingTimeInterval(Double(index - 6) * 86_400)
+            return OverviewTrendPoint(date: "day-\(index)", label: weekday.string(from: date), uptimePercentage: value, hasData: true)
+        }
+        overview.recentIncidents = [
+            OverviewIncident(id: "i1", monitoringID: "payment-api", monitoringName: "Payment API", monitoringTarget: "https://payments.example.test/health", downAt: now.addingTimeInterval(-346_000), upAt: now.addingTimeInterval(-345_000), resolved: true)
+        ]
+        func entry(_ id: String, _ type: String, _ severity: String, _ message: String, _ monitor: KnownMonitor, _ hours: Double, _ read: Bool) -> MobileNotificationBoardEntry {
+            MobileNotificationBoardEntry(id: id, eventType: type, severity: severity, message: message, occurredAt: now.addingTimeInterval(-hours * 3600), read: read, deliveryStatus: "sent", monitoring: MobileNotificationBoardMonitoring(id: monitor.id, name: monitor.name, target: monitor.target), cursor: id)
+        }
+        let entries = [
+            entry("n1", "recovery", "info", "UP", monitors[1], 1, false),
+            entry("n2", "incident", "critical", "DOWN", monitors[1], 1.3, false),
+            entry("n3", "incident", "warning", "FLAPPING", monitors[4], 5, false),
+            entry("n4", "recovery", "info", "UP", monitors[3], 26, true),
+            entry("n5", "incident", "critical", "DOWN", monitors[3], 26.4, true)
+        ]
+        let meta = MobileNotificationBoardMeta(nextCursor: nil, hasMore: false, unreadCount: 3)
+        let client = MockAPIClient()
+        client.monitoringsResult = .success(monitors)
+        client.overviewResult = .success(overview)
+        client.notificationBoardResult = .success(MobileNotificationBoardResponse(data: entries, meta: meta))
+        let session = StoredSession(serverURL: URL(string: "https://example.test")!, accessToken: "sample", user: AuthenticatedUser(id: "u1", name: "Demo Operator", email: "demo.operator@example.test"), deviceID: nil, pushSetupCompleted: true, pushNotificationsEnabled: true, lastAPICallAt: now, lastTokenRefreshAt: nil)
+        let state = AppState(
+            keychain: InMemorySessionStore(session: session),
+            cache: InMemoryCacheStore(monitors: monitors, overview: overview, lastRefreshAt: now),
+            apnsService: APNsService.shared,
+            clientFactory: { _ in client }
+        )
+        await state.refreshNotificationBoard()
+
+        let scene = try XCTUnwrap(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first)
+        let window = UIWindow(windowScene: scene)
+        window.rootViewController = UIHostingController(rootView: RootView().environmentObject(state).tint(Brand.accent))
+        window.makeKeyAndVisible()
+        try await Task.sleep(for: .seconds(3))
+        try shoot(window, "\(language)-overview")
+
+        let tabs = try XCTUnwrap(find(UITabBarController.self, in: window.rootViewController))
+        for (index, name) in [(1, "monitorings"), (2, "notifications")] {
+            tabs.selectedIndex = index
+            if let selected = tabs.selectedViewController { tabs.delegate?.tabBarController?(tabs, didSelect: selected) }
+            try await Task.sleep(for: .seconds(3))
+            try shoot(window, "\(language)-\(name)")
+            if index == 1, let scroll = scrollView(in: tabs.selectedViewController?.view) {
+                scroll.setContentOffset(CGPoint(x: 0, y: 260), animated: false)
+                try await Task.sleep(for: .seconds(1))
+                try shoot(window, "\(language)-\(name)-scrolled")
+            }
+        }
+    }
+
+    @MainActor
+    private func shoot(_ window: UIWindow, _ name: String) throws {
+        let image = UIGraphicsImageRenderer(bounds: window.bounds).image { _ in
+            window.drawHierarchy(in: window.bounds, afterScreenUpdates: true)
+        }
+        let text = Array(try XCTUnwrap(image.pngData()).base64EncodedString().utf8)
+        let size = 3000
+        let total = (text.count + size - 1) / size
+        for part in 0..<total {
+            let slice = text[(part * size)..<min(text.count, (part + 1) * size)]
+            print("SHOT|\(name)|\(part)|\(total)|\(String(decoding: slice, as: UTF8.self))|END")
+        }
+    }
+
+    @MainActor
+    private func find<T: UIViewController>(_ type: T.Type, in controller: UIViewController?) -> T? {
+        guard let controller else { return nil }
+        if let match = controller as? T { return match }
+        for child in controller.children { if let match = find(type, in: child) { return match } }
+        return nil
+    }
+
+    @MainActor
+    private func scrollView(in view: UIView?) -> UIScrollView? {
+        guard let view else { return nil }
+        if let scroll = view as? UIScrollView, scroll.contentSize.height > scroll.bounds.height { return scroll }
+        for sub in view.subviews { if let match = scrollView(in: sub) { return match } }
+        return nil
     }
 }
