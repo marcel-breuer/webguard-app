@@ -152,10 +152,10 @@ struct WebGuardWidgetView: View {
         }
 
         if entry.snapshot == nil {
-            return "WebGuard, nicht verbunden"
+            return String(localized: "WebGuard, nicht verbunden")
         }
 
-        return "WebGuard, \(monitors.count) Monitorings, \(downCount) Down, \(maintenanceCount) in Wartung"
+        return String(localized: "WebGuard, \(monitors.count) Monitorings, \(downCount) Down, \(maintenanceCount) in Wartung")
     }
 
     private var overviewView: some View {
@@ -165,18 +165,18 @@ struct WebGuardWidgetView: View {
                 .foregroundStyle(WidgetPalette.text)
 
             if entry.snapshot == nil {
-                statusLine(title: "Nicht verbunden", textColor: WidgetPalette.maintenanceText, fillColor: WidgetPalette.maintenanceFill)
+                statusLine(title: String(localized: "Nicht verbunden"), textColor: WidgetPalette.maintenanceText, fillColor: WidgetPalette.maintenanceFill)
             } else if downCount > 0 {
-                statusLine(title: "\(downCount) Down", textColor: WidgetPalette.dangerText, fillColor: WidgetPalette.dangerFill)
+                statusLine(title: String(localized: "\(downCount) Down"), textColor: WidgetPalette.dangerText, fillColor: WidgetPalette.dangerFill)
             } else if maintenanceCount > 0 {
-                statusLine(title: "\(maintenanceCount) Wartung", textColor: WidgetPalette.maintenanceText, fillColor: WidgetPalette.maintenanceFill)
+                statusLine(title: String(localized: "\(maintenanceCount) Wartung"), textColor: WidgetPalette.maintenanceText, fillColor: WidgetPalette.maintenanceFill)
             } else {
-                statusLine(title: "Alle Systeme stabil", textColor: WidgetPalette.successText, fillColor: WidgetPalette.successFill)
+                statusLine(title: String(localized: "Alle Systeme stabil"), textColor: WidgetPalette.successText, fillColor: WidgetPalette.successFill)
             }
 
             HStack(spacing: 12) {
-                metric(value: monitors.count, label: "Monitorings")
-                metric(value: downCount, label: "Down")
+                metric(value: monitors.count, label: String(localized: "Monitorings"))
+                metric(value: downCount, label: String(localized: "Down"))
             }
 
             updatedLabel

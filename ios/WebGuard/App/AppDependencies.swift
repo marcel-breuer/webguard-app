@@ -30,9 +30,9 @@ enum WebGuardConfigurationError: LocalizedError {
     var errorDescription: String? {
         switch self {
         case .missingServerURL:
-            return "Die WebGuard-Serveradresse fehlt in der App-Konfiguration."
+            return String(localized: "Die WebGuard-Serveradresse fehlt in der App-Konfiguration.")
         case .invalidServerURL:
-            return "Die WebGuard-Serveradresse muss eine gueltige HTTPS-URL sein."
+            return String(localized: "Die WebGuard-Serveradresse muss eine gueltige HTTPS-URL sein.")
         }
     }
 }

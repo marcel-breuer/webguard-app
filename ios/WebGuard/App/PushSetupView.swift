@@ -39,7 +39,7 @@ struct PushSetupView: View {
                             await appState.registerForPush()
                         }
                     } label: {
-                        Text(appState.isBusy ? "WIRD REGISTRIERT" : "BENACHRICHTIGUNGEN AKTIVIEREN")
+                        Text(appState.isBusy ? String(localized: "WIRD REGISTRIERT") : String(localized: "BENACHRICHTIGUNGEN AKTIVIEREN"))
                             .font(.system(size: 15, weight: .black, design: .rounded))
                             .frame(maxWidth: .infinity)
                     }

@@ -31,6 +31,9 @@
 		4A0000020000000000000002 /* ModelsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4A0000020000000000000102 /* ModelsTests.swift */; };
 		4A0000010000000010000015 /* OperationsOverviewView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4A0000010000000010000119 /* OperationsOverviewView.swift */; };
 		4A0000010000000020000001 /* AppDependencies.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4A0000010000000020000101 /* AppDependencies.swift */; };
+		4A0000010000000030000001 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 4A0000010000000030000101 /* Localizable.xcstrings */; };
+		4A0000010000000030000002 /* Localizable.xcstrings in Widget Resources */ = {isa = PBXBuildFile; fileRef = 4A0000010000000030000101 /* Localizable.xcstrings */; };
+		4A0000020000000030000003 /* LocalizationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4A0000020000000030000103 /* LocalizationTests.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -82,6 +85,8 @@
 		4A0000020000000000000102 /* ModelsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ModelsTests.swift; sourceTree = "<group>"; };
 		4A0000010000000010000119 /* OperationsOverviewView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OperationsOverviewView.swift; sourceTree = "<group>"; };
 		4A0000010000000020000101 /* AppDependencies.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDependencies.swift; sourceTree = "<group>"; };
+		4A0000010000000030000101 /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
+		4A0000020000000030000103 /* LocalizationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalizationTests.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -127,6 +132,7 @@
 				4A0000010000000000000110 /* Info.plist */,
 				4A0000010000000000000111 /* WebGuard.entitlements */,
 				4A0000010000000000000114 /* PrivacyInfo.xcprivacy */,
+				4A0000010000000030000101 /* Localizable.xcstrings */,
 				4A0000010000000000000303 /* App */,
 				4A000001000000000000010F /* Assets.xcassets */,
 			);
@@ -182,6 +188,7 @@
 			children = (
 				4A0000020000000000000101 /* WebGuardTests.swift */,
 				4A0000020000000000000102 /* ModelsTests.swift */,
+				4A0000020000000030000103 /* LocalizationTests.swift */,
 			);
 			path = WebGuardTests;
 			sourceTree = "<group>";
@@ -271,6 +278,7 @@
 			knownRegions = (
 				en,
 				Base,
+				de,
 			);
 			mainGroup = 4A0000010000000000000300;
 			minimizedProjectReferenceProxies = 1;
@@ -293,6 +301,7 @@
 			files = (
 				4A000001000000000000000F /* Assets.xcassets in Resources */,
 				4A0000010000000000000010 /* PrivacyInfo.xcprivacy in Resources */,
+				4A0000010000000030000001 /* Localizable.xcstrings in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -307,6 +316,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				4A0000010000000030000002 /* Localizable.xcstrings in Widget Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -354,6 +364,7 @@
 			files = (
 				4A0000020000000000000001 /* WebGuardTests.swift in Sources */,
 				4A0000020000000000000002 /* ModelsTests.swift in Sources */,
+				4A0000020000000030000003 /* LocalizationTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -393,6 +404,7 @@
 				INFOPLIST_FILE = WebGuard/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				SDKROOT = iphoneos;
+				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
@@ -408,6 +420,7 @@
 				INFOPLIST_FILE = WebGuard/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				SDKROOT = iphoneos;
+				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
 				VALIDATE_PRODUCT = YES;
@@ -446,6 +459,7 @@
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.marcelbreuer.webguard.tests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;
 				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/WebGuard.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/WebGuard";
 			};
@@ -461,6 +475,7 @@
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.marcelbreuer.webguard.tests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;
 				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/WebGuard.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/WebGuard";
 			};
@@ -478,6 +493,7 @@
 				PRODUCT_BUNDLE_IDENTIFIER = com.marcelbreuer.webguard.widget;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
@@ -495,6 +511,7 @@
 				PRODUCT_BUNDLE_IDENTIFIER = com.marcelbreuer.webguard.widget;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};

@@ -27,9 +27,9 @@ enum APNsServiceError: LocalizedError {
     var errorDescription: String? {
         switch self {
         case .permissionDenied:
-            return "Push-Berechtigung wurde nicht erteilt."
+            return String(localized: "Push-Berechtigung wurde nicht erteilt.")
         case .missingToken:
-            return "APNs hat noch keinen Device Token geliefert."
+            return String(localized: "APNs hat noch keinen Device Token geliefert.")
         }
     }
 }
@@ -107,7 +107,7 @@ final class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCent
     ) -> Bool {
         let acknowledge = UNNotificationAction(
             identifier: "ACKNOWLEDGE_INCIDENT",
-            title: "Bestätigen",
+            title: String(localized: "Bestätigen"),
             options: []
         )
         UNUserNotificationCenter.current().setNotificationCategories([

@@ -33,7 +33,7 @@ struct SettingsView: View {
                             VStack(alignment: .leading, spacing: 4) {
                                 Text("Push aktiv")
                                     .font(.system(size: 17, weight: .black, design: .rounded))
-                                Text(pushEnabled ? "Dieses Gerät ist verbunden" : "Push-Berechtigung nicht aktiv")
+                                Text(pushEnabled ? String(localized: "Dieses Gerät ist verbunden") : String(localized: "Push-Berechtigung nicht aktiv"))
                                     .font(.system(size: 15, design: .rounded))
                                     .foregroundStyle(Brand.mutedText)
                             }
@@ -60,9 +60,9 @@ struct SettingsView: View {
                             .font(.system(size: 20, weight: .black, design: .rounded))
                             .foregroundStyle(Brand.text)
                             .padding(.bottom, 18)
-                        DetailField(label: "Push-Gerät", value: appState.session?.deviceID == nil ? "Nicht registriert" : "Registriert")
+                        DetailField(label: String(localized: "Push-Gerät"), value: appState.session?.deviceID == nil ? String(localized: "Nicht registriert") : String(localized: "Registriert"))
                         Divider().background(Brand.border)
-                        DetailField(label: "Zustellung", value: pushEnabled ? "Für dieses Gerät aktiviert" : "Für dieses Gerät deaktiviert")
+                        DetailField(label: String(localized: "Zustellung"), value: pushEnabled ? String(localized: "Für dieses Gerät aktiviert") : String(localized: "Für dieses Gerät deaktiviert"))
                     }
                     .webGuardCard()
 
@@ -100,7 +100,7 @@ struct SettingsView: View {
                             .font(.system(size: 20, weight: .black, design: .rounded))
                             .foregroundStyle(Brand.text)
                             .padding(.bottom, 18)
-                        DetailField(label: "Device ID", value: appState.session?.deviceID ?? "-")
+                        DetailField(label: String(localized: "Device ID"), value: appState.session?.deviceID ?? "-")
                     }
                     .webGuardCard()
 
@@ -137,7 +137,7 @@ private struct QuietHoursSettingsCard: View {
     @EnvironmentObject private var appState: AppState
     @State private var draft: QuietHours?
     private let channelNames = [
-        ("mobile_push", "App-Push"), ("email", "E-Mail"), ("slack", "Slack"), ("telegram", "Telegram"),
+        ("mobile_push", String(localized: "App-Push")), ("email", String(localized: "E-Mail")), ("slack", "Slack"), ("telegram", "Telegram"),
         ("discord", "Discord"), ("teams", "Microsoft Teams"), ("webhook", "Webhook")
     ]
 
@@ -232,7 +232,7 @@ private struct QuietHoursSettingsCard: View {
                     if await appState.saveQuietHours(value) { draft = appState.quietHours }
                 }
             } label: {
-                Text(appState.isSavingQuietHours ? "Wird gespeichert" : "Speichern")
+                Text(appState.isSavingQuietHours ? String(localized: "Wird gespeichert") : String(localized: "Speichern"))
                     .font(.system(size: 15, weight: .bold, design: .rounded))
                     .frame(maxWidth: .infinity)
             }
@@ -317,11 +317,11 @@ struct MonitoringNotificationPreferenceRow: View {
     }
 
     private var preferenceDescription: String {
-        guard let preference else { return "Wird geladen" }
-        let state = preference.notificationOnFailure ? "Vorfälle aktiviert" : "Vorfälle stummgeschaltet"
-        let source = preference.source == "team_member" ? "Team-Vorgabe" : "Eigene Vorgabe"
-        let channels = preference.notificationChannels.isEmpty ? "keine Kanäle" : preference.notificationChannels.joined(separator: ", ")
-        return "\(state) · \(source) · \(channels) · SSL ab \(preference.sslExpiryWarningDays) Tagen"
+        guard let preference else { return String(localized: "Wird geladen") }
+        let state = preference.notificationOnFailure ? String(localized: "Vorfälle aktiviert") : String(localized: "Vorfälle stummgeschaltet")
+        let source = preference.source == "team_member" ? String(localized: "Team-Vorgabe") : String(localized: "Eigene Vorgabe")
+        let channels = preference.notificationChannels.isEmpty ? String(localized: "keine Kanäle") : preference.notificationChannels.joined(separator: ", ")
+        return String(localized: "\(state) · \(source) · \(channels) · SSL ab \(preference.sslExpiryWarningDays) Tagen")
     }
 }
 

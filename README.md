@@ -15,6 +15,7 @@ The app is written in SwiftUI. It uses the Apple Push Notification service (APNs
 - Recent events stored on the device
 - Home Screen widget
 - Layouts for iPhone and iPad
+- German and English, following the device language
 
 The app requires an account on a WebGuard server.
 

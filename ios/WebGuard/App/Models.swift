@@ -690,7 +690,7 @@ enum MonitoringCalendarPresentation {
             return dateKey
         }
 
-        return formatter(format: "EEEE, d. MMMM yyyy", locale: Locale(identifier: "de_DE")).string(from: date)
+        return localizedFormatter(template: "EEEEdMMMMyyyy").string(from: date)
     }
 
     static func dayNumber(for dateKey: String) -> String {
@@ -698,7 +698,7 @@ enum MonitoringCalendarPresentation {
             return String(dateKey.suffix(2))
         }
 
-        return formatter(format: "d", locale: Locale(identifier: "de_DE")).string(from: date)
+        return formatter(format: "d", locale: .current).string(from: date)
     }
 
     static func monthTitle(for monthKey: String) -> String {
@@ -706,25 +706,31 @@ enum MonitoringCalendarPresentation {
             return monthKey
         }
 
-        return formatter(format: "LLLL yyyy", locale: Locale(identifier: "de_DE")).string(from: date)
+        return localizedFormatter(template: "MMMMyyyy").string(from: date)
     }
 
     static func statusLabel(for uptimePercentage: Double?) -> String {
         guard let uptimePercentage else {
-            return "Keine Daten"
+            return String(localized: "Keine Daten")
         }
 
         if uptimePercentage >= 99.9 {
-            return "Stabil"
+            return String(localized: "Stabil")
         }
         if uptimePercentage >= 95 {
-            return "Eingeschränkt"
+            return String(localized: "Eingeschränkt")
         }
-        return "Ausfallrisiko"
+        return String(localized: "Ausfallrisiko")
     }
 
     private static func date(from dateKey: String) -> Date? {
         formatter(format: "yyyy-MM-dd", locale: Locale(identifier: "en_US_POSIX")).date(from: dateKey)
+    }
+
+    private static func localizedFormatter(template: String) -> DateFormatter {
+        let formatter = formatter(format: "", locale: .current)
+        formatter.setLocalizedDateFormatFromTemplate(template)
+        return formatter
     }
 
     private static func formatter(format: String, locale: Locale) -> DateFormatter {
@@ -1667,9 +1673,9 @@ enum MaintenanceWindowState: Equatable {
     var title: String {
         switch self {
         case .active:
-            return "Aktiv"
+            return String(localized: "Aktiv")
         case .upcoming:
-            return "Geplant"
+            return String(localized: "Geplant")
         }
     }
 }

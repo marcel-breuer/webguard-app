@@ -173,7 +173,7 @@ final class AppState: ObservableObject {
     func signIn(email: String, password: String) async {
         guard !email.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty,
               !password.isEmpty else {
-            alert = AppAlert(message: "E-Mail und Passwort sind erforderlich.")
+            alert = AppAlert(message: String(localized: "E-Mail und Passwort sind erforderlich."))
             return
         }
 
@@ -289,7 +289,7 @@ final class AppState: ObservableObject {
             next.lastTokenRefreshAt = Date()
             persist(next)
         } catch WebGuardAPIError.forbidden {
-            present(message: "Push-Benachrichtigungen sind für dieses Konto nicht verfügbar. Du kannst WebGuard ohne Push nutzen.")
+            present(message: String(localized: "Push-Benachrichtigungen sind für dieses Konto nicht verfügbar. Du kannst WebGuard ohne Push nutzen."))
         } catch {
             show(error)
         }
@@ -1154,7 +1154,7 @@ final class AppState: ObservableObject {
             id: "local-\(event.notificationID)",
             eventType: event.eventType,
             severity: event.severity,
-            message: event.isFlapping == true ? "FLAPPING" : (event.eventType == "recovery" ? "Wiederhergestellt" : "Push-Benachrichtigung empfangen"),
+            message: event.isFlapping == true ? "FLAPPING" : (event.eventType == "recovery" ? String(localized: "Wiederhergestellt") : String(localized: "Push-Benachrichtigung empfangen")),
             occurredAt: event.occurredAt,
             read: false,
             deliveryStatus: "unknown",

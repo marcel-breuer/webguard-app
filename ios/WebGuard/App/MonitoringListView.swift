@@ -44,7 +44,7 @@ struct MonitoringListView: View {
 
     private var tagFilterLabel: String {
         let names = availableTags.filter { selectedTagIDs.contains($0.id) }.map(\.name)
-        return names.isEmpty ? "Tags" : names.joined(separator: ", ")
+        return names.isEmpty ? String(localized: "Tags") : names.joined(separator: ", ")
     }
 
     private var maintenanceMonitors: [KnownMonitor] {
@@ -98,13 +98,13 @@ struct MonitoringListView: View {
                     .pickerStyle(.segmented)
 
                     LazyVGrid(columns: [GridItem(.adaptive(minimum: 160), spacing: 10)], spacing: 10) {
-                        MetricTile(label: "Up", value: count(.up), color: Brand.successText)
-                        MetricTile(label: "Maintenance", value: count(.maintenance), color: Brand.maintenanceText)
-                        MetricTile(label: "Down", value: count(.down), color: Brand.dangerText)
-                        MetricTile(label: "Gesamt", value: appState.monitors.count, color: Brand.text)
+                        MetricTile(label: String(localized: "Up"), value: count(.up), color: Brand.successText)
+                        MetricTile(label: String(localized: "Maintenance"), value: count(.maintenance), color: Brand.maintenanceText)
+                        MetricTile(label: String(localized: "Down"), value: count(.down), color: Brand.dangerText)
+                        MetricTile(label: String(localized: "Gesamt"), value: appState.monitors.count, color: Brand.text)
                     }
 
-                    FormTextField(title: "Suchen", text: $query)
+                    FormTextField(title: String(localized: "Suchen"), text: $query)
                         .accessibilityIdentifier(WebGuardAccessibilityID.monitoringSearch)
 
                     if !availableTags.isEmpty {
@@ -138,7 +138,7 @@ struct MonitoringListView: View {
                                     .contentShape(Rectangle())
                             }
                             .accessibilityLabel("Nach Tags filtern")
-                            .accessibilityValue(selectedTagIDs.isEmpty ? "Kein Tag ausgewählt" : tagFilterLabel)
+                            .accessibilityValue(selectedTagIDs.isEmpty ? String(localized: "Kein Tag ausgewählt") : tagFilterLabel)
                             .accessibilityIdentifier(WebGuardAccessibilityID.monitoringTagFilter)
                         }
                     }
@@ -211,7 +211,7 @@ struct MonitoringListView: View {
             appState.pendingMonitoringID = nil
         } else {
             appState.pendingMonitoringID = nil
-            appState.present(message: "Das Monitoring aus der Benachrichtigung ist nicht mehr verfügbar.")
+            appState.present(message: String(localized: "Das Monitoring aus der Benachrichtigung ist nicht mehr verfügbar."))
         }
     }
 
@@ -221,10 +221,10 @@ struct MonitoringListView: View {
 
     private var emptyStateMessage: String {
         if appState.monitors.isEmpty && appState.isOffline {
-            return "Keine Verbindung. Cached Monitorings sind noch nicht verfügbar."
+            return String(localized: "Keine Verbindung. Cached Monitorings sind noch nicht verfügbar.")
         }
 
-        return "Keine Monitorings gefunden."
+        return String(localized: "Keine Monitorings gefunden.")
     }
 }
 
@@ -233,22 +233,22 @@ struct MonitoringFreshnessBanner: View {
 
     private var title: String {
         if appState.isOffline {
-            return "Offline"
+            return String(localized: "Offline")
         }
 
         if appState.isMonitoringDataStale {
-            return "Daten möglicherweise veraltet"
+            return String(localized: "Daten möglicherweise veraltet")
         }
 
-        return "Monitoring-Daten aktuell"
+        return String(localized: "Monitoring-Daten aktuell")
     }
 
     private var message: String {
         guard let lastRefresh = appState.lastMonitoringRefreshAt else {
-            return "Noch keine erfolgreiche Synchronisierung."
+            return String(localized: "Noch keine erfolgreiche Synchronisierung.")
         }
 
-        return "Zuletzt synchronisiert \(lastRefresh.formatted(date: .abbreviated, time: .shortened))"
+        return String(localized: "Zuletzt synchronisiert \(lastRefresh.formatted(date: .abbreviated, time: .shortened))")
     }
 
     private var iconName: String {
@@ -405,7 +405,7 @@ private struct MaintenanceWindowRow: View {
             }
 
             if let from = monitor.maintenanceFrom {
-                DetailField(label: "Zeitraum", value: maintenancePeriod(from: from, until: monitor.maintenanceUntil))
+                DetailField(label: String(localized: "Zeitraum"), value: maintenancePeriod(from: from, until: monitor.maintenanceUntil))
             }
         }
         .webGuardCard()
@@ -415,7 +415,7 @@ private struct MaintenanceWindowRow: View {
         let start = from.formatted(date: .abbreviated, time: .shortened)
 
         guard let until else {
-            return "Ab \(start)"
+            return String(localized: "Ab \(start)")
         }
 
         return "\(start) – \(until.formatted(date: .abbreviated, time: .shortened))"
@@ -473,7 +473,7 @@ struct MonitoringDetailView: View {
                             label: detail?.data.currentCheck.statusLabel
                                 ?? detail?.data.currentCheck.status
                                 ?? monitor.status
-                                ?? "Unknown"
+                                ?? String(localized: "Unknown")
                         )
                     }
 
@@ -491,7 +491,7 @@ struct MonitoringDetailView: View {
                         hasStaleSections: detail.meta.sections.values.contains { $0.state == .stale }
                     )
                 } else if appState.isOffline {
-                    DetailUnavailableCard(message: "Keine Verbindung und keine zwischengespeicherten Diagnosedaten für dieses Monitoring.")
+                    DetailUnavailableCard(message: String(localized: "Keine Verbindung und keine zwischengespeicherten Diagnosedaten für dieses Monitoring."))
                 }
 
                 if let detail {
@@ -507,7 +507,7 @@ struct MonitoringDetailView: View {
 
                         if let from = monitor.maintenanceFrom {
                             DetailField(
-                                label: "Zeitraum",
+                                label: String(localized: "Zeitraum"),
                                 value: maintenancePeriod(from: from, until: monitor.maintenanceUntil)
                             )
                         }
@@ -526,7 +526,7 @@ struct MonitoringDetailView: View {
                         .foregroundStyle(Brand.text)
 
                     DetailField(
-                        label: "Letzte Prüfung",
+                        label: String(localized: "Letzte Prüfung"),
                         value: monitor.lastSeenAt.formatted(date: .abbreviated, time: .shortened)
                     )
 
@@ -540,7 +540,7 @@ struct MonitoringDetailView: View {
                         }
                     } label: {
                         Label(
-                            isRefreshing ? "Wird aktualisiert" : "Status aktualisieren",
+                            isRefreshing ? String(localized: "Wird aktualisiert") : String(localized: "Status aktualisieren"),
                             systemImage: "arrow.clockwise"
                         )
                         .font(.system(size: 15, weight: .bold, design: .rounded))
@@ -613,7 +613,7 @@ struct MonitoringDetailView: View {
         let start = from.formatted(date: .abbreviated, time: .shortened)
 
         guard let until else {
-            return "Ab \(start)"
+            return String(localized: "Ab \(start)")
         }
 
         return "\(start) – \(until.formatted(date: .abbreviated, time: .shortened))"
@@ -621,18 +621,18 @@ struct MonitoringDetailView: View {
 
     @ViewBuilder
     private func serverDetailSections(_ detail: MobileMonitoringDetailResponse) -> some View {
-        DetailSectionCard(title: "Aktueller Check", section: detail.meta.sections["current_check"]) {
+        DetailSectionCard(title: String(localized: "Aktueller Check"), section: detail.meta.sections["current_check"]) {
             DetailField(
-                label: "Letzte Prüfung",
-                value: detail.data.currentCheck.checkedAt?.formatted(date: .abbreviated, time: .shortened) ?? "Nicht verfügbar"
+                label: String(localized: "Letzte Prüfung"),
+                value: detail.data.currentCheck.checkedAt?.formatted(date: .abbreviated, time: .shortened) ?? String(localized: "Nicht verfügbar")
             )
             if let responseTime = detail.data.currentCheck.responseTime {
-                DetailField(label: "Antwortzeit", value: "\(Int(responseTime)) ms")
+                DetailField(label: String(localized: "Antwortzeit"), value: "\(Int(responseTime)) ms")
             }
             Button {
                 Task { await refreshDetail() }
             } label: {
-                Label(isRefreshing ? "Wird aktualisiert" : "Diagnose aktualisieren", systemImage: "arrow.clockwise")
+                Label(isRefreshing ? String(localized: "Wird aktualisiert") : String(localized: "Diagnose aktualisieren"), systemImage: "arrow.clockwise")
                     .font(.system(size: 15, weight: .bold, design: .rounded))
                     .frame(maxWidth: .infinity)
             }
@@ -651,27 +651,27 @@ struct MonitoringDetailView: View {
             PerformanceStatusCard(performance: performance, section: detail.meta.sections["performance"])
         }
 
-        DetailSectionCard(title: "Verfügbarkeit (30 Tage)", section: detail.meta.sections["availability"]) {
+        DetailSectionCard(title: String(localized: "Verfügbarkeit (30 Tage)"), section: detail.meta.sections["availability"]) {
             if detail.data.availability.hasData {
                 HStack(spacing: 10) {
-                    AvailabilityMetric(label: "Verfügbar", value: detail.data.availability.uptime.percentage, color: Brand.successText)
-                    AvailabilityMetric(label: "Ausfall", value: detail.data.availability.downtime.percentage, color: Brand.dangerText)
-                    AvailabilityMetric(label: "Unbekannt", value: detail.data.availability.unknown.percentage, color: Brand.maintenanceText)
+                    AvailabilityMetric(label: String(localized: "Verfügbar"), value: detail.data.availability.uptime.percentage, color: Brand.successText)
+                    AvailabilityMetric(label: String(localized: "Ausfall"), value: detail.data.availability.downtime.percentage, color: Brand.dangerText)
+                    AvailabilityMetric(label: String(localized: "Unbekannt"), value: detail.data.availability.unknown.percentage, color: Brand.maintenanceText)
                 }
-                DetailField(label: "Vorfälle", value: "\(detail.data.availability.downtime.incidentsCount ?? detail.data.incidents.count)")
+                DetailField(label: String(localized: "Vorfälle"), value: "\(detail.data.availability.downtime.incidentsCount ?? detail.data.incidents.count)")
             } else {
-                DetailUnavailableCard(message: "Für den gewählten Zeitraum liegen noch keine Verfügbarkeitsdaten vor.")
+                DetailUnavailableCard(message: String(localized: "Für den gewählten Zeitraum liegen noch keine Verfügbarkeitsdaten vor."))
             }
         }
 
-        DetailSectionCard(title: "Antwortzeiten", section: detail.meta.sections["response_times"]) {
+        DetailSectionCard(title: String(localized: "Antwortzeiten"), section: detail.meta.sections["response_times"]) {
             ResponseTimeChart(points: detail.data.responseTimes.data)
             if let average = detail.data.responseTimes.aggregated.avg {
-                DetailField(label: "Durchschnitt", value: "\(Int(average)) ms")
+                DetailField(label: String(localized: "Durchschnitt"), value: "\(Int(average)) ms")
             }
         }
 
-        DetailSectionCard(title: "Vorfälle", section: detail.meta.sections["incidents"]) {
+        DetailSectionCard(title: String(localized: "Vorfälle"), section: detail.meta.sections["incidents"]) {
             if detail.data.incidents.isEmpty {
                 Text("Für den gewählten Zeitraum liegen keine Vorfälle vor.")
                     .font(.system(size: 15, design: .rounded))
@@ -686,7 +686,7 @@ struct MonitoringDetailView: View {
             }
 
             if detail.meta.incidents.hasMore {
-                Button(isLoadingMoreIncidents ? "Weitere Vorfälle werden geladen" : "Weitere Vorfälle laden") {
+                Button(isLoadingMoreIncidents ? String(localized: "Weitere Vorfälle werden geladen") : String(localized: "Weitere Vorfälle laden")) {
                     Task { await loadMoreIncidents() }
                 }
                 .font(.system(size: 15, weight: .bold, design: .rounded))
@@ -696,7 +696,7 @@ struct MonitoringDetailView: View {
             }
         }
 
-        DetailSectionCard(title: "Wartung", section: detail.meta.sections["maintenance"]) {
+        DetailSectionCard(title: String(localized: "Wartung"), section: detail.meta.sections["maintenance"]) {
             if detail.data.maintenance.active {
                 Label("Dieses Monitoring befindet sich in einem aktiven Wartungsfenster.", systemImage: "wrench.and.screwdriver.fill")
                     .foregroundStyle(Brand.maintenanceText)
@@ -708,18 +708,18 @@ struct MonitoringDetailView: View {
                     .foregroundStyle(Brand.mutedText)
             }
             if let startsAt = detail.data.maintenance.startsAt {
-                DetailField(label: "Beginn", value: startsAt.formatted(date: .abbreviated, time: .shortened))
+                DetailField(label: String(localized: "Beginn"), value: startsAt.formatted(date: .abbreviated, time: .shortened))
             }
             if let endsAt = detail.data.maintenance.endsAt {
-                DetailField(label: "Ende", value: endsAt.formatted(date: .abbreviated, time: .shortened))
+                DetailField(label: String(localized: "Ende"), value: endsAt.formatted(date: .abbreviated, time: .shortened))
             }
         }
 
-        DetailSectionCard(title: "Zertifikat und Domain", section: detail.meta.sections["ssl"]) {
+        DetailSectionCard(title: String(localized: "Zertifikat und Domain"), section: detail.meta.sections["ssl"]) {
             CertificateAndDomainDetail(ssl: detail.data.ssl, domain: detail.data.domain, domainSection: detail.meta.sections["domain"])
         }
 
-        DetailSectionCard(title: "Uptime-Kalender", section: detail.meta.sections["uptime_calendar"]) {
+        DetailSectionCard(title: String(localized: "Uptime-Kalender"), section: detail.meta.sections["uptime_calendar"]) {
             UptimeCalendarPreview(months: detail.data.uptimeCalendar)
         }
     }
@@ -760,7 +760,7 @@ private struct PerformanceStatusCard: View {
     let section: MobileMonitoringDetailSection?
 
     var body: some View {
-        DetailSectionCard(title: "Performance", section: resolvedSection) {
+        DetailSectionCard(title: String(localized: "Performance"), section: resolvedSection) {
             HStack(spacing: 10) {
                 Image(systemName: statusIcon)
                     .foregroundStyle(statusColor)
@@ -779,10 +779,10 @@ private struct PerformanceStatusCard: View {
             }
 
             if let consecutiveBreaches = performance.consecutiveBreaches {
-                DetailField(label: "Aufeinanderfolgende Verletzungen", value: "\(consecutiveBreaches)")
+                DetailField(label: String(localized: "Aufeinanderfolgende Verletzungen"), value: "\(consecutiveBreaches)")
             }
             if let degradedAt = performance.degradedAt {
-                DetailField(label: "Degradiert seit", value: degradedAt.formatted(date: .abbreviated, time: .shortened))
+                DetailField(label: String(localized: "Degradiert seit"), value: degradedAt.formatted(date: .abbreviated, time: .shortened))
             }
         }
         .accessibilityIdentifier(WebGuardAccessibilityID.monitoringPerformance)
@@ -802,17 +802,17 @@ private struct PerformanceStatusCard: View {
 
     private var statusTitle: String {
         switch performance.status?.lowercased() {
-        case "degraded": return "Performance beeinträchtigt"
-        case "healthy", "recovered": return "Performance normal"
-        default: return "Performance-Status unbekannt"
+        case "degraded": return String(localized: "Performance beeinträchtigt")
+        case "healthy", "recovered": return String(localized: "Performance normal")
+        default: return String(localized: "Performance-Status unbekannt")
         }
     }
 
     private var statusDescription: String {
         switch performance.status?.lowercased() {
-        case "degraded": return "Grenzwerte werden aktuell überschritten."
-        case "healthy", "recovered": return "Keine aktuelle Degradation erkannt."
-        default: return "Der Server hat keinen auswertbaren Status geliefert."
+        case "degraded": return String(localized: "Grenzwerte werden aktuell überschritten.")
+        case "healthy", "recovered": return String(localized: "Keine aktuelle Degradation erkannt.")
+        default: return String(localized: "Der Server hat keinen auswertbaren Status geliefert.")
         }
     }
 
@@ -838,29 +838,29 @@ private struct ServerHealthTelemetryCard: View {
     let section: MobileMonitoringDetailSection?
 
     var body: some View {
-        DetailSectionCard(title: "Server-Health", section: resolvedSection) {
+        DetailSectionCard(title: String(localized: "Server-Health"), section: resolvedSection) {
             if let telemetry {
                 LazyVGrid(columns: [GridItem(.adaptive(minimum: 130))], alignment: .leading, spacing: 14) {
                     ServerHealthMetric(
-                        label: "CPU",
+                        label: String(localized: "CPU"),
                         value: latestSample?.cpuUsagePercent,
                         threshold: telemetry.thresholds?.cpuUsagePercent,
                         unit: "%"
                     )
                     ServerHealthMetric(
-                        label: "RAM",
+                        label: String(localized: "RAM"),
                         value: latestSample?.ramUsagePercent,
                         threshold: telemetry.thresholds?.ramUsagePercent,
                         unit: "%"
                     )
                     ServerHealthMetric(
-                        label: "Storage",
+                        label: String(localized: "Storage"),
                         value: latestSample?.storageUsagePercent,
                         threshold: telemetry.thresholds?.storageUsagePercent,
                         unit: "%"
                     )
                     ServerHealthMetric(
-                        label: "Load / CPU",
+                        label: String(localized: "Load / CPU"),
                         value: latestSample?.normalizedLoad,
                         threshold: telemetry.thresholds?.loadPerCPU,
                         unit: ""
@@ -868,10 +868,10 @@ private struct ServerHealthTelemetryCard: View {
                 }
 
                 if let checkedAt = latestSample?.checkedAt {
-                    DetailField(label: "Letzte Messung", value: checkedAt.formatted(date: .abbreviated, time: .shortened))
+                    DetailField(label: String(localized: "Letzte Messung"), value: checkedAt.formatted(date: .abbreviated, time: .shortened))
                 }
             } else {
-                DetailUnavailableCard(message: "Für dieses Server-Monitoring liegen keine Health-Messwerte vor.")
+                DetailUnavailableCard(message: String(localized: "Für dieses Server-Monitoring liegen keine Health-Messwerte vor."))
             }
         }
         .accessibilityIdentifier(WebGuardAccessibilityID.monitoringServerHealth)
@@ -911,10 +911,10 @@ private struct ServerHealthMetric: View {
                         .foregroundStyle(Brand.degradedText)
                 }
             }
-            Text(value.map { metricValue($0) } ?? "Keine Daten")
+            Text(value.map { metricValue($0) } ?? String(localized: "Keine Daten"))
                 .font(.system(size: 18, weight: .black, design: .rounded))
                 .foregroundStyle(isWarning == true ? Brand.degradedText : value == nil ? Brand.maintenanceText : Brand.text)
-            Text(threshold.map { "Schwelle \(metricValue($0))" } ?? "Schwelle nicht verfügbar")
+            Text(threshold.map { String(localized: "Schwelle \(metricValue($0))") } ?? String(localized: "Schwelle nicht verfügbar"))
                 .font(.system(size: 11, design: .rounded))
                 .foregroundStyle(Brand.mutedText)
         }
@@ -928,10 +928,10 @@ private struct ServerHealthMetric: View {
     }
 
     private var accessibilityText: String {
-        let current = value.map { metricValue($0) } ?? "keine Daten"
-        let limit = threshold.map { metricValue($0) } ?? "nicht verfügbar"
-        let state = isWarning == true ? ", Warnung" : ""
-        return "\(label): \(current), Schwelle \(limit)\(state)"
+        let current = value.map { metricValue($0) } ?? String(localized: "keine Daten")
+        let limit = threshold.map { metricValue($0) } ?? String(localized: "nicht verfügbar")
+        let state = isWarning == true ? String(localized: ", Warnung") : ""
+        return String(localized: "\(label): \(current), Schwelle \(limit)\(state)")
     }
 }
 
@@ -941,7 +941,7 @@ private struct DetailFreshnessBanner: View {
     let hasStaleSections: Bool
 
     var body: some View {
-        let title = isOffline ? "Offline – gespeicherte Diagnosedaten" : hasStaleSections ? "Teilweise veraltete Diagnosedaten" : "Diagnosedaten aktuell"
+        let title = isOffline ? String(localized: "Offline – gespeicherte Diagnosedaten") : hasStaleSections ? String(localized: "Teilweise veraltete Diagnosedaten") : String(localized: "Diagnosedaten aktuell")
         let color = isOffline ? Brand.dangerText : hasStaleSections ? Brand.degradedText : Brand.successText
 
         Label(title, systemImage: isOffline ? "wifi.slash" : hasStaleSections ? "clock.badge.exclamationmark" : "checkmark.circle.fill")
@@ -990,10 +990,10 @@ private struct SectionStateBadge: View {
 
     private func label(for state: MobileMonitoringDetailSectionState) -> String {
         switch state {
-        case .current: return "Aktuell"
-        case .stale: return "Veraltet"
-        case .empty: return "Keine Daten"
-        case .unavailable: return "Nicht verfügbar"
+        case .current: return String(localized: "Aktuell")
+        case .stale: return String(localized: "Veraltet")
+        case .empty: return String(localized: "Keine Daten")
+        case .unavailable: return String(localized: "Nicht verfügbar")
         }
     }
 
@@ -1047,7 +1047,7 @@ private struct ResponseTimeChart: View {
 
     var body: some View {
         if points.isEmpty {
-            DetailUnavailableCard(message: "Für den gewählten Zeitraum liegen keine Antwortzeitmessungen vor.")
+            DetailUnavailableCard(message: String(localized: "Für den gewählten Zeitraum liegen keine Antwortzeitmessungen vor."))
         } else {
             let displayed = Array(points.suffix(12))
             let maximum = max(displayed.compactMap(\.avg).max() ?? 1, 1)
@@ -1088,7 +1088,7 @@ private struct ServerIncidentRow: View {
             Image(systemName: incident.upAt == nil ? "exclamationmark.triangle.fill" : "checkmark.circle.fill")
                 .foregroundStyle(incident.upAt == nil ? Brand.dangerText : Brand.successText)
             VStack(alignment: .leading, spacing: 3) {
-                Text(incident.upAt == nil ? "Aktiver Vorfall" : "Wiederhergestellt")
+                Text(incident.upAt == nil ? String(localized: "Aktiver Vorfall") : String(localized: "Wiederhergestellt"))
                     .font(.system(size: 16, weight: .bold, design: .rounded))
                     .foregroundStyle(Brand.text)
                 Text("Beginn \(incident.downAt.formatted(date: .abbreviated, time: .shortened))")
@@ -1101,7 +1101,7 @@ private struct ServerIncidentRow: View {
                 }
                 if incident.upAt == nil, let acknowledgement = workspace?.acknowledgement {
                     if let acknowledgedAt = acknowledgement.acknowledgedAt {
-                        Text(acknowledgement.acknowledgedBy.map { "Bestätigt von \($0)" } ?? "Bestätigt · \(acknowledgedAt.formatted(date: .omitted, time: .shortened))")
+                        Text(acknowledgement.acknowledgedBy.map { String(localized: "Bestätigt von \($0)") } ?? String(localized: "Bestätigt · \(acknowledgedAt.formatted(date: .omitted, time: .shortened))"))
                             .font(.system(size: 13, weight: .medium, design: .rounded))
                             .foregroundStyle(Brand.successText)
                             .accessibilityIdentifier(incident.incidentID.map(WebGuardAccessibilityID.incidentAcknowledgement) ?? "webguard.monitorings.incident.acknowledgement")
@@ -1144,18 +1144,18 @@ private struct CertificateAndDomainDetail: View {
 
     var body: some View {
         if ssl == nil && domain == nil {
-            DetailUnavailableCard(message: "Für dieses Monitoring sind keine Zertifikats- oder Domaindaten verfügbar.")
+            DetailUnavailableCard(message: String(localized: "Für dieses Monitoring sind keine Zertifikats- oder Domaindaten verfügbar."))
         } else {
             if let ssl {
-                DetailField(label: "Zertifikat", value: ssl.valid == true ? "Gültig" : ssl.valid == false ? "Ungültig" : "Unbekannt")
+                DetailField(label: String(localized: "Zertifikat"), value: ssl.valid == true ? String(localized: "Gültig") : ssl.valid == false ? String(localized: "Ungültig") : String(localized: "Unbekannt"))
                 if let expiration = ssl.expiration {
-                    DetailField(label: "Zertifikat läuft ab", value: expiration.formatted(date: .abbreviated, time: .shortened))
+                    DetailField(label: String(localized: "Zertifikat läuft ab"), value: expiration.formatted(date: .abbreviated, time: .shortened))
                 }
             }
             if let domain {
-                DetailField(label: "Domain", value: domain.valid == true ? "Gültig" : domain.valid == false ? "Ungültig" : "Unbekannt")
+                DetailField(label: String(localized: "Domain"), value: domain.valid == true ? String(localized: "Gültig") : domain.valid == false ? String(localized: "Ungültig") : String(localized: "Unbekannt"))
                 if let expiresAt = domain.expiresAt {
-                    DetailField(label: "Domain läuft ab", value: expiresAt.formatted(date: .abbreviated, time: .shortened))
+                    DetailField(label: String(localized: "Domain läuft ab"), value: expiresAt.formatted(date: .abbreviated, time: .shortened))
                 }
             } else if domainSection?.state == .unavailable {
                 Text("Domaindaten nicht verfügbar.")
@@ -1206,7 +1206,7 @@ private struct UptimeCalendarPreview: View {
 
     var body: some View {
         if sortedMonths.isEmpty {
-            DetailUnavailableCard(message: "Noch keine Kalendermonate mit Einträgen verfügbar.")
+            DetailUnavailableCard(message: String(localized: "Noch keine Kalendermonate mit Einträgen verfügbar."))
         } else {
             VStack(alignment: .leading, spacing: 14) {
                 HStack(spacing: 12) {
@@ -1219,7 +1219,7 @@ private struct UptimeCalendarPreview: View {
                     .disabled(!canSelectMonth(offset: -1))
                     .accessibilityLabel("Vorheriger Monat")
 
-                    Text(selectedMonth.map { MonitoringCalendarPresentation.monthTitle(for: $0.key) } ?? "Kalender")
+                    Text(selectedMonth.map { MonitoringCalendarPresentation.monthTitle(for: $0.key) } ?? String(localized: "Kalender"))
                         .font(.system(size: 17, weight: .bold, design: .rounded))
                         .foregroundStyle(Brand.text)
                         .frame(maxWidth: .infinity)
@@ -1316,7 +1316,7 @@ private struct UptimeCalendarPreview: View {
     }
 
     private func accessibilityLabel(for day: MobileMonitoringCalendarDay) -> String {
-        let uptime = day.uptimePercentage.map { String(format: "%.2f Prozent verfügbar", $0) } ?? "keine Daten"
+        let uptime = day.uptimePercentage.map { String(localized: "\($0.formatted(.number.precision(.fractionLength(2)))) Prozent verfügbar") } ?? String(localized: "keine Daten")
         return "\(MonitoringCalendarPresentation.dayTitle(for: day.date)): \(uptime), \(MonitoringCalendarPresentation.statusLabel(for: day.uptimePercentage))"
     }
 
@@ -1338,7 +1338,7 @@ private struct UptimeCalendarDayDetail: View {
                 .foregroundStyle(Brand.text)
 
             if let uptime = day.uptimePercentage {
-                Text(String(format: "%.2f Prozent verfügbar", uptime))
+                Text("\(uptime.formatted(.number.precision(.fractionLength(2)))) Prozent verfügbar")
                     .font(.system(size: 15, design: .rounded))
                     .foregroundStyle(Brand.text)
                 Text(MonitoringCalendarPresentation.statusLabel(for: uptime))
@@ -1371,7 +1371,7 @@ private struct IncidentTimelineRow: View {
                 .foregroundStyle(event.isFlapping == true ? Brand.degradedText : (isRecovery ? Brand.successText : Brand.dangerText))
 
             VStack(alignment: .leading, spacing: 4) {
-                Text(event.isFlapping == true ? "Instabil" : (isRecovery ? "Wiederhergestellt" : "Vorfall"))
+                Text(event.isFlapping == true ? String(localized: "Instabil") : (isRecovery ? String(localized: "Wiederhergestellt") : String(localized: "Vorfall")))
                     .font(.system(size: 16, weight: .bold, design: .rounded))
                     .foregroundStyle(Brand.text)
                 Text(event.occurredAt.formatted(date: .abbreviated, time: .shortened))
@@ -1571,7 +1571,7 @@ private struct MonitoringGroupEditorView: View {
                 .listRowBackground(WebGuardPanelSurface(cornerRadius: Brand.insetRadius))
             }
             .webGuardScreen()
-            .navigationTitle(group == nil ? "Gruppe erstellen" : "Gruppe bearbeiten")
+            .navigationTitle(group == nil ? String(localized: "Gruppe erstellen") : String(localized: "Gruppe bearbeiten"))
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) { Button("Abbrechen") { dismiss() } }
                 ToolbarItem(placement: .confirmationAction) {
@@ -1681,11 +1681,11 @@ private struct MonitoringEditorView: View {
                 .listRowBackground(WebGuardPanelSurface(cornerRadius: Brand.insetRadius))
             }
             .webGuardScreen()
-            .navigationTitle(monitor == nil ? "Monitoring erstellen" : "Monitoring bearbeiten")
+            .navigationTitle(monitor == nil ? String(localized: "Monitoring erstellen") : String(localized: "Monitoring bearbeiten"))
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) { Button("Abbrechen") { dismiss() } }
                 ToolbarItem(placement: .confirmationAction) {
-                    Button(isSaving ? "Speichern…" : "Speichern") { Task { await save() } }
+                    Button(isSaving ? String(localized: "Speichern…") : String(localized: "Speichern")) { Task { await save() } }
                         .disabled(isSaving || name.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty || target.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty || (type == "port" && Int(port) == nil) || (type == "keyword" && keyword.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty))
                 }
             }
@@ -1790,13 +1790,13 @@ struct MonitorRow: View {
                         .foregroundStyle(Brand.mutedText)
                         .lineLimit(2)
                         .fixedSize(horizontal: false, vertical: true)
-                        .accessibilityLabel("Tags: " + tags.map(\.name).joined(separator: ", "))
+                        .accessibilityLabel("Tags: \(tags.map(\.name).joined(separator: ", "))")
                 }
             }
 
             Spacer(minLength: 8)
 
-            StatusPill(tone: monitor.tone, label: monitor.status ?? "Unknown")
+            StatusPill(tone: monitor.tone, label: monitor.status ?? String(localized: "Unknown"))
         }
         .padding(.vertical, 12)
     }
