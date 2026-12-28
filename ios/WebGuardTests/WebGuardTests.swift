@@ -575,7 +575,7 @@ final class WebGuardTests: XCTestCase {
     func testServerErrorDoesNotExposeResponseBody() {
         let message = WebGuardAPIError.requestFailed(503).localizedDescription
 
-        XCTAssertEqual(message, "Der WebGuard-Dienst ist derzeit nicht erreichbar. Bitte versuche es spaeter erneut.")
+        XCTAssertEqual(message, "Der WebGuard-Dienst ist derzeit nicht erreichbar. Bitte versuche es später erneut.")
         XCTAssertFalse(message.contains("<"))
     }
 

@@ -25,9 +25,9 @@ final class LocalizationTests: XCTestCase {
 
     /// Compares the catalog with the `.stringsdata` files the compiler writes next to the build products.
     func testCatalogMatchesStringsUsedInSources() throws {
-        let buildDirectory = Bundle.main.bundleURL
-            .deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
-        let intermediates = buildDirectory.appendingPathComponent("Intermediates.noindex")
+        // The shared scheme passes the build's intermediates directory; the simulator shares the host's file system.
+        let path = try XCTUnwrap(ProcessInfo.processInfo.environment["WEBGUARD_INTERMEDIATES"])
+        let intermediates = URL(fileURLWithPath: path, isDirectory: true)
         let files = FileManager.default.enumerator(at: intermediates, includingPropertiesForKeys: nil)?
             .compactMap { $0 as? URL }
             .filter { $0.pathExtension == "stringsdata" } ?? []
